@@ -1708,22 +1708,6 @@
       "id": "9c852a4fb4b15779"
     },
     {
-      "title": "「生活仍在: 向死而生」展览",
-      "date_start": "2026-11-27",
-      "date_end": "2026-12-08",
-      "city": "香港",
-      "district_raw": "香港",
-      "district": "周边",
-      "location": "",
-      "category": "展览",
-      "price": "免费",
-      "is_free": "免费",
-      "link": "https://timable.com/hk/cn/event/6afbbb875a828187b9dc08fa/生活仍在-向死而生-展览",
-      "time_note": "活动时间: 2026-11-27 ~ 2026-12-08",
-      "source": "Timable·香港活动",
-      "id": "7a96e35c1808cba3"
-    },
-    {
       "title": "「See You On Level One! IP插画联展」 展览",
       "date_start": "2026-11-27",
       "date_end": "2026-12-21",
@@ -2153,6 +2137,22 @@
       "time_note": "活动时间: 2026-12-01 ~ 2027-01-18",
       "source": "Timable·香港活动",
       "id": "c5845b57865c3e9f"
+    },
+    {
+      "title": "Merry X'mas 星愿小镇 打卡装置 2026 @PopWalk",
+      "date_start": "2026-12-01",
+      "date_end": "2027-01-03",
+      "city": "香港",
+      "district_raw": "香港",
+      "district": "周边",
+      "location": "PopWalk",
+      "category": "展览",
+      "price": "免费",
+      "is_free": "免费",
+      "link": "https://timable.com/hk/cn/event/6b0e4a0ec9d600195719d165/MerryX-mas星愿小镇打卡装置2026-天晋滙",
+      "time_note": "活动时间: 2026-12-01 ~ 2027-01-03",
+      "source": "Timable·香港活动",
+      "id": "34e0f6698b823ab9"
     },
     {
       "title": "Hot Toys Marvel Studios《復仇者联盟5: 末日降临》主题展览 @围方",
@@ -2664,21 +2664,6 @@
       "time_note": "活动时间: 2026-12-08 ~ 2027-02-14",
       "source": "Timable·香港活动",
       "id": "052d5da1fab5c3c4"
-    },
-    {
-      "title": "走向空寂——沈忱个展",
-      "date_start": "2026-12-08",
-      "date_end": null,
-      "district_raw": "南山区",
-      "district": "南山",
-      "location": "雅昌（深圳）艺术中心 深云路19号雅昌大厦1-6层",
-      "category": "展览",
-      "price": "15.0元起",
-      "is_free": "收费",
-      "link": "https://www.douban.com/event/38205494/",
-      "source": "豆瓣同城·深圳热门活动",
-      "city": "深圳",
-      "id": "8e7e08ad034b3349"
     },
     {
       "title": "「驻『流』回忆: 从纽约到勃艮第」个人展览",
@@ -3195,6 +3180,54 @@
       "id": "f059f3b282b70947"
     },
     {
+      "title": "Pixar 圣诞市集 2026 @AIRSIDE",
+      "date_start": "2026-12-11",
+      "date_end": "2027-01-03",
+      "city": "香港",
+      "district_raw": "香港",
+      "district": "周边",
+      "location": "AIRSIDE",
+      "category": "市集",
+      "price": "免费",
+      "is_free": "免费",
+      "link": "https://timable.com/hk/cn/event/6b12519ac9d6001957562c41/Pixar圣诞市集2026-AIRSIDE",
+      "time_note": "活动时间: 2026-12-11 ~ 2027-01-03",
+      "source": "Timable·香港活动",
+      "id": "86fef3ca55128181"
+    },
+    {
+      "title": "「冬日开怀集」系列：偶友街作《糖果屋IV毛毛菌大作战》",
+      "date_start": "2026-12-11",
+      "date_end": "2026-12-13",
+      "city": "香港",
+      "district_raw": "香港",
+      "district": "周边",
+      "location": "",
+      "category": "其他",
+      "price": "HK$140 起",
+      "is_free": "收费",
+      "link": "https://timable.com/hk/cn/event/6b191a61c9d6001957ae6e12/冬日开怀集-系列-偶友街作-糖果屋IV毛毛菌大作战-",
+      "time_note": "活动时间: 2026-12-11 ~ 2026-12-13",
+      "source": "Timable·香港活动",
+      "id": "2243325e3ce8a9a5"
+    },
+    {
+      "title": "「冬日开怀集」系列: 厘米概念《小蚁大暴走》",
+      "date_start": "2026-12-11",
+      "date_end": "2026-12-13",
+      "city": "香港",
+      "district_raw": "香港",
+      "district": "周边",
+      "location": "",
+      "category": "其他",
+      "price": "HK$150 起",
+      "is_free": "收费",
+      "link": "https://timable.com/hk/cn/event/6b1915c79f9f7e98454f26be/冬日开怀集-系列-厘米概念-小蚁大暴走-",
+      "time_note": "活动时间: 2026-12-11 ~ 2026-12-13",
+      "source": "Timable·香港活动",
+      "id": "7e9af5bbd27cc50a"
+    },
+    {
       "title": "龙岗新年古典音乐季——《海上升明月·清歌落大湾》中外声乐经典音乐会",
       "date_start": "2026-12-12",
       "date_end": null,
@@ -3582,6 +3615,37 @@
       "id": "8021ce9164c6b6a7"
     },
     {
+      "title": "[深圳必看]沉浸式互动魔术剧《一块凝固的时间》与过去对话·亲眼见证时空穿越",
+      "date_start": "2026-12-12",
+      "date_end": null,
+      "district_raw": "福田区",
+      "district": "福田",
+      "location": "凝固时间沉浸剧场 景田路78号妇儿大厦裙楼5层501内",
+      "category": "演出",
+      "price": "120.0元起",
+      "is_free": "收费",
+      "link": "https://www.douban.com/event/37698903/",
+      "source": "豆瓣同城·深圳热门活动",
+      "city": "深圳",
+      "id": "a97cfc233148337a"
+    },
+    {
+      "title": "角乐圣诞市集 × 圣诞演唱 2026",
+      "date_start": "2026-12-12",
+      "date_end": "2026-12-13",
+      "city": "香港",
+      "district_raw": "香港",
+      "district": "周边",
+      "location": "",
+      "category": "市集",
+      "price": "免费",
+      "is_free": "免费",
+      "link": "https://timable.com/hk/cn/event/6b18c85797f551eda82a5c28/角乐圣诞市集-圣诞演唱2026",
+      "time_note": "活动时间: 2026-12-12 ~ 2026-12-13",
+      "source": "Timable·香港活动",
+      "id": "294fea8e712139f8"
+    },
+    {
       "title": "JY Dance 圣诞舞蹈汇演 2026",
       "date_start": "2026-12-13",
       "date_end": "2026-12-13",
@@ -3751,6 +3815,22 @@
       "time_note": "活动时间: 2026-12-15 ~ 2026-12-29",
       "source": "Timable·香港活动",
       "id": "3f95a3841681790c"
+    },
+    {
+      "title": "Jazz Ensemble \"Jazz Christmas Concert\" 音乐会",
+      "date_start": "2026-12-15",
+      "date_end": "2026-12-15",
+      "city": "香港",
+      "district_raw": "香港",
+      "district": "周边",
+      "location": "",
+      "category": "演出",
+      "price": "免费",
+      "is_free": "免费",
+      "link": "https://timable.com/hk/cn/event/6b18c79d9f9f7e98454b8f3d/JazzEnsemble-JazzChristmasConcert-音乐会",
+      "time_note": "活动时间: 2026-12-15 ~ 2026-12-15",
+      "source": "Timable·香港活动",
+      "id": "c1dbf4ab6fbe2ac4"
     },
     {
       "title": "《Happy Wednesday 冬日仙境 》 圣诞表演 @跑马地马场",
@@ -4099,6 +4179,53 @@
       "time_note": "活动时间: 2026-12-18 ~ 2026-12-19",
       "source": "Timable·香港活动",
       "id": "85ba6d40d3dbe138"
+    },
+    {
+      "title": "《玩家TheLife·命运》爪马戏剧沉浸式游戏型互动戏剧｜艺术节金奖作品【玩家系列第一部】",
+      "date_start": "2026-12-18",
+      "date_end": null,
+      "district_raw": "南山区",
+      "district": "南山",
+      "location": "爪马戏剧沉浸剧场-睿印店 深圳湾睿印商场2楼L204",
+      "category": "演出",
+      "price": "258.00元",
+      "is_free": "收费",
+      "link": "https://www.douban.com/event/38095539/",
+      "source": "豆瓣同城·深圳热门活动",
+      "city": "深圳",
+      "id": "1b9c965ce1c15d13"
+    },
+    {
+      "title": "「圣诞不收敛」热量倒数市集",
+      "date_start": "2026-12-18",
+      "date_end": "2026-12-27",
+      "city": "香港",
+      "district_raw": "香港",
+      "district": "周边",
+      "location": "",
+      "category": "市集",
+      "price": "免费",
+      "is_free": "免费",
+      "link": "https://timable.com/hk/cn/event/6b19181ac9d6001957ae441d/圣诞不收敛-热量倒数市集",
+      "time_note": "活动时间: 2026-12-18 ~ 2026-12-27",
+      "source": "Timable·香港活动",
+      "id": "b4c8c806320fa079"
+    },
+    {
+      "title": "Tiësto Live in Hong Kong 音乐会 2026 @Welcome HOM 红磡新海滨嘉年华 2026",
+      "date_start": "2026-12-18",
+      "date_end": "2026-12-18",
+      "city": "香港",
+      "district_raw": "香港",
+      "district": "周边",
+      "location": "",
+      "category": "演出",
+      "price": "HK$1038 起",
+      "is_free": "收费",
+      "link": "https://timable.com/hk/cn/event/6b18d5a597f551eda82b0615/Tiësto Live in Hong Kong 音乐会 2026 @Welcome HOM 红磡新海滨嘉年华 2026",
+      "time_note": "活动时间: 2026-12-18 ~ 2026-12-18",
+      "source": "Timable·香港活动",
+      "id": "b30bfa22b19781a2"
     },
     {
       "title": "南山区第十九届“鸳鸯和鸣”集体婚礼",
@@ -4554,6 +4681,22 @@
       "id": "6115d58ea5ba3bf1"
     },
     {
+      "title": "职趣童萌派对",
+      "date_start": "2026-12-19",
+      "date_end": "2027-01-03",
+      "city": "香港",
+      "district_raw": "香港",
+      "district": "周边",
+      "location": "",
+      "category": "其他",
+      "price": "HK$10 起",
+      "is_free": "收费",
+      "link": "https://timable.com/hk/cn/event/6b190e59c9d6001957ade306/职趣童萌派对",
+      "time_note": "活动时间: 2026-12-19 ~ 2027-01-03",
+      "source": "Timable·香港活动",
+      "id": "7fe369c69bc34dd6"
+    },
+    {
       "title": "《童真仰望》音乐剧",
       "date_start": "2026-12-20",
       "date_end": "2026-12-20",
@@ -4725,6 +4868,22 @@
       "id": "a866ade901ca4332"
     },
     {
+      "title": "「宠爱中西区」宠物嘉年华 2026",
+      "date_start": "2026-12-20",
+      "date_end": "2026-12-20",
+      "city": "香港",
+      "district_raw": "香港",
+      "district": "周边",
+      "location": "",
+      "category": "其他",
+      "price": "免费",
+      "is_free": "免费",
+      "link": "https://timable.com/hk/cn/event/6b19068197f551eda82d39b7/宠爱中西区-宠物嘉年华2026",
+      "time_note": "活动时间: 2026-12-20 ~ 2026-12-20",
+      "source": "Timable·香港活动",
+      "id": "aa8eda2a26bd8c16"
+    },
+    {
       "title": "AIA Carnival 友邦嘉年华 2026",
       "date_start": "2026-12-22",
       "date_end": "2027-02-21",
@@ -4850,6 +5009,22 @@
       "time_note": "活动时间: 2026-12-23 ~ 2026-12-23",
       "source": "Timable·香港活动",
       "id": "076ea954e221c376"
+    },
+    {
+      "title": "Copak x Turbulent x RowdyRoadie x Kolor x 玖拾后 x egariM 「冬之『元』乐‧音乐祭」 2026",
+      "date_start": "2026-12-23",
+      "date_end": "2026-12-24",
+      "city": "香港",
+      "district_raw": "香港",
+      "district": "周边",
+      "location": "",
+      "category": "演出",
+      "price": "免费",
+      "is_free": "免费",
+      "link": "https://timable.com/hk/cn/event/6b18c5e997f551eda82a3e0c/CopakxTurbulentxRowdyRoadiexKolorx玖拾后xegariM冬之-元-乐-音乐祭2026",
+      "time_note": "活动时间: 2026-12-23 ~ 2026-12-24",
+      "source": "Timable·香港活动",
+      "id": "76f6f97b848358a8"
     },
     {
       "title": "\"WISHMAS MARKET in AQUABEAT\"圣诞市集",
@@ -5178,6 +5353,21 @@
       "time_note": "活动时间: 2026-12-25 ~ 2026-12-27",
       "source": "Timable·香港活动",
       "id": "97225f96d54de90b"
+    },
+    {
+      "title": "《从银幕到舞台·爱梦之旅》经典音乐剧音乐会",
+      "date_start": "2026-12-25",
+      "date_end": null,
+      "district_raw": "南山区",
+      "district": "南山",
+      "location": "O·POWER文化艺术中心 沙河街道华侨城香山东街19号O·POWER文化艺术中心POWER剧场(跳海酒馆对面)",
+      "category": "演出",
+      "price": "128.0元起",
+      "is_free": "收费",
+      "link": "https://www.douban.com/event/38207294/",
+      "source": "豆瓣同城·深圳热门活动",
+      "city": "深圳",
+      "id": "e364dc0576ba9a43"
     },
     {
       "title": "苏醒2026-2027巡回演唱会深圳站情歌而已",
@@ -6187,6 +6377,21 @@
       "id": "5617295862196a74"
     },
     {
+      "title": "【东方歌舞团演出季】《东方回响》春晚传世金曲音乐会",
+      "date_start": "2027-01-07",
+      "date_end": null,
+      "district_raw": "龙华区",
+      "district": "龙华",
+      "location": "深圳·鹭湖艺术中心 观湖街道松轩社区平安路19号鹭湖艺术中心A101",
+      "category": "演出",
+      "price": "80.0元起",
+      "is_free": "收费",
+      "link": "https://www.douban.com/event/38205835/",
+      "source": "豆瓣同城·深圳热门活动",
+      "city": "深圳",
+      "id": "ad7e1a67e0dc5142"
+    },
+    {
       "title": "BABYMONSTER \"CHOOM\" 世界巡迴演唱会 2027 香港站",
       "date_start": "2027-01-08",
       "date_end": "2027-01-10",
@@ -6251,6 +6456,21 @@
       "id": "3881c5369aa19ba5"
     },
     {
+      "title": "第三届全国优秀音乐剧展演 音乐剧《最后一颗子弹》",
+      "date_start": "2027-01-08",
+      "date_end": null,
+      "district_raw": "坪山区",
+      "district": "其他",
+      "location": "坪山大剧院 汇德路2号坪山大剧院",
+      "category": "演出",
+      "price": "80.0元起",
+      "is_free": "收费",
+      "link": "https://www.douban.com/event/38186501/",
+      "source": "豆瓣同城·深圳热门活动",
+      "city": "深圳",
+      "id": "0c3be976acb34686"
+    },
+    {
       "title": "紧急祭《愿世界如你所想》演唱会 2027",
       "date_start": "2027-01-09",
       "date_end": "2027-01-09",
@@ -6283,6 +6503,22 @@
       "id": "dadf7ce3fc915fd6"
     },
     {
+      "title": "李龙基《新基遇》演唱会 2027",
+      "date_start": "2027-01-09",
+      "date_end": "2027-01-09",
+      "city": "香港",
+      "district_raw": "香港",
+      "district": "周边",
+      "location": "",
+      "category": "演出",
+      "price": "免费",
+      "is_free": "免费",
+      "link": "https://timable.com/hk/cn/event/6b19220c9f9f7e98454fbe86/李龙基-新基遇-演唱会2027",
+      "time_note": "活动时间: 2027-01-09 ~ 2027-01-09",
+      "source": "Timable·香港活动",
+      "id": "c2e461e68d18cbad"
+    },
+    {
       "title": "礒部花凛 香港粉丝见面会 2027",
       "date_start": "2027-01-10",
       "date_end": "2027-01-10",
@@ -6297,6 +6533,22 @@
       "time_note": "活动时间: 2027-01-10 ~ 2027-01-10",
       "source": "Timable·香港活动",
       "id": "1cad3fc23fb54e93"
+    },
+    {
+      "title": "香港玩具展 2027",
+      "date_start": "2027-01-10",
+      "date_end": "2027-01-13",
+      "city": "香港",
+      "district_raw": "香港",
+      "district": "周边",
+      "location": "",
+      "category": "展览",
+      "price": "免费",
+      "is_free": "免费",
+      "link": "https://timable.com/hk/cn/event/6b191c4597f551eda82e3d31/香港玩具展2027",
+      "time_note": "活动时间: 2027-01-10 ~ 2027-01-13",
+      "source": "Timable·香港活动",
+      "id": "8e63b7474f308b57"
     },
     {
       "title": "「冬日开怀集」系列: 泡泡实验室《玩转太空泡泡Show》（澳洲）",
@@ -6761,6 +7013,22 @@
       "time_note": "活动时间: 2027-03-19 ~ 2027-03-21",
       "source": "Timable·香港活动",
       "id": "7d050a09cb8ed864"
+    },
+    {
+      "title": "于魁智、李胜素联袂中国戏曲学院 《京崑盛典》京剧名段演唱会 @第55届香港艺术节",
+      "date_start": "2027-03-19",
+      "date_end": "2027-03-21",
+      "city": "香港",
+      "district_raw": "香港",
+      "district": "周边",
+      "location": "第55届香港艺术节",
+      "category": "演出",
+      "price": "HK$90 起",
+      "is_free": "收费",
+      "link": "https://timable.com/hk/cn/event/6b1928196738f84ba736c37c/于魁智-李胜素联袂中国戏曲学院-京崑盛典-京剧名段演唱会-第55届香港艺术节",
+      "time_note": "活动时间: 2027-03-19 ~ 2027-03-21",
+      "source": "Timable·香港活动",
+      "id": "264be261876a9195"
     },
     {
       "title": "ComplexCon Hong Kong 2027",
