@@ -1582,22 +1582,6 @@
       "id": "783ea5665f74c870"
     },
     {
-      "title": "「光照世人捐赠机」圣诞慈善活动 ＠元朗形点I",
-      "date_start": "2026-11-25",
-      "date_end": "2026-12-28",
-      "city": "香港",
-      "district_raw": "香港",
-      "district": "周边",
-      "location": "元朗形点I",
-      "category": "其他",
-      "price": "免费",
-      "is_free": "免费",
-      "link": "https://timable.com/hk/cn/event/6b06889db9d49ee589d9255e/光照世人捐赠机-圣诞慈善活动-元朗形点I",
-      "time_note": "活动时间: 2026-11-25 ~ 2026-12-28",
-      "source": "Timable·香港活动",
-      "id": "541d540f016650a2"
-    },
-    {
       "title": "《HAPPY GO RIDE 冬日歷险村》@西沙 GO PARK",
       "date_start": "2026-11-27",
       "date_end": "2027-01-03",
@@ -2986,6 +2970,22 @@
       "id": "adad91448632ddf7"
     },
     {
+      "title": "Merry Balloon Park 大型IP气球市集 @Merry Balloon Hong Kong 2026",
+      "date_start": "2026-12-18",
+      "date_end": "2027-01-03",
+      "city": "香港",
+      "district_raw": "香港",
+      "district": "周边",
+      "location": "",
+      "category": "市集",
+      "price": "HK$40 起",
+      "is_free": "收费",
+      "link": "https://timable.com/hk/cn/event/6b24c648d6e52df3c0df0896/MerryBalloonPark大型IP气球市集",
+      "time_note": "活动时间: 2026-12-18 ~ 2027-01-03",
+      "source": "Timable·香港活动",
+      "id": "61fbd19a0cdf789d"
+    },
+    {
       "title": "「Butter and Bites Fest 奶油圣诞派对」市集 2026",
       "date_start": "2026-12-19",
       "date_end": "2027-01-27",
@@ -3162,22 +3162,6 @@
       "id": "556700894800c74d"
     },
     {
-      "title": "《初集流光 The Quiet Pulse of Light》: 香港新锐摄影师胡焯明首个个人摄影展",
-      "date_start": "2026-12-24",
-      "date_end": "2026-12-28",
-      "city": "香港",
-      "district_raw": "香港",
-      "district": "周边",
-      "location": "",
-      "category": "展览",
-      "price": "免费",
-      "is_free": "免费",
-      "link": "https://timable.com/hk/cn/event/6b1dfc3197b27dea6c6ce1d6/初集流光TheQuietPulseofLight--香港新锐摄影师胡焯明首个个人摄影展",
-      "time_note": "活动时间: 2026-12-24 ~ 2026-12-28",
-      "source": "Timable·香港活动",
-      "id": "b484d7fb973e236a"
-    },
-    {
       "title": "CANTON POP音乐派对 @Welcome HOM 红磡新海滨嘉年华",
       "date_start": "2026-12-24",
       "date_end": "2026-12-31",
@@ -3192,21 +3176,6 @@
       "time_note": "活动时间: 2026-12-24 ~ 2026-12-31",
       "source": "Timable·香港活动",
       "id": "c4af37f3b16bb5b9"
-    },
-    {
-      "title": "福田五分熟社交空间[圣诞夜/跨年元旦夜]沉浸式主题音乐会+(脱口秀/即兴喜剧/相声）| 深圳音乐厅站",
-      "date_start": "2026-12-28",
-      "date_end": null,
-      "district_raw": "福田区",
-      "district": "福田",
-      "location": "华夏之声影城演出厅 莲花街道福中一路2016号深圳音乐厅一层",
-      "category": "演出",
-      "price": "89.0元起",
-      "is_free": "收费",
-      "link": "https://www.douban.com/event/38136552/",
-      "source": "豆瓣同城·深圳热门活动",
-      "city": "深圳",
-      "id": "ef4cb5a529e06e0f"
     },
     {
       "title": "深圳美术馆建馆50周年系列展览和活动昨举行",
@@ -3270,6 +3239,22 @@
       "time_note": "活动时间: 2026-12-30 ~ 2027-01-15",
       "source": "Timable·香港活动",
       "id": "9d6954a6dd989943"
+    },
+    {
+      "title": "Jimmy Rice \"LOST VIBES\" 个人巡迴展览",
+      "date_start": "2026-12-30",
+      "date_end": "2027-01-09",
+      "city": "香港",
+      "district_raw": "香港",
+      "district": "周边",
+      "location": "",
+      "category": "展览",
+      "price": "免费",
+      "is_free": "免费",
+      "link": "https://timable.com/hk/cn/event/6b335cd250a2e6ba57c63639/Jimmy Rice \"LOST VIBES\" 个人巡迴展览",
+      "time_note": "活动时间: 2026-12-30 ~ 2027-01-09",
+      "source": "Timable·香港活动",
+      "id": "2e13750455616295"
     },
     {
       "title": "2026周传雄念念不忘再遇见plus演唱会深圳站",
@@ -3653,6 +3638,21 @@
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
       "id": "5338a5c4e3cd3219"
+    },
+    {
+      "title": "奇妙嘿夜烛光音乐会蓝调海洋风“爱乐之城&汉斯季默双主题钢琴&小提琴&大提琴演奏k11海景专场",
+      "date_start": "2026-12-31",
+      "date_end": null,
+      "district_raw": "南山区",
+      "district": "南山",
+      "location": "奇妙嘿夜烛光音乐会 招商街道太子湾路K11ECOAST北馆L9",
+      "category": "演出",
+      "price": "198.0元起",
+      "is_free": "收费",
+      "link": "https://www.douban.com/event/38048613/",
+      "source": "豆瓣同城·深圳热门活动",
+      "city": "深圳",
+      "id": "c4e0a5556ae21e14"
     },
     {
       "title": "染色体家族 \"THE NEXT CHAPTER\" 演唱会 2027 香港站",
@@ -4695,6 +4695,70 @@
       "id": "effa3cb3ead4c43c"
     },
     {
+      "title": "FUFUWA and family 『全家「FU」萌羊照相馆』2027 ＠沙田置富第一城",
+      "date_start": "2027-01-09",
+      "date_end": "2027-03-09",
+      "city": "香港",
+      "district_raw": "香港",
+      "district": "周边",
+      "location": "沙田置富第一城",
+      "category": "其他",
+      "price": "免费",
+      "is_free": "免费",
+      "link": "https://timable.com/hk/cn/event/6b33638965daea9cb3b0ce3d/FUFUWAandfamily-全家-FU-萌羊照相馆-2027-沙田置富第一城",
+      "time_note": "活动时间: 2027-01-09 ~ 2027-03-09",
+      "source": "Timable·香港活动",
+      "id": "39997ccc8d4573d0"
+    },
+    {
+      "title": "FUFUWA and family「一线牵羊结缘祭」2027 ＠+WOO嘉湖",
+      "date_start": "2027-01-09",
+      "date_end": "2027-03-09",
+      "city": "香港",
+      "district_raw": "香港",
+      "district": "周边",
+      "location": "+WOO嘉湖",
+      "category": "其他",
+      "price": "免费",
+      "is_free": "免费",
+      "link": "https://timable.com/hk/cn/event/6b33622250a2e6ba57c682b8/FUFUWAandfamily-一线牵羊结缘祭-2027--WOO嘉湖",
+      "time_note": "活动时间: 2027-01-09 ~ 2027-03-09",
+      "source": "Timable·香港活动",
+      "id": "0c19410aae0b3d6d"
+    },
+    {
+      "title": "FUFUWA and family「羊眉吐气年宵大街」2027 ＠置富都会",
+      "date_start": "2027-01-09",
+      "date_end": "2027-03-09",
+      "city": "香港",
+      "district_raw": "香港",
+      "district": "周边",
+      "location": "置富都会",
+      "category": "其他",
+      "price": "免费",
+      "is_free": "免费",
+      "link": "https://timable.com/hk/cn/event/6b33613df3dacb8f65249371/FUFUWAandfamily-羊眉吐气年宵大街-2027-置富都会",
+      "time_note": "活动时间: 2027-01-09 ~ 2027-03-09",
+      "source": "Timable·香港活动",
+      "id": "6095cc35ea91dcc6"
+    },
+    {
+      "title": "FUFUWA and family「羊羊领先开运馆」2027 ＠马鞍山广场",
+      "date_start": "2027-01-09",
+      "date_end": "2027-03-09",
+      "city": "香港",
+      "district_raw": "香港",
+      "district": "周边",
+      "location": "马鞍山广场",
+      "category": "其他",
+      "price": "免费",
+      "is_free": "免费",
+      "link": "https://timable.com/hk/cn/event/6b335fec65daea9cb3b0991e/FUFUWAandfamily-羊羊领先开运馆-2027-马鞍山广场",
+      "time_note": "活动时间: 2027-01-09 ~ 2027-03-09",
+      "source": "Timable·香港活动",
+      "id": "69d9a826403d8dd8"
+    },
+    {
       "title": "礒部花凛 香港粉丝见面会 2027",
       "date_start": "2027-01-10",
       "date_end": "2027-01-10",
@@ -5452,6 +5516,21 @@
       "time_note": "活动时间: 2027-01-21 ~ 2027-02-22",
       "source": "Timable·香港活动",
       "id": "bb590426a0003bc9"
+    },
+    {
+      "title": "第三届全国优秀音乐剧展演 音乐剧《潮起大湾》",
+      "date_start": "2027-01-21",
+      "date_end": null,
+      "district_raw": "罗湖区",
+      "district": "罗湖",
+      "location": "深圳大剧院 深南东路5018号",
+      "category": "演出",
+      "price": "80.0元起",
+      "is_free": "收费",
+      "link": "https://www.douban.com/event/38169727/",
+      "source": "豆瓣同城·深圳热门活动",
+      "city": "深圳",
+      "id": "ed6869897cf1b6ea"
     },
     {
       "title": "SPICY & WARM: 冬日微温暖笠笠市集",
@@ -6232,6 +6311,22 @@
       "time_note": "活动时间: 2027-03-06 ~ 2027-03-06",
       "source": "Timable·香港活动",
       "id": "50ab3ff50d645329"
+    },
+    {
+      "title": "全城狗狗行善日 2027",
+      "date_start": "2027-03-07",
+      "date_end": "2027-03-07",
+      "city": "香港",
+      "district_raw": "香港",
+      "district": "周边",
+      "location": "",
+      "category": "其他",
+      "price": "免费",
+      "is_free": "免费",
+      "link": "https://timable.com/hk/cn/event/6b3359f165daea9cb3b02ec7/全城狗狗行善日2027",
+      "time_note": "活动时间: 2027-03-07 ~ 2027-03-07",
+      "source": "Timable·香港活动",
+      "id": "fcf6cb2e6d21e667"
     },
     {
       "title": "\"Ogre You Asshole\" 巡迴演唱会 2026-2027 香港站",
