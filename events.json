@@ -1613,22 +1613,6 @@
       "id": "5d1dabb133f97c1b"
     },
     {
-      "title": "\"Flower Miffy\" 10週年庆典期间限定店",
-      "date_start": "2026-11-27",
-      "date_end": "2026-12-30",
-      "city": "香港",
-      "district_raw": "香港",
-      "district": "周边",
-      "location": "",
-      "category": "展览",
-      "price": "免费",
-      "is_free": "免费",
-      "link": "https://timable.com/hk/cn/event/6b095ddfc9d6001957ccced2/FlowerMiffy10週年庆典香港期间限定店",
-      "time_note": "活动时间: 2026-11-27 ~ 2026-12-30",
-      "source": "Timable·香港活动",
-      "id": "cb988ba8842af7a5"
-    },
-    {
       "title": "卡比胖拉「冬日 Chill Sweet 美食『豚』」打卡装置 @西宝城",
       "date_start": "2026-11-27",
       "date_end": "2027-01-04",
@@ -2011,22 +1995,6 @@
       "time_note": "活动时间: 2026-12-02 ~ 2027-01-07",
       "source": "Timable·香港活动",
       "id": "6870174b3ab00604"
-    },
-    {
-      "title": "靳埭强 × 靳杰强 × 陈汉标 × 又一山人「我法同源」兄弟师友展",
-      "date_start": "2026-12-02",
-      "date_end": "2026-12-30",
-      "city": "香港",
-      "district_raw": "香港",
-      "district": "周边",
-      "location": "",
-      "category": "展览",
-      "price": "免费",
-      "is_free": "免费",
-      "link": "https://timable.com/hk/cn/event/6b0e9e0dc6d750d88dfec838/靳埭强-靳杰强-陈汉标-又一山人-我法同源-兄弟师友展",
-      "time_note": "活动时间: 2026-12-02 ~ 2026-12-30",
-      "source": "Timable·香港活动",
-      "id": "3a1458f860fec9d0"
     },
     {
       "title": "红磡站「载遇 · 站见」冬日限定铁路展览 2026",
@@ -3880,6 +3848,22 @@
       "id": "493e053e4464c14a"
     },
     {
+      "title": "伦嘉乐「混乱指引」展览",
+      "date_start": "2027-01-01",
+      "date_end": "2027-02-28",
+      "city": "香港",
+      "district_raw": "香港",
+      "district": "周边",
+      "location": "",
+      "category": "展览",
+      "price": "免费",
+      "is_free": "免费",
+      "link": "https://timable.com/hk/cn/event/6b3608dd8a4ef692e9d5a218/伦嘉乐-混乱指引-展览",
+      "time_note": "活动时间: 2027-01-01 ~ 2027-02-28",
+      "source": "Timable·香港活动",
+      "id": "e26354550d0d0400"
+    },
+    {
       "title": "QWER \"ROCKATION: ROCKET LAUNCH!!\" 香港站2027",
       "date_start": "2027-01-02",
       "date_end": "2027-01-02",
@@ -4448,6 +4432,22 @@
       "id": "68dd304fe636d7f8"
     },
     {
+      "title": "「冬日开怀集」系列: 《捣蛋四人组》舞台剧 @巴西鬼马剧团",
+      "date_start": "2027-01-08",
+      "date_end": "2027-01-10",
+      "city": "香港",
+      "district_raw": "香港",
+      "district": "周边",
+      "location": "巴西鬼马剧团",
+      "category": "其他",
+      "price": "HK$90 起",
+      "is_free": "收费",
+      "link": "https://timable.com/hk/cn/event/6afac0d001c3a2968e1fd3d8/捣蛋四人组-舞台剧-巴西鬼马剧团",
+      "time_note": "活动时间: 2027-01-08 ~ 2027-01-10",
+      "source": "Timable·香港活动",
+      "id": "b724148d0993de54"
+    },
+    {
       "title": "紧急祭《愿世界如你所想》演唱会 2027",
       "date_start": "2027-01-09",
       "date_end": "2027-01-09",
@@ -4852,6 +4852,22 @@
       "id": "3e91f94347878187"
     },
     {
+      "title": "房俊文 × 曾建煌《告别Emo》剧场 @艺穗会27",
+      "date_start": "2027-01-10",
+      "date_end": "2027-01-12",
+      "city": "香港",
+      "district_raw": "香港",
+      "district": "周边",
+      "location": "艺穗会27",
+      "category": "演出",
+      "price": "HK$270 起",
+      "is_free": "收费",
+      "link": "https://timable.com/hk/cn/event/6b35fb831ab67de385975010/房俊文-曾建煌-告别Emo-剧场-艺穗会27",
+      "time_note": "活动时间: 2027-01-10 ~ 2027-01-12",
+      "source": "Timable·香港活动",
+      "id": "32c1e7e21cff31c7"
+    },
+    {
       "title": "《超时空辉耀姬！》1st Anniversary Pop-Up Event 2027",
       "date_start": "2027-01-12",
       "date_end": "2027-02-01",
@@ -4882,6 +4898,22 @@
       "time_note": "活动时间: 2027-01-12 ~ 2027-01-12",
       "source": "Timable·香港活动",
       "id": "f0166f1d798cc1b8"
+    },
+    {
+      "title": "《超时空辉耀姬！》一週年纪念期间限定店",
+      "date_start": "2027-01-12",
+      "date_end": "2027-02-01",
+      "city": "香港",
+      "district_raw": "香港",
+      "district": "周边",
+      "location": "",
+      "category": "展览",
+      "price": "免费",
+      "is_free": "免费",
+      "link": "https://timable.com/hk/cn/event/6b3606be8a4ef692e9d588f5/超时空辉耀姬--官方週年企划期间限定店",
+      "time_note": "活动时间: 2027-01-12 ~ 2027-02-01",
+      "source": "Timable·香港活动",
+      "id": "7434a9f5b5ea5be0"
     },
     {
       "title": "「冬日开怀集」系列: 泡泡实验室《玩转太空泡泡Show》（澳洲）",
@@ -6105,6 +6137,38 @@
       "id": "09f978c0aa7a5c3c"
     },
     {
+      "title": "增永红实 x 齐鼓乐《一齐玩！》25週年音乐会",
+      "date_start": "2027-02-23",
+      "date_end": "2027-02-23",
+      "city": "香港",
+      "district_raw": "香港",
+      "district": "周边",
+      "location": "",
+      "category": "演出",
+      "price": "HK$180 起",
+      "is_free": "收费",
+      "link": "https://timable.com/hk/cn/event/6b3601de8a4ef692e9d53cb3/增永红实x齐鼓乐-一齐玩--25週年音乐会",
+      "time_note": "活动时间: 2027-02-23 ~ 2027-02-23",
+      "source": "Timable·香港活动",
+      "id": "1a322c3529f6dbe7"
+    },
+    {
+      "title": "角落小伙伴 15週年主题期间限定店",
+      "date_start": "2027-02-24",
+      "date_end": "2027-03-24",
+      "city": "香港",
+      "district_raw": "香港",
+      "district": "周边",
+      "location": "",
+      "category": "展览",
+      "price": "免费",
+      "is_free": "免费",
+      "link": "https://timable.com/hk/cn/event/6b360512c0ad098cab7eaace/角落小伙伴15週年主题期间限定店",
+      "time_note": "活动时间: 2027-02-24 ~ 2027-03-24",
+      "source": "Timable·香港活动",
+      "id": "f9d3a84d64d8279c"
+    },
+    {
       "title": "凌文龙 x 吴肇轩《阿Q正传》戏剧 @第55届香港艺术节",
       "date_start": "2027-02-25",
       "date_end": "2027-03-07",
@@ -6215,6 +6279,22 @@
       "time_note": "活动时间: 2027-02-27 ~ 2027-02-27",
       "source": "Timable·香港活动",
       "id": "d417bd4b6d4f7f14"
+    },
+    {
+      "title": "角落小伙伴 15 週年 Fun Run 2027",
+      "date_start": "2027-02-28",
+      "date_end": "2027-02-28",
+      "city": "香港",
+      "district_raw": "香港",
+      "district": "周边",
+      "location": "",
+      "category": "其他",
+      "price": "HK$420 起",
+      "is_free": "收费",
+      "link": "https://timable.com/hk/cn/event/6b35fe64ff2d950dc8ad6593/角落小伙伴15週年FunRun2027",
+      "time_note": "活动时间: 2027-02-28 ~ 2027-02-28",
+      "source": "Timable·香港活动",
+      "id": "bbabfa9ff071fa91"
     },
     {
       "title": "迷犬舞蹈剧场《最后一位哈姆雷特》剧场 @第55届香港艺术节",
