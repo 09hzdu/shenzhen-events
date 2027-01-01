@@ -1,6 +1,21 @@
 {
   "events": [
     {
+      "title": "展览上新 | 别开新径——春睡同人艺术研究展",
+      "date_start": "2026-06-19",
+      "date_end": "2028-09-09",
+      "city": "深圳",
+      "district_raw": "福田区",
+      "district": "福田",
+      "location": "关山月美术馆",
+      "category": "展览",
+      "price": "免费",
+      "is_free": "免费",
+      "link": "http://www.gsyart.com/exhibition_detail.action?id=2215",
+      "source": "关山月美术馆·正在展出",
+      "id": "97ae4835ddd23db0"
+    },
+    {
       "title": "「设计啊！感受日常设计之奇妙」展览",
       "date_start": "2026-06-27",
       "date_end": "2027-01-10",
@@ -14,7 +29,7 @@
       "link": "https://timable.com/hk/cn/event/68f8637dbc8709896c737a39/设计啊-感受日常设计之奇妙-展览",
       "time_note": "活动时间: 2026-06-27 ~ 2027-01-10",
       "source": "Timable·香港活动",
-      "id": "9453cc593f57b9e2"
+      "id": "91c1da220e6de770"
     },
     {
       "title": "深圳自然博物馆参观攻略+实拍",
@@ -29,7 +44,7 @@
       "link": "http://sz.bendibao.com/xiuxian/2026728/1008865.shtm",
       "time_note": "活动时间: 2026.07.28-2027.12.31",
       "source": "深圳本地宝·活动汇总",
-      "id": "5c59b7d4e2fe8ed9",
+      "id": "4c1a9a17b5a7d7cc",
       "city": "深圳"
     },
     {
@@ -45,40 +60,8 @@
       "link": "http://sz.bendibao.com/xiuxian/2026728/1009008.shtm",
       "time_note": "活动时间: 2026.07.28-2027.01.01",
       "source": "深圳本地宝·活动汇总",
-      "id": "3c0aa3a7fcf6c4ac",
+      "id": "af19a44447bd5f8d",
       "city": "深圳"
-    },
-    {
-      "title": "深圳自然博物馆参观攻略+实拍",
-      "date_start": "2026-07-28",
-      "date_end": "2027-12-31",
-      "city": "深圳",
-      "district_raw": "其他",
-      "district": "其他",
-      "location": "深圳自然博物馆",
-      "category": "展览",
-      "price": "免费",
-      "is_free": "免费",
-      "link": "https://sz.bendibao.com/xiuxian/2026728/1008865.shtm",
-      "time_note": "活动时间: 2026.07.28-2027.12.31",
-      "source": "深圳本地宝·活动汇总",
-      "id": "d6db7792a9403156"
-    },
-    {
-      "title": "国家地质公园博物馆-中生代恐龙巢穴复原展",
-      "date_start": "2026-07-28",
-      "date_end": "2027-01-01",
-      "city": "深圳",
-      "district_raw": "大鹏新区",
-      "district": "其他",
-      "location": "深圳大鹏半岛国家地质公园博物馆",
-      "category": "展览",
-      "price": "",
-      "is_free": "未知",
-      "link": "https://sz.bendibao.com/xiuxian/2026728/1009008.shtm",
-      "time_note": "活动时间: 2026.07.28-2027.01.01",
-      "source": "深圳本地宝·活动汇总",
-      "id": "85149f94ff31630d"
     },
     {
       "title": "2026深圳罗湖巧克力博物馆",
@@ -93,24 +76,8 @@
       "link": "http://sz.bendibao.com/xiuxian/202686/1009549.shtm",
       "time_note": "活动时间: 2026.08.01-2027.12.31",
       "source": "深圳本地宝·活动汇总",
-      "id": "cdd2543ac80527da",
+      "id": "bd61e0a85017b4bf",
       "city": "深圳"
-    },
-    {
-      "title": "2026深圳罗湖巧克力博物馆",
-      "date_start": "2026-08-01",
-      "date_end": "2027-12-31",
-      "city": "深圳",
-      "district_raw": "罗湖区",
-      "district": "罗湖",
-      "location": "深圳巧克力博物馆",
-      "category": "展览",
-      "price": "",
-      "is_free": "未知",
-      "link": "https://sz.bendibao.com/xiuxian/202686/1009549.shtm",
-      "time_note": "活动时间: 2026.08.01-2027.12.31",
-      "source": "深圳本地宝·活动汇总",
-      "id": "77240f3a533e1e15"
     },
     {
       "title": "深圳市文化馆新馆开馆！",
@@ -125,24 +92,8 @@
       "link": "http://sz.bendibao.com/xiuxian/2026918/1013415.shtm",
       "time_note": "活动时间: 2026.09.28-2027.01.01",
       "source": "深圳本地宝·活动汇总",
-      "id": "649d00da0abe424f",
+      "id": "d4de0a579d0eec37",
       "city": "深圳"
-    },
-    {
-      "title": "深圳市文化馆新馆开馆！",
-      "date_start": "2026-09-28",
-      "date_end": "2027-01-01",
-      "city": "深圳",
-      "district_raw": "其他",
-      "district": "其他",
-      "location": "深圳文化馆新馆",
-      "category": "其他",
-      "price": "",
-      "is_free": "未知",
-      "link": "https://sz.bendibao.com/xiuxian/2026918/1013415.shtm",
-      "time_note": "活动时间: 2026.09.28-2027.01.01",
-      "source": "深圳本地宝·活动汇总",
-      "id": "9455616e00a0e332"
     },
     {
       "title": "仙湖植物园簕杜鹃花海+落羽杉",
@@ -157,24 +108,8 @@
       "link": "http://sz.bendibao.com/xiuxian/20261012/1014585.shtm",
       "time_note": "活动时间: 2026.10.01-2027.01.31",
       "source": "深圳本地宝·活动汇总",
-      "id": "53ee6dd23a742ce4",
+      "id": "add4a42d0ef5053d",
       "city": "深圳"
-    },
-    {
-      "title": "仙湖植物园簕杜鹃花海+落羽杉",
-      "date_start": "2026-10-01",
-      "date_end": "2027-01-31",
-      "city": "深圳",
-      "district_raw": "其他",
-      "district": "其他",
-      "location": "仙湖植物园",
-      "category": "其他",
-      "price": "",
-      "is_free": "未知",
-      "link": "https://sz.bendibao.com/xiuxian/20261012/1014585.shtm",
-      "time_note": "活动时间: 2026.10.01-2027.01.31",
-      "source": "深圳本地宝·活动汇总",
-      "id": "c728926c92ddde9a"
     },
     {
       "title": "北角汇海滨美食市集＠北角汇",
@@ -190,23 +125,7 @@
       "link": "https://timable.com/hk/cn/event/6ac74ba355d23e3c578f728d/港岛东秋日美食盛会-北角汇海滨美食市集-北角汇",
       "time_note": "活动时间: 2026-10-10 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "6c490fab1623148f"
-    },
-    {
-      "title": "北角汇海滨美食市集 2026",
-      "date_start": "2026-10-10",
-      "date_end": "2027-01-03",
-      "city": "香港",
-      "district_raw": "香港",
-      "district": "周边",
-      "location": "",
-      "category": "市集",
-      "price": "免费",
-      "is_free": "免费",
-      "link": "https://timable.com/hk/cn/event/6ac74ba355d23e3c578f728d/港岛东秋日美食盛会-北角汇海滨美食市集-北角汇",
-      "time_note": "活动时间: 2026-10-10 ~ 2027-01-03",
-      "source": "Timable·香港活动",
-      "id": "f47e2632361883e6"
+      "id": "dbff0ba2ecc45296"
     },
     {
       "title": "「神话与怪兽：亚洲的奇幻异境」展览",
@@ -222,7 +141,7 @@
       "link": "https://timable.com/hk/cn/event/68f8659fbc8709896c738a35/神话-怪兽与漫画-亚洲的奇幻异境-展览",
       "time_note": "活动时间: 2026-10-17 ~ 2027-04-04",
       "source": "Timable·香港活动",
-      "id": "b3c30cad0f1ea281"
+      "id": "8090e199e4904920"
     },
     {
       "title": "东港城「超次元冬幻祭」三大主题玩乐活动＠东港城",
@@ -238,23 +157,7 @@
       "link": "https://timable.com/hk/cn/event/6ae2e4831415a73788ed77bf/东港城-超次元冬幻祭--东港城",
       "time_note": "活动时间: 2026-10-29 ~ 2027-01-10",
       "source": "Timable·香港活动",
-      "id": "f43c1184d5a8d3b4"
-    },
-    {
-      "title": "超次元冬幻祭 ＠MegaHouse Festival 2026",
-      "date_start": "2026-10-29",
-      "date_end": "2027-01-10",
-      "city": "香港",
-      "district_raw": "香港",
-      "district": "周边",
-      "location": "",
-      "category": "其他",
-      "price": "免费",
-      "is_free": "免费",
-      "link": "https://timable.com/hk/cn/event/6ae2e4831415a73788ed77bf/东港城-超次元冬幻祭--东港城",
-      "time_note": "活动时间: 2026-10-29 ~ 2027-01-10",
-      "source": "Timable·香港活动",
-      "id": "19bda9c952694771"
+      "id": "1de57662c69e454c"
     },
     {
       "title": "TETEUM 暖萌圣诞 眼镜「熊」出没注意@置富Malls",
@@ -270,7 +173,7 @@
       "link": "https://timable.com/hk/cn/event/6acd931555d23e3c57e38286/TETEUM暖萌圣诞-眼镜-熊-出没注意-置富Malls",
       "time_note": "活动时间: 2026-10-31 ~ 2027-01-01",
       "source": "Timable·香港活动",
-      "id": "bf9931ae6535f104"
+      "id": "a72b08ec35884170"
     },
     {
       "title": "「It Takes Two: Baz & Friends 迷你怪兽兵团」期间限定店",
@@ -286,7 +189,7 @@
       "link": "https://timable.com/hk/cn/event/6af288935a828187b95d0354/Baz-Friends迷你怪兽兵团-期间限定店",
       "time_note": "活动时间: 2026-11-01 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "33ba6309db196993"
+      "id": "4c8fdb8deefe409a"
     },
     {
       "title": "第二十七届深圳读书月正式启动",
@@ -300,7 +203,7 @@
       "is_free": "免费",
       "link": "https://wtl.sz.gov.cn/xxgk/qt/gzdt/content/post_13048592.html",
       "source": "深圳文旅局·工作动态",
-      "id": "cfe195a7403f8a61",
+      "id": "2be8ff3983e419b2",
       "city": "深圳"
     },
     {
@@ -317,7 +220,7 @@
       "link": "https://timable.com/hk/cn/event/6ad87ea517f5a5d6d2e829bd/昂坪360-黑白-港味圣诞之旅",
       "time_note": "活动时间: 2026-11-03 ~ 2027-01-10",
       "source": "Timable·香港活动",
-      "id": "875b33b526e1fc53"
+      "id": "d5e4089b9644a20a"
     },
     {
       "title": "民坊 × 恒香「冬日港味．圣诞传情」期间限定店",
@@ -333,7 +236,7 @@
       "link": "https://timable.com/hk/cn/event/6ae9a1b1f0de2836cdefc618/民坊-恒香-冬日港味-圣诞传情-期间限定店",
       "time_note": "活动时间: 2026-11-03 ~ 2027-01-01",
       "source": "Timable·香港活动",
-      "id": "74e7944f0cb6ada8"
+      "id": "00b1ab7da5e9722e"
     },
     {
       "title": "又到候鸟季！深圳5大看观鸟好去处",
@@ -349,7 +252,7 @@
       "link": "https://sz.bendibao.com/xiuxian/2025128/995559.shtm",
       "time_note": "活动时间: 2026.11.03-2027.02.28",
       "source": "深圳本地宝·活动汇总",
-      "id": "553f99eaa03d3866"
+      "id": "af942829e2e1b13a"
     },
     {
       "title": "Facesss X Sonny Angel \"Cat Christmas\"  圣诞联乘庆典  @海港城",
@@ -365,7 +268,7 @@
       "link": "https://timable.com/hk/cn/event/6af56aab5a828187b981d30f/FacesssXSonnyAngel-CatChristmas-圣诞联乘庆典-海港城",
       "time_note": "活动时间: 2026-11-05 ~ 2027-01-10",
       "source": "Timable·香港活动",
-      "id": "a3792eb986d63bd9"
+      "id": "6d2636f9012d205c"
     },
     {
       "title": "草间弥生「Dancing Pumpkin: 你好，香港！」官方展览及期间限定店",
@@ -381,7 +284,7 @@
       "link": "https://timable.com/hk/cn/event/6af143d2cd056e688d81d67c/草间弥生-DancingPumpkin-你好-香港--官方展览及期间限定店",
       "time_note": "活动时间: 2026-11-06 ~ 2027-03-31",
       "source": "Timable·香港活动",
-      "id": "1be36ff81236aa4a"
+      "id": "e0ab2dada3ee2ff6"
     },
     {
       "title": "LOG-ON x Sesame Street 「芝麻街圣诞糖果小镇」期间限定店",
@@ -397,7 +300,7 @@
       "link": "https://timable.com/hk/cn/event/6ae0442b2c2d3a916012def9/LOG-ONxSesameStreet-芝麻街圣诞糖果小镇-期间限定店",
       "time_note": "活动时间: 2026-11-06 ~ 2027-01-01",
       "source": "Timable·香港活动",
-      "id": "31a01ab70d949dd4"
+      "id": "d483a39efef012bf"
     },
     {
       "title": "「圣诞快乐研究所」装置 ＠黄金海岸商场",
@@ -413,7 +316,7 @@
       "link": "https://timable.com/hk/cn/event/6af42f0601c3a2968ec256d5/圣诞快乐研究所--黄金海岸商场",
       "time_note": "活动时间: 2026-11-06 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "10984bd96b2b4f5c"
+      "id": "634e2bdf151cb0c1"
     },
     {
       "title": "圣诞「喵」想成真 ＠MOSTown新港城中心",
@@ -429,7 +332,7 @@
       "link": "https://timable.com/hk/cn/event/6acf42c58591906f2005247b/圣诞-喵-想成真--MOSTown新港城中心",
       "time_note": "活动时间: 2026-11-07 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "2efd8ae8661f69b6"
+      "id": "ed1d3e20a944c9dc"
     },
     {
       "title": "wiggle wiggle Magic Academy 圣诞笑脸花 2026 @MCP新都城中心",
@@ -445,7 +348,7 @@
       "link": "https://timable.com/hk/cn/event/6ad086ab8591906f201509ee/wigglewiggleMagicAcademy-MCP新都城中心",
       "time_note": "活动时间: 2026-11-07 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "82d916f0e3c123b9"
+      "id": "387e47e965598cd4"
     },
     {
       "title": "第十四届深圳戏曲名剧名家展演落幕",
@@ -459,7 +362,7 @@
       "is_free": "免费",
       "link": "https://wtl.sz.gov.cn/xxgk/qt/gzdt/content/post_13061816.html",
       "source": "深圳文旅局·工作动态",
-      "id": "e33981f80bca629e",
+      "id": "b739fc2d0b967073",
       "city": "深圳"
     },
     {
@@ -476,7 +379,7 @@
       "link": "https://timable.com/hk/cn/event/6a8f9f2cd7ad78bf453ce2a8/Pok-mon30周年庆祝活动-又一城",
       "time_note": "活动时间: 2026-11-11 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "c73f29119afe0fb6"
+      "id": "6d61f8abe607b63c"
     },
     {
       "title": "\"Groovy Christmas Town\"  沉浸式圣诞音乐派对  @美丽华广场",
@@ -492,23 +395,7 @@
       "link": "https://timable.com/hk/cn/event/6af418a601c3a2968ec11f2c/MiraPlace-GroovyChristmasTown-沉浸式圣诞音乐派对-MiraPlace",
       "time_note": "活动时间: 2026-11-11 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "e1cabbe4168bcffa"
-    },
-    {
-      "title": "\"POKÉMON’s 30 YEARS OF JOY AT FESTIVAL WALK\" 30周年庆祝活动 @又一城",
-      "date_start": "2026-11-11",
-      "date_end": "2027-01-03",
-      "city": "香港",
-      "district_raw": "香港",
-      "district": "周边",
-      "location": "又一城",
-      "category": "其他",
-      "price": "免费",
-      "is_free": "免费",
-      "link": "https://timable.com/hk/cn/event/6a8f9f2cd7ad78bf453ce2a8/Pok-mon30周年庆祝活动-又一城",
-      "time_note": "活动时间: 2026-11-11 ~ 2027-01-03",
-      "source": "Timable·香港活动",
-      "id": "781ea297bed754ee"
+      "id": "216092069c3a0fb5"
     },
     {
       "title": "\"Festival of Wonders\" 圣诞主题活动＠太古城中心",
@@ -524,7 +411,7 @@
       "link": "https://timable.com/hk/cn/event/6ad9d3562c2d3a9160b77387/FestivalofWonders-主题活动-太古城中心",
       "time_note": "活动时间: 2026-11-12 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "672396e618585d1d"
+      "id": "a6fb821bd8186866"
     },
     {
       "title": "「圣诞夜之梦」装置 @太古广场及星街小区",
@@ -540,7 +427,7 @@
       "link": "https://timable.com/hk/cn/event/6acd9a5855d23e3c57e3f4c5/太古广场及星街小区-圣诞夜之梦-",
       "time_note": "活动时间: 2026-11-13 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "29590c4234fa425e"
+      "id": "d83f10b5924c1c05"
     },
     {
       "title": "Pixar 40 週年特展 圣诞奇趣之旅 2026 ＠AIRSIDE",
@@ -556,7 +443,7 @@
       "link": "https://timable.com/hk/cn/event/6ae9a2da01b2e8d0e9862ac8/Pixar40週年特展-Pixar-AIRSIDE圣诞奇趣之旅--AIRSIDE",
       "time_note": "活动时间: 2026-11-13 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "3981b9581a7c9728"
+      "id": "d8ba88cf4fd18b3e"
     },
     {
       "title": "荷里活广场 x 麵包超人「冬日星际之旅」＠荷里活广场",
@@ -572,23 +459,7 @@
       "link": "https://timable.com/hk/cn/event/6ae04b7e17f5a5d6d25b815d/荷里活广场x麵包超人-冬日星际之旅--荷里活广场",
       "time_note": "活动时间: 2026-11-13 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "7415a0759ae54f64"
-    },
-    {
-      "title": "圣诞夜之梦 打卡装置  2026  @太古广场",
-      "date_start": "2026-11-13",
-      "date_end": "2027-01-03",
-      "city": "香港",
-      "district_raw": "香港",
-      "district": "周边",
-      "location": "太古广场",
-      "category": "展览",
-      "price": "免费",
-      "is_free": "免费",
-      "link": "https://timable.com/hk/cn/event/6acd9a5855d23e3c57e3f4c5/太古广场及星街小区-圣诞夜之梦-",
-      "time_note": "活动时间: 2026-11-13 ~ 2027-01-03",
-      "source": "Timable·香港活动",
-      "id": "b1318acaf5d58427"
+      "id": "303e7413b8c383c6"
     },
     {
       "title": "企鹅波波「企」划 Fishmas 海鲜盛宴 圣诞 2026 ＠香港仔中心",
@@ -604,23 +475,7 @@
       "link": "https://timable.com/hk/cn/event/6afa6d105a828187b9c853a8/企鹅波波-圣诞-企-划Fishmas海鲜盛宴-2026-香港仔中心",
       "time_note": "活动时间: 2026-11-13 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "d25e73d92796bed1"
-    },
-    {
-      "title": "麵包超人「冬日星际之旅」＠荷里活广场",
-      "date_start": "2026-11-13",
-      "date_end": "2027-01-03",
-      "city": "香港",
-      "district_raw": "香港",
-      "district": "周边",
-      "location": "荷里活广场",
-      "category": "其他",
-      "price": "免费",
-      "is_free": "免费",
-      "link": "https://timable.com/hk/cn/event/6ae04b7e17f5a5d6d25b815d/荷里活广场x麵包超人-冬日星际之旅--荷里活广场",
-      "time_note": "活动时间: 2026-11-13 ~ 2027-01-03",
-      "source": "Timable·香港活动",
-      "id": "614242667b4f2f9a"
+      "id": "3b66f8b4df062be3"
     },
     {
       "title": "SHO-TIME! 灿子百货圣诞狂想曲 @青衣城",
@@ -636,7 +491,7 @@
       "link": "https://timable.com/hk/cn/event/6b239756d6e52df3c0c64064/SHO-TIME-灿子百货圣诞狂想曲-青衣城",
       "time_note": "活动时间: 2026-11-13 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "04c9b8856ca09ead"
+      "id": "49ed11f44cd89809"
     },
     {
       "title": "Teddy LuLu 圣诞时光之旅 2026 @奥海城",
@@ -652,7 +507,7 @@
       "link": "https://timable.com/hk/cn/event/6ae84be0f3d1164a2dfee814/TeddyLuLu圣诞时光之旅2026-奥海城",
       "time_note": "活动时间: 2026-11-14 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "d5134a329f0365ea"
+      "id": "8c9c3351973162e7"
     },
     {
       "title": "TOYZEROPLUS MEWKY 奇幻圣诞裁缝店 2026 @iSQUARE",
@@ -668,7 +523,7 @@
       "link": "https://timable.com/hk/cn/event/6ae9ab01216eeec142f2c5d4/iSQUARE-TOYZEROPLUSMEWKY奇幻圣诞裁缝店2026",
       "time_note": "活动时间: 2026-11-14 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "335b1d90811b78d8"
+      "id": "e82648a7d3df2171"
     },
     {
       "title": "Fluffmas Garden: 抱抱「毛」限圣诞村 2026 @YOHO MALL",
@@ -684,7 +539,7 @@
       "link": "https://timable.com/hk/cn/event/6afab6f06842ba2c82a613ee/FluffmasGarden-抱抱-毛-限圣诞村2026-YOHOMALL",
       "time_note": "活动时间: 2026-11-16 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "17c2c913552ad082"
+      "id": "d4e6fe0ffd6661a1"
     },
     {
       "title": "\"A Disney Christmas\" 香港迪士尼乐园 2026",
@@ -700,7 +555,7 @@
       "link": "https://timable.com/hk/cn/event/6aec461f016992a51dc97548/\"A Disney Christmas\" 香港迪士尼乐园 2026",
       "time_note": "活动时间: 2026-11-17 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "99f4428389a1f16d"
+      "id": "05614e8c95c0def2"
     },
     {
       "title": "\"Le Petit Prince X Zu and Pi: The Rose Tale\" 圣诞装饰 ＠黄埔天地",
@@ -716,7 +571,7 @@
       "link": "https://timable.com/hk/cn/event/6af4212301c3a2968ec197c6/StevenChoix小王子-LePetitPrinceXZuandPi-TheRoseTale--黄埔天地",
       "time_note": "活动时间: 2026-11-17 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "f9cbd3bd2f6def48"
+      "id": "acdb26496b40ba0d"
     },
     {
       "title": "POPJOY CUPA 冬日士多啤梨毛毛星球之旅 @海之恋商场",
@@ -732,7 +587,7 @@
       "link": "https://timable.com/hk/cn/event/6afbda7cf5a0ad92c9a84a96/POPJOYCUPA冬日士多啤梨毛毛星球之旅-海之恋商场",
       "time_note": "活动时间: 2026-11-17 ~ 2027-01-04",
       "source": "Timable·香港活动",
-      "id": "2e59e4b36eb757fe"
+      "id": "7f19b0aef220ba8c"
     },
     {
       "title": "萌羊抱抱过圣诞 2026 @KCC",
@@ -748,7 +603,7 @@
       "link": "https://timable.com/hk/cn/event/6afd5b39ed1c6932cad22171/萌羊抱抱过圣诞2026-KCC",
       "time_note": "活动时间: 2026-11-17 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "a0e44e3f55553f72"
+      "id": "fbac633f32c40a41"
     },
     {
       "title": "\"Party with DJ Santa\" 圣诞灯饰 2026",
@@ -764,23 +619,7 @@
       "link": "https://timable.com/hk/cn/event/6b09474cc6d750d88db2c0ba/PartywithDJSanta-圣诞灯饰2026",
       "time_note": "活动时间: 2026-11-17 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "841d26663d79e5a9"
-    },
-    {
-      "title": "\"Le Petit Prince X Zu and Pi: The Rose Tale\" 小王子圣诞装饰 ＠黄埔天地",
-      "date_start": "2026-11-17",
-      "date_end": "2027-01-03",
-      "city": "香港",
-      "district_raw": "香港",
-      "district": "周边",
-      "location": "黄埔天地",
-      "category": "其他",
-      "price": "免费",
-      "is_free": "免费",
-      "link": "https://timable.com/hk/cn/event/6af4212301c3a2968ec197c6/StevenChoix小王子-LePetitPrinceXZuandPi-TheRoseTale--黄埔天地",
-      "time_note": "活动时间: 2026-11-17 ~ 2027-01-03",
-      "source": "Timable·香港活动",
-      "id": "84ef85f6215c9053"
+      "id": "3cc55ce17f90c382"
     },
     {
       "title": "「香港冬日小镇．尖沙咀」香港缤纷冬日巡礼 2026",
@@ -796,7 +635,7 @@
       "link": "https://timable.com/hk/cn/event/6af3d8dc01c3a2968ebd744f/「香港冬日小镇．尖沙咀」香港缤纷冬日巡礼 2026",
       "time_note": "活动时间: 2026-11-18 ~ 2027-01-05",
       "source": "Timable·香港活动",
-      "id": "268b4406e9f6d0c3"
+      "id": "52fdf8c57c35f36a"
     },
     {
       "title": "「香港冬日小镇．中环​」香港缤纷冬日巡礼 2026",
@@ -812,7 +651,7 @@
       "link": "https://timable.com/hk/cn/event/6af54b2f01c3a2968ed00ad6/「香港冬日小镇．中环​」香港缤纷冬日巡礼 2026",
       "time_note": "活动时间: 2026-11-18 ~ 2027-01-05",
       "source": "Timable·香港活动",
-      "id": "ee0a7160e5ca77e1"
+      "id": "9de84cbaf5c6638e"
     },
     {
       "title": "Pingu™ 「NOOT NOOT 圣诞冰FUN小镇」 @海港城LCX",
@@ -828,7 +667,7 @@
       "link": "https://timable.com/hk/cn/event/6ae99c4af3d1164a2d0e7606/Pingu-xLCX-NOOTNOOT圣诞冰FUN小镇-",
       "time_note": "活动时间: 2026-11-19 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "006c3d69f2d4bedc"
+      "id": "d4d0e9e85e113b9f"
     },
     {
       "title": "PETIT FACTORY 圣诞星光梦工场 2026 @天玺•天MALL",
@@ -844,7 +683,7 @@
       "link": "https://timable.com/hk/cn/event/6af2a76a01c3a2968eae4ed1/PETITFACTORY圣诞星光梦工场2026-天玺-天MALL",
       "time_note": "活动时间: 2026-11-19 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "7fcf51577d2489de"
+      "id": "c181404cf713868d"
     },
     {
       "title": "60周年庆典钜献 Christmas Togetherness 2026 ＠ 海港城",
@@ -860,7 +699,7 @@
       "link": "https://timable.com/hk/cn/event/6afbee52ac8fb8aa43eaded1/60周年庆典钜献ChristmasTogetherness2026-海港城",
       "time_note": "活动时间: 2026-11-19 ~ 2027-01-04",
       "source": "Timable·香港活动",
-      "id": "a33bd3f68d087904"
+      "id": "6a9196435076e07c"
     },
     {
       "title": "「以设计传递爱意」冬日市集",
@@ -876,7 +715,7 @@
       "link": "https://timable.com/hk/cn/event/6b093e24c6d750d88db21db3/以设计传递爱意-冬日市集",
       "time_note": "活动时间: 2026-11-19 ~ 2027-01-18",
       "source": "Timable·香港活动",
-      "id": "16e302c0df062533"
+      "id": "d20af70d1e736d67"
     },
     {
       "title": "洪湖公园秋季落羽杉",
@@ -891,7 +730,7 @@
       "link": "http://sz.bendibao.com/xiuxian/20261012/1014586.shtm",
       "time_note": "活动时间: 2026.11.20-2027.02.28",
       "source": "深圳本地宝·活动汇总",
-      "id": "03e214fa0f0226d5",
+      "id": "d8ed93102c53d9f3",
       "city": "深圳"
     },
     {
@@ -908,7 +747,7 @@
       "link": "https://timable.com/hk/cn/event/6aec3f19b80bcf9a3f2674d4/Santa-sChristmasAirway圣诞梦幻航空--圣诞中央客运大楼--ifc商场",
       "time_note": "活动时间: 2026-11-20 ~ 2027-01-01",
       "source": "Timable·香港活动",
-      "id": "9174d7645a0eeece"
+      "id": "d2f7787083e684f9"
     },
     {
       "title": "告罗士打酒店: 圣诞传奇 2026 @置地广场",
@@ -924,7 +763,7 @@
       "link": "https://timable.com/hk/cn/event/6af28fb301c3a2968eac9fd3/告罗士打酒店-圣诞传奇-",
       "time_note": "活动时间: 2026-11-20 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "01605856c476ff43"
+      "id": "1e7c78b608d44154"
     },
     {
       "title": "「冬日飘雪小镇」沉浸式雪国体验＠D‧PARK",
@@ -940,7 +779,7 @@
       "link": "https://timable.com/hk/cn/event/6ae052ee2c2d3a9160139ed0/冬日飘雪小镇-沉浸式雪国体验-D-PARK",
       "time_note": "活动时间: 2026-11-20 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "c7b2546269a27858"
+      "id": "97c05639fbeaf9aa"
     },
     {
       "title": "SKIPPY® Brand 「花生烘焙所」圣诞主题活动 @东荟城名店仓",
@@ -956,7 +795,7 @@
       "link": "https://timable.com/hk/cn/event/6ae0513f1415a73788c3327d/SKIPPY-Brand-花生烘焙所-圣诞主题活动-东荟城名店仓",
       "time_note": "活动时间: 2026-11-20 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "aa66b6580e1a6df5"
+      "id": "8a06074a2e2d4887"
     },
     {
       "title": "Citywalk X ART-ZOO 「Joy From The Stars 星愿圣诞」",
@@ -972,71 +811,7 @@
       "link": "https://timable.com/hk/cn/event/6aec327a216eeec1421973aa/CitywalkXART-ZOO-JoyFromTheStars星愿圣诞",
       "time_note": "活动时间: 2026-11-20 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "976e3e60c7cd127b"
-    },
-    {
-      "title": "洪湖公园秋季落羽杉",
-      "date_start": "2026-11-20",
-      "date_end": "2027-02-28",
-      "city": "深圳",
-      "district_raw": "其他",
-      "district": "其他",
-      "location": "深圳洪湖公园",
-      "category": "其他",
-      "price": "免费",
-      "is_free": "免费",
-      "link": "https://sz.bendibao.com/xiuxian/20261012/1014586.shtm",
-      "time_note": "活动时间: 2026.11.20-2027.02.28",
-      "source": "深圳本地宝·活动汇总",
-      "id": "5ca57f1620ebeacb"
-    },
-    {
-      "title": "ART-ZOO「Joy From The Stars 星愿圣诞」 @荃新天地",
-      "date_start": "2026-11-20",
-      "date_end": "2027-01-03",
-      "city": "香港",
-      "district_raw": "香港",
-      "district": "周边",
-      "location": "荃新天地",
-      "category": "其他",
-      "price": "免费",
-      "is_free": "免费",
-      "link": "https://timable.com/hk/cn/event/6aec327a216eeec1421973aa/CitywalkXART-ZOO-JoyFromTheStars星愿圣诞",
-      "time_note": "活动时间: 2026-11-20 ~ 2027-01-03",
-      "source": "Timable·香港活动",
-      "id": "9be09f9cfff33d3f"
-    },
-    {
-      "title": "ART-ZOO Joy From The Stars 星愿圣诞 2026  @荃新天地",
-      "date_start": "2026-11-20",
-      "date_end": "2027-01-03",
-      "city": "香港",
-      "district_raw": "香港",
-      "district": "周边",
-      "location": "荃新天地",
-      "category": "其他",
-      "price": "免费",
-      "is_free": "免费",
-      "link": "https://timable.com/hk/cn/event/6aec327a216eeec1421973aa/CitywalkXART-ZOO-JoyFromTheStars星愿圣诞",
-      "time_note": "活动时间: 2026-11-20 ~ 2027-01-03",
-      "source": "Timable·香港活动",
-      "id": "3b72552174214a03"
-    },
-    {
-      "title": "Santa’s Christmas Airway 圣诞梦幻航空 2026 @ifc商场",
-      "date_start": "2026-11-20",
-      "date_end": "2027-01-01",
-      "city": "香港",
-      "district_raw": "香港",
-      "district": "周边",
-      "location": "ifc商场",
-      "category": "其他",
-      "price": "免费",
-      "is_free": "免费",
-      "link": "https://timable.com/hk/cn/event/6aec3f19b80bcf9a3f2674d4/Santa-sChristmasAirway圣诞梦幻航空--圣诞中央客运大楼--ifc商场",
-      "time_note": "活动时间: 2026-11-20 ~ 2027-01-01",
-      "source": "Timable·香港活动",
-      "id": "57d698876dfff5e9"
+      "id": "450589ce25f49622"
     },
     {
       "title": "\"Starry Presents\"圣诞打卡装置2026 @利东街",
@@ -1052,7 +827,7 @@
       "link": "https://timable.com/hk/cn/event/6b0654823ebe58419e713437/StarryPresents-圣诞打卡装置2026-利东街",
       "time_note": "活动时间: 2026-11-20 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "b932a515cb4937a7"
+      "id": "7ffbee255c558b56"
     },
     {
       "title": "MIND.A.DAY Cover Cat 抢镜圣诞首映礼 2026 @如心广场",
@@ -1068,7 +843,7 @@
       "link": "https://timable.com/hk/cn/event/6b066ca5d77334a3cea9a09d/MIND-A-DAYCoverCat抢镜圣诞首映礼2026-如心广场",
       "time_note": "活动时间: 2026-11-20 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "961199dd0c95a640"
+      "id": "7a366b21cb87d0a1"
     },
     {
       "title": "MIND.A.DAY Cover Cat 抢镜圣诞首映礼 2026 @好运中心",
@@ -1084,7 +859,7 @@
       "link": "https://timable.com/hk/cn/event/6b06711cd77334a3ceaa0e2b/MIND-A-DAYCoverCat抢镜圣诞首映礼2026-如心广场",
       "time_note": "活动时间: 2026-11-20 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "4c3d5b0af98bb165"
+      "id": "5344f01ba3ff8530"
     },
     {
       "title": "\"MIND.A.DAY Cover Cat\" 菲林底片墙打卡装置 @翩滙坊",
@@ -1100,7 +875,7 @@
       "link": "https://timable.com/hk/cn/event/6b067317b9d49ee589d71dec/MIND-A-DAYCoverCat抢镜圣诞首映礼2026-如心广场",
       "time_note": "活动时间: 2026-11-20 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "4e73659436115426"
+      "id": "cd877de60bbe1794"
     },
     {
       "title": "姆明冬日暖心物语 2026 @PopCorn",
@@ -1116,7 +891,7 @@
       "link": "https://timable.com/hk/cn/event/6b11393ac9d6001957457c5f/姆明冬日暖心物语2026-PopCorn",
       "time_note": "活动时间: 2026-11-20 ~ 2027-01-02",
       "source": "Timable·香港活动",
-      "id": "10c5150931930030"
+      "id": "7d10ffd3baed6f73"
     },
     {
       "title": "\"Love Carries On\" 冬日探索之旅 2026 ＠THE SOUTHSIDE",
@@ -1132,7 +907,7 @@
       "link": "https://timable.com/hk/cn/event/6b21121fe6f009cf4ac7f645/LoveCarriesOn-打卡装置2026-THESOUTHSIDE",
       "time_note": "活动时间: 2026-11-20 ~ 2027-01-04",
       "source": "Timable·香港活动",
-      "id": "c316da75dbc91464"
+      "id": "ff6efa80b4b20236"
     },
     {
       "title": "The Coolest Xmas 零度冰雪乐园 2026 @荃湾广场",
@@ -1148,7 +923,7 @@
       "link": "https://timable.com/hk/cn/event/6ae85ee1d31eae1b872201b7/TheCoolestXmas零度冰雪乐园2026-荃湾广场",
       "time_note": "活动时间: 2026-11-21 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "b5821cba4de60451"
+      "id": "cf10d8992580a172"
     },
     {
       "title": "\"THE GUNDAM BASE HONG KONG \" 展览 @啟德双子汇",
@@ -1164,7 +939,7 @@
       "link": "https://timable.com/hk/cn/event/6aeab77401b2e8d0e9962b5d/THEGUNDAMBASEHONGKONG-展览-啟德双子汇",
       "time_note": "活动时间: 2026-11-21 ~ 2027-01-10",
       "source": "Timable·香港活动",
-      "id": "ce333d171782953a"
+      "id": "afea6e6c8482eae5"
     },
     {
       "title": "「冰蓝乐园 Rolling Xmas」 圣诞装饰 @新都会广场",
@@ -1180,7 +955,7 @@
       "link": "https://timable.com/hk/cn/event/6af548935a828187b9800c13/冰蓝乐园RollingXmas-圣诞装饰-新都会广场",
       "time_note": "活动时间: 2026-11-21 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "f32121ab23b3d1a3"
+      "id": "d9722d31d02c2712"
     },
     {
       "title": "圣诞小镇「壹」号车站 2026 ＠朗壹广场",
@@ -1196,7 +971,7 @@
       "link": "https://timable.com/hk/cn/event/6aeaff8c01b2e8d0e99b01c6/圣诞小镇-壹-号车站--朗壹广场",
       "time_note": "活动时间: 2026-11-21 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "37c00b6186375568"
+      "id": "f33ddec4d36c8291"
     },
     {
       "title": "「我画什么都是在画自己」郑皓中 展览",
@@ -1212,7 +987,7 @@
       "link": "https://timable.com/hk/cn/event/6afa9b2b6842ba2c82a47086/我画什么都是在画自己-郑皓中展览",
       "time_note": "活动时间: 2026-11-21 ~ 2027-01-09",
       "source": "Timable·香港活动",
-      "id": "d09332bb8cad43ef"
+      "id": "44fed4f564e12e49"
     },
     {
       "title": "圣诞筑梦小镇 2026 ＠裕民坊",
@@ -1228,7 +1003,7 @@
       "link": "https://timable.com/hk/cn/event/6ae976fcf3d1164a2d0c7ce0/圣诞筑梦小镇2026-裕民坊",
       "time_note": "活动时间: 2026-11-21 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "3e7a9248e645476c"
+      "id": "d51af36756999b34"
     },
     {
       "title": "TomBonia「冬日泡泡圣诞乐园」2026 @北角汇",
@@ -1244,39 +1019,7 @@
       "link": "https://timable.com/hk/cn/event/6b055fc8b9d49ee589cab1dd/TomBonia-冬日泡泡圣诞乐园-2026-北角汇",
       "time_note": "活动时间: 2026-11-21 ~ 2027-01-13",
       "source": "Timable·香港活动",
-      "id": "dc4f79eca77c9aca"
-    },
-    {
-      "title": "「冰蓝乐园 Rolling Xmas」 圣诞装饰 2026 @新都会广场",
-      "date_start": "2026-11-21",
-      "date_end": "2027-01-03",
-      "city": "香港",
-      "district_raw": "香港",
-      "district": "周边",
-      "location": "新都会广场",
-      "category": "其他",
-      "price": "免费",
-      "is_free": "免费",
-      "link": "https://timable.com/hk/cn/event/6af548935a828187b9800c13/冰蓝乐园RollingXmas-圣诞装饰-新都会广场",
-      "time_note": "活动时间: 2026-11-21 ~ 2027-01-03",
-      "source": "Timable·香港活动",
-      "id": "b2a82ab87368d019"
-    },
-    {
-      "title": "\"THE GUNDAM BASE HONG KONG\" 展览 @啟德双子汇",
-      "date_start": "2026-11-21",
-      "date_end": "2027-01-10",
-      "city": "香港",
-      "district_raw": "香港",
-      "district": "周边",
-      "location": "啟德双子汇",
-      "category": "展览",
-      "price": "免费",
-      "is_free": "免费",
-      "link": "https://timable.com/hk/cn/event/6aeab77401b2e8d0e9962b5d/THEGUNDAMBASEHONGKONG-展览-啟德双子汇",
-      "time_note": "活动时间: 2026-11-21 ~ 2027-01-10",
-      "source": "Timable·香港活动",
-      "id": "aae2a85050a6fd3b"
+      "id": "f24d912154e6ae62"
     },
     {
       "title": "「圣诞音乐馆: 璀璨圣诞之旅」@MegaBox",
@@ -1292,7 +1035,7 @@
       "link": "https://timable.com/hk/cn/event/6aec2f02216eeec14219366e/圣诞音乐馆-璀璨圣诞之旅--MegaBox",
       "time_note": "活动时间: 2026-11-23 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "d6823d7386c4f25d"
+      "id": "1e7250b8319171ac"
     },
     {
       "title": "2026深圳国际民俗演出季本月27日在欢乐港湾启幕",
@@ -1307,7 +1050,7 @@
       "link": "https://wtl.sz.gov.cn/xxgk/qt/gzdt/content/post_13071567.html",
       "source": "深圳文旅局·工作动态",
       "city": "深圳",
-      "id": "70ecfa3d9ed77a4e"
+      "id": "c0070595651d3b47"
     },
     {
       "title": "Snoopy 圣诞梦幻小镇 2026 @上水广场",
@@ -1323,7 +1066,7 @@
       "link": "https://timable.com/hk/cn/event/6b096372c6d750d88db498da/Snoopy圣诞梦幻小镇2026-上水广场",
       "time_note": "活动时间: 2026-11-23 ~ 2027-01-05",
       "source": "Timable·香港活动",
-      "id": "ea9e2177ddc0902b"
+      "id": "958e92004e49ee1d"
     },
     {
       "title": "「Snoopy 圣诞梦幻小镇」期间限定店",
@@ -1339,7 +1082,7 @@
       "link": "https://timable.com/hk/cn/event/6b09a71fc6d750d88db858a4/Snoopy圣诞梦幻小镇-期间限定店",
       "time_note": "活动时间: 2026-11-23 ~ 2027-01-05",
       "source": "Timable·香港活动",
-      "id": "5cc6e1a7453d896d"
+      "id": "49826105d714958f"
     },
     {
       "title": "\"Party with the Magic\" 迪士尼期间限定店",
@@ -1355,7 +1098,7 @@
       "link": "https://timable.com/hk/cn/event/6b0f7f78c6d750d88d0ab0c2/PartywiththeMagic-迪士尼期间限定店",
       "time_note": "活动时间: 2026-11-23 ~ 2027-01-04",
       "source": "Timable·香港活动",
-      "id": "a2947f53ccd5c8b2"
+      "id": "5d0ea31c59316283"
     },
     {
       "title": "\"X’MAS GIFT STREET\" 市集 2026",
@@ -1371,7 +1114,7 @@
       "link": "https://timable.com/hk/cn/event/6b122b0cc9d600195753c06c/LANDMARKNORTHX-MASGIFTSTREET-上水广场",
       "time_note": "活动时间: 2026-11-23 ~ 2027-01-04",
       "source": "Timable·香港活动",
-      "id": "bb61f345e225d447"
+      "id": "cdb4e2a667aac4b1"
     },
     {
       "title": "《葬送的芙莉莲特展》香港站",
@@ -1387,7 +1130,7 @@
       "link": "https://timable.com/hk/cn/event/6ae19b1517f5a5d6d26f191e/《葬送的芙莉莲特展》香港站",
       "time_note": "活动时间: 2026-11-24 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "67822cc244aafd74"
+      "id": "3daabb9819f4300a"
     },
     {
       "title": "Kakao Friends 《Ryan 10週年圣诞派对》/ 《Ryan 10週年圣诞交响乐》＠大埔超级城 元朗广场",
@@ -1403,7 +1146,7 @@
       "link": "https://timable.com/hk/cn/event/6aec5082cd056e688d35729a/KakaoFriends-Ryan10週年圣诞派对---Ryan10週年圣诞交响乐--大埔超级城元朗广场",
       "time_note": "活动时间: 2026-11-24 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "3560c7b213729ce8"
+      "id": "c70b1f51c98146b9"
     },
     {
       "title": "迪士尼乐园 Step Into Christmas Magic 圣诞企划 2026 @SOGO",
@@ -1419,7 +1162,7 @@
       "link": "https://timable.com/hk/cn/event/6afd2ddc85faf27549475c5c/迪士尼乐园StepIntoChristmasMagic圣诞企划2026-SOGO",
       "time_note": "活动时间: 2026-11-24 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "2cc77b0e4b4d4664"
+      "id": "4e3df7823af50688"
     },
     {
       "title": "\"Make it Gold\" 费列罗金莎璀璨金色圣诞展览 2026 @K11 Art Mall",
@@ -1435,23 +1178,7 @@
       "link": "https://timable.com/hk/cn/event/6b050455ed1c6932ca45be65/蔡卓妍-MakeitGold-费列罗金莎璀璨金色圣诞2026-K11ArtMall",
       "time_note": "活动时间: 2026-11-24 ~ 2027-01-02",
       "source": "Timable·香港活动",
-      "id": "4fa9ee666b168159"
-    },
-    {
-      "title": "迪士尼乐园 Step Into Christmas Magic 圣诞打卡装置 2026 @SOGO",
-      "date_start": "2026-11-24",
-      "date_end": "2027-01-03",
-      "city": "香港",
-      "district_raw": "香港",
-      "district": "周边",
-      "location": "SOGO",
-      "category": "展览",
-      "price": "免费",
-      "is_free": "免费",
-      "link": "https://timable.com/hk/cn/event/6afd2ddc85faf27549475c5c/迪士尼乐园StepIntoChristmasMagic圣诞企划2026-SOGO",
-      "time_note": "活动时间: 2026-11-24 ~ 2027-01-03",
-      "source": "Timable·香港活动",
-      "id": "c909f868a2df23c5"
+      "id": "c9e50292d0cf85a8"
     },
     {
       "title": "「香港冬日小镇．铜锣湾​」香港缤纷冬日巡礼 2026",
@@ -1467,7 +1194,7 @@
       "link": "https://timable.com/hk/cn/event/6af54d1501c3a2968ed0367d/「香港冬日小镇．铜锣湾​​」香港缤纷冬日巡礼 2026",
       "time_note": "活动时间: 2026-11-25 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "13e3e6fa2de771d2"
+      "id": "24b98de2ad47f187"
     },
     {
       "title": "「New Town Crystal Palace 星愿水晶殿」圣诞装饰 @新城市广场",
@@ -1483,23 +1210,7 @@
       "link": "https://timable.com/hk/cn/event/6af51e075a828187b97d9816/NewTownCrystalPalace星愿水晶殿--新城市广场",
       "time_note": "活动时间: 2026-11-25 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "cabd1bbe147d033c"
-    },
-    {
-      "title": "「New Town Crystal Palace 星愿水晶殿」圣诞装饰 2026 @新城市广场",
-      "date_start": "2026-11-25",
-      "date_end": "2027-01-03",
-      "city": "香港",
-      "district_raw": "香港",
-      "district": "周边",
-      "location": "新城市广场",
-      "category": "其他",
-      "price": "免费",
-      "is_free": "免费",
-      "link": "https://timable.com/hk/cn/event/6af51e075a828187b97d9816/NewTownCrystalPalace星愿水晶殿--新城市广场",
-      "time_note": "活动时间: 2026-11-25 ~ 2027-01-03",
-      "source": "Timable·香港活动",
-      "id": "e8b45292caecaf3b"
+      "id": "9210ca1c08e0df92"
     },
     {
       "title": "「圣诞小精灵寻踪之旅」打卡装置 2026 ＠浅水湾影湾园",
@@ -1515,7 +1226,7 @@
       "link": "https://timable.com/hk/cn/event/6b066351b9d49ee589d5c77e/圣诞小精灵寻踪之旅-打卡装置2026-浅水湾影湾园",
       "time_note": "活动时间: 2026-11-25 ~ 2027-01-01",
       "source": "Timable·香港活动",
-      "id": "783ea5665f74c870"
+      "id": "c7da375867356c74"
     },
     {
       "title": "《HAPPY GO RIDE 冬日歷险村》@西沙 GO PARK",
@@ -1531,7 +1242,7 @@
       "link": "https://timable.com/hk/cn/event/6af41c2a6842ba2c8248702f/西沙GOPARK-HAPPYGORIDE冬日歷险村-",
       "time_note": "活动时间: 2026-11-27 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "af234b2848d428d5"
+      "id": "a268870c14688da4"
     },
     {
       "title": "Chiikawa Clinic 主题区 @CHIIKAWA SHOP in HONG KONG",
@@ -1547,7 +1258,7 @@
       "link": "https://timable.com/hk/cn/event/6af5807c01c3a2968ed2f66f/ChiikawaClinic主题区-CHIIKAWASHOPinHONGKONG",
       "time_note": "活动时间: 2026-11-27 ~ 2027-01-12",
       "source": "Timable·香港活动",
-      "id": "9c852a4fb4b15779"
+      "id": "29c55cdcfd6bb845"
     },
     {
       "title": "李强主持召开国务院常务会议 听取推动高质量发展综合督查情况汇报等",
@@ -1562,23 +1273,7 @@
       "link": "https://www.gov.cn/yaowen/liebiao/202611/content_7087445.htm",
       "source": "深圳文旅局·工作动态",
       "city": "深圳",
-      "id": "4bd872afaf97557b"
-    },
-    {
-      "title": "HAPPY GO RIDE 冬日歷险村 2026 @GO PARK",
-      "date_start": "2026-11-27",
-      "date_end": "2027-01-03",
-      "city": "香港",
-      "district_raw": "香港",
-      "district": "周边",
-      "location": "",
-      "category": "其他",
-      "price": "免费",
-      "is_free": "免费",
-      "link": "https://timable.com/hk/cn/event/6af41c2a6842ba2c8248702f/HAPPY GO RIDE 冬日歷险村 2026 @GO PARK",
-      "time_note": "活动时间: 2026-11-27 ~ 2027-01-03",
-      "source": "Timable·香港活动",
-      "id": "5d1dabb133f97c1b"
+      "id": "d972a356ee19d9cd"
     },
     {
       "title": "卡比胖拉「冬日 Chill Sweet 美食『豚』」打卡装置 @西宝城",
@@ -1594,7 +1289,7 @@
       "link": "https://timable.com/hk/cn/event/6b0e5992c9d60019571ad15e/卡比胖拉-冬日ChillSweet美食-豚---西宝城",
       "time_note": "活动时间: 2026-11-27 ~ 2027-01-04",
       "source": "Timable·香港活动",
-      "id": "08868ba11019548f"
+      "id": "5909b49f5914f0f0"
     },
     {
       "title": "卡比胖拉「冬日 Chill Sweet 美食『豚』」打卡装置 @昇悦商场",
@@ -1610,7 +1305,7 @@
       "link": "https://timable.com/hk/cn/event/6b0e7297c9d60019571c441b/卡比胖拉-冬日ChillSweet美食-豚---昇悦商场",
       "time_note": "活动时间: 2026-11-27 ~ 2027-01-04",
       "source": "Timable·香港活动",
-      "id": "14119634cca76eb4"
+      "id": "aa8c9abbc4db5460"
     },
     {
       "title": "Angry Molly \"Princesses’ Christmas Club\" 迪士尼公主主题展览 2026 ＠apm",
@@ -1626,7 +1321,7 @@
       "link": "https://timable.com/hk/cn/event/6b10d04097f551eda8ccd101/Angry Molly \"Princesses’ Christmas Club\" 迪士尼公主主题展览 2026 ＠apm",
       "time_note": "活动时间: 2026-11-27 ~ 2027-01-04",
       "source": "Timable·香港活动",
-      "id": "00a37c24ec5061f0"
+      "id": "c2c2e75437e52983"
     },
     {
       "title": "「Hello Kitty Bowtiful: Christmas 红丝绒时尚」2026 期间限定店 @朗豪坊",
@@ -1642,7 +1337,7 @@
       "link": "https://timable.com/hk/cn/event/6af295dc6842ba2c8233fc96/HelloKittyBowtiful-Christmas红丝绒时尚精品店-2026-朗豪坊",
       "time_note": "活动时间: 2026-11-28 ~ 2027-01-10",
       "source": "Timable·香港活动",
-      "id": "e6dbeeb789a1d0b5"
+      "id": "91a7685f3982cd5b"
     },
     {
       "title": "「房与家之间 Between A House and A Home」展览",
@@ -1658,7 +1353,7 @@
       "link": "https://timable.com/hk/cn/event/6afd5300c659b857e593a2f9/房与家之间BetweenAHouseandAHome-展览",
       "time_note": "活动时间: 2026-11-28 ~ 2027-01-02",
       "source": "Timable·香港活动",
-      "id": "881605a57417e063"
+      "id": "02d85ef560600c8c"
     },
     {
       "title": "\"Chubby Xmas 2026\" @The Pulse",
@@ -1674,7 +1369,7 @@
       "link": "https://timable.com/hk/cn/event/6b09c306c9d6001957d1ea54/ChubbyXmas2026--ThePulse",
       "time_note": "活动时间: 2026-11-28 ~ 2027-01-04",
       "source": "Timable·香港活动",
-      "id": "02a60c84146ec26b"
+      "id": "d17215d8475e5806"
     },
     {
       "title": "芝麻街「Merry Sesame 宝贝圣诞派对」2026 @屯门市广场",
@@ -1690,7 +1385,7 @@
       "link": "https://timable.com/hk/cn/event/6b16647c9f9f7e984532840d/芝麻街-MerrySesame宝贝圣诞派对--屯门市广场",
       "time_note": "活动时间: 2026-11-28 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "39a42e14a94c9571"
+      "id": "f982cc0592d8af37"
     },
     {
       "title": "「灿若星辰: 生命中那些塑造了我们的人与风景」Bonnie Pang 个展",
@@ -1706,7 +1401,7 @@
       "link": "https://timable.com/hk/cn/event/6b0022f34af748c4b1085f8a/灿若星辰-生命中那些塑造了我们的人与风景-BonniePang个展",
       "time_note": "活动时间: 2026-11-28 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "90443d9f0c3f485e"
+      "id": "9e41c9f537f25142"
     },
     {
       "title": "圣诞狂欢弹跳嘉年华 2026 @合和商场",
@@ -1722,7 +1417,7 @@
       "link": "https://timable.com/hk/cn/event/6b065ae33ebe58419e7195f9/圣诞狂欢弹跳嘉年华2026-合和商场",
       "time_note": "活动时间: 2026-11-30 ~ 2027-01-07",
       "source": "Timable·香港活动",
-      "id": "defad15eada74a14"
+      "id": "90326018464f7820"
     },
     {
       "title": "\"Snow-Much-Fun\" 北欧圣诞飘雪国 @D2 Place",
@@ -1738,7 +1433,7 @@
       "link": "https://timable.com/hk/cn/event/6b0e7f294b636a24676ed20b/Snow-Much-Fun-北欧圣诞飘雪国-D2Place",
       "time_note": "活动时间: 2026-11-30 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "2e27182ce812bf30"
+      "id": "019c143cbc1a834a"
     },
     {
       "title": "「冬日光影交响曲」圣诞打卡装置 2026 @wwwtc mall",
@@ -1754,7 +1449,7 @@
       "link": "https://timable.com/hk/cn/event/6b0d4a9dc6d750d88df04b88/冬日光影交响曲-圣诞打卡装置2026-wwwtcmall",
       "time_note": "活动时间: 2026-11-30 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "ac8e4488f2aab571"
+      "id": "f20baf1fadc6fdc1"
     },
     {
       "title": "粉啵啵 Mr. Bubbles 抱「泡」暖心圣诞 2026 @信德中心",
@@ -1770,7 +1465,7 @@
       "link": "https://timable.com/hk/cn/event/6b0d31c6c6d750d88deedd70/粉啵啵Mr-Bubbles抱-泡-暖心圣诞-信德中心",
       "time_note": "活动时间: 2026-11-30 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "cf9121e8961fbded"
+      "id": "1247570ed791b962"
     },
     {
       "title": "Santa's Wonder Headquarters 圣诞奇妙总部 2026 ＠时代广场",
@@ -1786,7 +1481,7 @@
       "link": "https://timable.com/hk/cn/event/6b0ff13f4b636a2467809600/圣诞奇妙总部2026-时代广场",
       "time_note": "活动时间: 2026-11-30 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "a7ed59f7bc834d73"
+      "id": "d712800484a8369e"
     },
     {
       "title": "小心意 • 大众乐 2026",
@@ -1802,7 +1497,7 @@
       "link": "https://timable.com/hk/cn/event/6a8e53d1d7ad78bf4521e17f/小心意-大众乐2026",
       "time_note": "活动时间: 2026-12-01 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "a0aa4502a7260082"
+      "id": "e2edd9f586651620"
     },
     {
       "title": "Merry X'mas 星愿小镇 打卡装置 2026 @天晋滙",
@@ -1818,7 +1513,7 @@
       "link": "https://timable.com/hk/cn/event/6b0e4a0ec9d600195719d165/MerryX-mas星愿小镇打卡装置2026-天晋滙",
       "time_note": "活动时间: 2026-12-01 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "7986f594a41d9507"
+      "id": "5116b761f373ffa5"
     },
     {
       "title": "哥斯拉 \"Ani-One POP\" 期间限定店",
@@ -1834,7 +1529,7 @@
       "link": "https://timable.com/hk/cn/event/6b0e8beec9d60019571da6e1/哥斯拉Ani-OnePOP期间限定店",
       "time_note": "活动时间: 2026-12-01 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "bb8bb678ba33f7fb"
+      "id": "2658699c406a778d"
     },
     {
       "title": "SOAP STUDIO 圣诞期间限定店 2026",
@@ -1850,7 +1545,7 @@
       "link": "https://timable.com/hk/cn/event/6b0e8fefc6d750d88dfe19e4/SOAPSTUDIO圣诞期间限定店2026",
       "time_note": "活动时间: 2026-12-01 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "362f0c1fa4ecb2df"
+      "id": "05d81ad279ac4661"
     },
     {
       "title": "DINDONG圣诞魔幻梦乐园 2026 ＠始创中心",
@@ -1866,23 +1561,7 @@
       "link": "https://timable.com/hk/cn/event/6b10d52997f551eda8cd0a22/DINDONG圣诞魔幻梦乐园-始创中心",
       "time_note": "活动时间: 2026-12-01 ~ 2027-01-18",
       "source": "Timable·香港活动",
-      "id": "c5845b57865c3e9f"
-    },
-    {
-      "title": "Merry X'mas 星愿小镇 打卡装置 2026 @PopWalk",
-      "date_start": "2026-12-01",
-      "date_end": "2027-01-03",
-      "city": "香港",
-      "district_raw": "香港",
-      "district": "周边",
-      "location": "PopWalk",
-      "category": "展览",
-      "price": "免费",
-      "is_free": "免费",
-      "link": "https://timable.com/hk/cn/event/6b0e4a0ec9d600195719d165/MerryX-mas星愿小镇打卡装置2026-天晋滙",
-      "time_note": "活动时间: 2026-12-01 ~ 2027-01-03",
-      "source": "Timable·香港活动",
-      "id": "34e0f6698b823ab9"
+      "id": "8b222b76264f05ba"
     },
     {
       "title": "LOG-ON \"The Grand Chritmas Market\" 圣诞限定店 2026",
@@ -1898,7 +1577,7 @@
       "link": "https://timable.com/hk/cn/event/6b1a5baa97b27dea6c391139/LOG-ON-TheGrandChritmasMarket-圣诞限定店2026",
       "time_note": "活动时间: 2026-12-01 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "59354ee7dbd44c73"
+      "id": "5e0c4e5b07be050f"
     },
     {
       "title": "「圣诞光影印记」打卡装置 @圣诞奇幻季 2026",
@@ -1914,7 +1593,7 @@
       "link": "https://timable.com/hk/cn/event/6b1f7230e6f009cf4ab2bf91/圣诞光影印记-打卡装置@圣诞奇幻季 2026",
       "time_note": "活动时间: 2026-12-01 ~ 2027-01-01",
       "source": "Timable·香港活动",
-      "id": "83a0da3062f85938"
+      "id": "3695cccd26335b37"
     },
     {
       "title": "「VR 奇幻探索」体验 @圣诞奇幻季 2026",
@@ -1930,7 +1609,7 @@
       "link": "https://timable.com/hk/cn/event/6b1f755497b27dea6c8171ae/VR奇幻探索-体验@圣诞奇幻季 2026",
       "time_note": "活动时间: 2026-12-01 ~ 2027-01-31",
       "source": "Timable·香港活动",
-      "id": "af95f0618ee220fb"
+      "id": "405096fb6e5402d3"
     },
     {
       "title": "Hot Toys Marvel Studios《復仇者联盟5: 末日降临》主题展览 @围方",
@@ -1946,23 +1625,7 @@
       "link": "https://timable.com/hk/cn/event/6b01cbaec659b857e5d8229b/HotToysMarvelStudios-復仇者联盟5-末日降临-主题展-围方",
       "time_note": "活动时间: 2026-12-02 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "458a531980c43774"
-    },
-    {
-      "title": "圣诞狂欢弹跳嘉年华 2026 @合和商场",
-      "date_start": "2026-12-02",
-      "date_end": "2027-01-07",
-      "city": "香港",
-      "district_raw": "香港",
-      "district": "周边",
-      "location": "合和商场",
-      "category": "其他",
-      "price": "HK$50 起",
-      "is_free": "收费",
-      "link": "https://timable.com/hk/cn/event/6b065ae33ebe58419e7195f9/圣诞狂欢弹跳嘉年华2026-合和商场",
-      "time_note": "活动时间: 2026-12-02 ~ 2027-01-07",
-      "source": "Timable·香港活动",
-      "id": "6870174b3ab00604"
+      "id": "7a1abc358cedfbb0"
     },
     {
       "title": "红磡站「载遇 · 站见」冬日限定铁路展览 2026",
@@ -1978,7 +1641,7 @@
       "link": "https://timable.com/hk/cn/event/6b0fa83dc9d60019572d7014/红磡站-载遇-站见-冬日限定铁路展览2026",
       "time_note": "活动时间: 2026-12-02 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "a1dc0ba34fc13c72"
+      "id": "0a34b6ba70b61da9"
     },
     {
       "title": "「星愿「啟」航圣诞」打卡装置 2026",
@@ -1994,7 +1657,7 @@
       "link": "https://timable.com/hk/cn/event/6b0fed08c6d750d88d110508/「星愿「啟」航圣诞」打卡装置 2026",
       "time_note": "活动时间: 2026-12-02 ~ 2027-01-04",
       "source": "Timable·香港活动",
-      "id": "588d6455a20effd1"
+      "id": "457dcb62b6c05680"
     },
     {
       "title": "\"JISOO A CLICK CHRISTMAS\" 期间限定店 2026",
@@ -2010,7 +1673,7 @@
       "link": "https://timable.com/hk/cn/event/6b0feacdc6d750d88d10eaf2/\"JISOO A CLICK CHRISTMAS\" 期间限定店",
       "time_note": "活动时间: 2026-12-02 ~ 2027-01-04",
       "source": "Timable·香港活动",
-      "id": "8f876d9c296b1681"
+      "id": "46cb9eefb62d57a9"
     },
     {
       "title": "Cloverwood Christmas 2026 ＠海港城",
@@ -2026,7 +1689,7 @@
       "link": "https://timable.com/hk/cn/event/6b17d43a97f551eda82090b8/CloverwoodChristmas-海港城",
       "time_note": "活动时间: 2026-12-02 ~ 2027-01-02",
       "source": "Timable·香港活动",
-      "id": "cab57967519b8def"
+      "id": "c049ad864fbaae10"
     },
     {
       "title": "何泽「单色通道」摄影展览",
@@ -2042,7 +1705,7 @@
       "link": "https://timable.com/hk/cn/event/6b1614c79f9f7e98452e5ba7/何泽-单色通道-摄影展览",
       "time_note": "活动时间: 2026-12-03 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "7d3788f1444c92d4"
+      "id": "51d173fa971a528d"
     },
     {
       "title": "「画中世界」沉浸式艺术体验展览 @圣诞奇幻季 2026",
@@ -2058,7 +1721,7 @@
       "link": "https://timable.com/hk/cn/event/6b1f6e7197b27dea6c81191c/画中世界-沉浸式艺术体验",
       "time_note": "活动时间: 2026-12-03 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "59917727117cb063"
+      "id": "6f952a10339301b9"
     },
     {
       "title": "「这裏和那裏」林天苗 X 王功新 展览",
@@ -2074,7 +1737,7 @@
       "link": "https://timable.com/hk/cn/event/6b01f014c659b857e5d9af98/这裏和那裏-林天苗X王功新展览",
       "time_note": "活动时间: 2026-12-04 ~ 2027-05-09",
       "source": "Timable·香港活动",
-      "id": "c54fba7812b377a0"
+      "id": "673db58fc87462f3"
     },
     {
       "title": "「SOU・SOU 暖意圣诞」装置 @南丰纱厂",
@@ -2090,7 +1753,7 @@
       "link": "https://timable.com/hk/cn/event/6b0547574af748c4b14e415b/SOU-SOU暖意圣诞-装置-南丰纱厂",
       "time_note": "活动时间: 2026-12-04 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "3050a18710baea67"
+      "id": "ad9226e2499bb74a"
     },
     {
       "title": "《小魔女DoReMi》25週年纪念展",
@@ -2106,7 +1769,7 @@
       "link": "https://timable.com/hk/cn/event/6aebf32d01b2e8d0e9aa2c10/小魔女DoReMi-25週年纪念展",
       "time_note": "活动时间: 2026-12-04 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "f004ef3bc15a8d50"
+      "id": "c6f89cb5102b91d7"
     },
     {
       "title": "西九圣诞小镇 2026",
@@ -2122,7 +1785,7 @@
       "link": "https://timable.com/hk/cn/event/6b10fab4c9d60019574186a3/西九圣诞小镇 2026",
       "time_note": "活动时间: 2026-12-04 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "fc26b1ae84bb6460"
+      "id": "0154b5f03720d263"
     },
     {
       "title": "圣诞市集 @西九圣诞 2026",
@@ -2138,7 +1801,7 @@
       "link": "https://timable.com/hk/cn/event/6b10fd7d97f551eda8cf11d1/西九圣诞小镇 2026",
       "time_note": "活动时间: 2026-12-04 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "cf729a1a02047366"
+      "id": "f8d3bca53612cc2d"
     },
     {
       "title": "LolliPopi 圣诞小车神乐园 2026 ＠Mikiki",
@@ -2154,7 +1817,7 @@
       "link": "https://timable.com/hk/cn/event/6b1283949f9f7e9845fdba45/LolliPopi圣诞小车神乐园-Mikiki",
       "time_note": "活动时间: 2026-12-04 ~ 2027-01-04",
       "source": "Timable·香港活动",
-      "id": "dde59973b2a9a2d9"
+      "id": "33184377df305120"
     },
     {
       "title": "LolliPopi 「甜蜜烘焙圣诞」市集 2026",
@@ -2170,7 +1833,7 @@
       "link": "https://timable.com/hk/cn/event/6b12642fc9d60019575725f0/LolliPopi-甜蜜烘焙圣诞-市集",
       "time_note": "活动时间: 2026-12-04 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "58c8a30d852f5a05"
+      "id": "c8db9e8ca8989f57"
     },
     {
       "title": "Andy Warhol「 Blooming X'mas 狂想艺术乐园」＠Ocean PopWalk",
@@ -2186,7 +1849,7 @@
       "link": "https://timable.com/hk/cn/event/6b178f52c9d60019579d4e8c/AndyWarhol-BloomingX-mas狂想艺术乐园--OceanPopWalk",
       "time_note": "活动时间: 2026-12-04 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "f1d34e19a1f42861"
+      "id": "493fe3bfd91020d0"
     },
     {
       "title": "「马湾1868」点亮马湾圣诞节庆 2026",
@@ -2202,7 +1865,7 @@
       "link": "https://timable.com/hk/cn/event/6b04fe7ec659b857e5fdc51b/马湾1868-点亮马湾圣诞节庆2026",
       "time_note": "活动时间: 2026-12-05 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "ba468a8153d82598"
+      "id": "559aa77cb8fe49f8"
     },
     {
       "title": "「物我相融」飘雅活艺 群展",
@@ -2218,7 +1881,7 @@
       "link": "https://timable.com/hk/cn/event/6b0942254b636a2467255749/物我相融-飘雅活艺群展",
       "time_note": "活动时间: 2026-12-05 ~ 2027-04-03",
       "source": "Timable·香港活动",
-      "id": "79aecfbebb0cfad3"
+      "id": "e510ca9909c18d5e"
     },
     {
       "title": "「转眼之间」陈闪 个人展览",
@@ -2234,7 +1897,7 @@
       "link": "https://timable.com/hk/cn/event/6b092deec6d750d88db0f91f/转眼之间-个人展览",
       "time_note": "活动时间: 2026-12-05 ~ 2027-01-16",
       "source": "Timable·香港活动",
-      "id": "f2fdcb0461a10219"
+      "id": "9f72a744488702ec"
     },
     {
       "title": "冬日海岸浪漫圣诞庆典 2026 @澳南海岸",
@@ -2250,7 +1913,7 @@
       "link": "https://timable.com/hk/cn/event/6b0fafd24b636a24677db39e/冬日海岸浪漫圣诞庆典2026-澳南海岸",
       "time_note": "活动时间: 2026-12-05 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "7567d18fcf3116ba"
+      "id": "d5733459a75353b8"
     },
     {
       "title": "第22届“创意十二月”在龙华开幕",
@@ -2265,7 +1928,7 @@
       "link": "https://wtl.sz.gov.cn/whfw/whxw/content/post_13098874.html",
       "source": "深圳文旅局·文化服务",
       "city": "深圳",
-      "id": "2e3335e3513bb4e1"
+      "id": "be73a4d91f35eb19"
     },
     {
       "title": "维港圣诞市集 2026",
@@ -2281,7 +1944,7 @@
       "link": "https://timable.com/hk/cn/event/6aab6a9bd7ad78bf4543dd04/维港圣诞市集2026",
       "time_note": "活动时间: 2026-12-08 ~ 2027-02-14",
       "source": "Timable·香港活动",
-      "id": "052d5da1fab5c3c4"
+      "id": "c84ddab4cd6f8290"
     },
     {
       "title": "MOSCHINO \"TOY 2 Gummy Yummy\" 期间限定店",
@@ -2297,7 +1960,7 @@
       "link": "https://timable.com/hk/cn/event/6b178e09c9d60019579d2771/MOSCHINO-TOY2GummyYummy-期间限定店",
       "time_note": "活动时间: 2026-12-08 ~ 2027-01-02",
       "source": "Timable·香港活动",
-      "id": "19e1230ca410bbd7"
+      "id": "322d567bcc28d48f"
     },
     {
       "title": "「冰蓝牛仔圣诞」2026 @中环街市",
@@ -2313,7 +1976,7 @@
       "link": "https://timable.com/hk/cn/event/6b08f43cc9d6001957c5dc06/冰蓝牛仔圣诞-2026-中环街市",
       "time_note": "活动时间: 2026-12-09 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "7286e2a3414a7c43"
+      "id": "2e6a2b2033f7e495"
     },
     {
       "title": "「蓝色迷雾」锺宝伦 展览",
@@ -2329,7 +1992,7 @@
       "link": "https://timable.com/hk/cn/event/6b068aecd77334a3ceac4c52/蓝色迷雾-锺宝伦展览",
       "time_note": "活动时间: 2026-12-09 ~ 2027-01-02",
       "source": "Timable·香港活动",
-      "id": "7456645e63ecb578"
+      "id": "8437df8fe4a08fdf"
     },
     {
       "title": "「另类实境」陈瑞莹 x 叶伟靖 x 江俊雅 x 林国城 x 梅傲雪x 蚁颖琳 x 邓颖妍 展览",
@@ -2345,7 +2008,7 @@
       "link": "https://timable.com/hk/cn/event/6b0564bdd77334a3ce9d89f3/另类实境-陈瑞莹x叶伟靖x江俊雅x林国城x梅傲雪x蚁颖琳x邓颖妍展览",
       "time_note": "活动时间: 2026-12-10 ~ 2027-02-20",
       "source": "Timable·香港活动",
-      "id": "f06f9e9b76656060"
+      "id": "d7720327cdff6522"
     },
     {
       "title": "圣诞玩具嘉年华 2026 @THE ANGLE",
@@ -2361,7 +2024,7 @@
       "link": "https://timable.com/hk/cn/event/6b1a100797b27dea6c355ec1/圣诞玩具嘉年华2026",
       "time_note": "活动时间: 2026-12-10 ~ 2027-01-02",
       "source": "Timable·香港活动",
-      "id": "27cafef23bc7008b"
+      "id": "d4b25fda9dcc7139"
     },
     {
       "title": "玩转大馆马戏季 2026",
@@ -2377,7 +2040,7 @@
       "link": "https://timable.com/hk/cn/event/6a991797d7ad78bf45e7ab9f/玩转大馆马戏季2026",
       "time_note": "活动时间: 2026-12-11 ~ 2027-01-01",
       "source": "Timable·香港活动",
-      "id": "030ed0b7f6ea0d86"
+      "id": "977680b72971573c"
     },
     {
       "title": "暖笠笠可可市集 2026",
@@ -2393,7 +2056,7 @@
       "link": "https://timable.com/hk/cn/event/6b0e93e74b636a24676fb625/暖笠笠可可市集2026",
       "time_note": "活动时间: 2026-12-11 ~ 2027-01-27",
       "source": "Timable·香港活动",
-      "id": "05050d4d504ae1ef"
+      "id": "2403a24b8262e97d"
     },
     {
       "title": "Pixar 圣诞市集 2026",
@@ -2409,7 +2072,7 @@
       "link": "https://timable.com/hk/cn/event/6b12519ac9d6001957562c41/Pixar圣诞市集2026",
       "time_note": "活动时间: 2026-12-11 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "d3a900bae7167b92"
+      "id": "d6dcf23f312ec049"
     },
     {
       "title": "「香港啫喱物语」展览 ＠AIRSIDE",
@@ -2425,23 +2088,7 @@
       "link": "https://timable.com/hk/cn/event/6b052ff1c659b857e5008134/香港啫喱物语-展览-AIRSIDE",
       "time_note": "活动时间: 2026-12-11 ~ 2027-03-03",
       "source": "Timable·香港活动",
-      "id": "636ae06468f65cbe"
-    },
-    {
-      "title": "Pixar 圣诞市集 2026 @AIRSIDE",
-      "date_start": "2026-12-11",
-      "date_end": "2027-01-03",
-      "city": "香港",
-      "district_raw": "香港",
-      "district": "周边",
-      "location": "AIRSIDE",
-      "category": "市集",
-      "price": "免费",
-      "is_free": "免费",
-      "link": "https://timable.com/hk/cn/event/6b12519ac9d6001957562c41/Pixar圣诞市集2026-AIRSIDE",
-      "time_note": "活动时间: 2026-12-11 ~ 2027-01-03",
-      "source": "Timable·香港活动",
-      "id": "86fef3ca55128181"
+      "id": "41ace9bbe936bdd2"
     },
     {
       "title": "PHYPS MOTORCYCLE 官方授权系列期间限定店",
@@ -2457,7 +2104,7 @@
       "link": "https://timable.com/hk/cn/event/6b1a3562e6f009cf4a60e545/PHYPSMOTORCYCLE官方授权系列期间限定店",
       "time_note": "活动时间: 2026-12-11 ~ 2027-02-28",
       "source": "Timable·香港活动",
-      "id": "190ff6c0b3b17d13"
+      "id": "69b90ad8f164dee0"
     },
     {
       "title": "\"24hrs\" 展览",
@@ -2473,7 +2120,7 @@
       "link": "https://timable.com/hk/cn/event/6b1f692a6738f84ba796ab09/24hrs-展览",
       "time_note": "活动时间: 2026-12-11 ~ 2027-01-07",
       "source": "Timable·香港活动",
-      "id": "4fd4afcf490d479d"
+      "id": "602194308b898204"
     },
     {
       "title": "《新世纪GPX高智能方程式》35週年主题展览 @MegaHouse Festival 2026",
@@ -2489,7 +2136,7 @@
       "link": "https://timable.com/hk/cn/event/6b17c6a39f9f7e9845419bf4/新世纪GPX高智能方程式-35週年主题展览-MegaHouseFestival2026",
       "time_note": "活动时间: 2026-12-11 ~ 2027-01-10",
       "source": "Timable·香港活动",
-      "id": "072a9df51d5d42f2"
+      "id": "5ebca22667691449"
     },
     {
       "title": "陈奕迅 \"Recording Sessions with Mr. Eason Chan\" 现场录音音乐会 2026",
@@ -2505,7 +2152,7 @@
       "link": "https://timable.com/hk/cn/event/6ad1b4b255d23e3c571d576c/陈奕迅-新创举-连开26场不过唔係演唱会-",
       "time_note": "活动时间: 2026-12-12 ~ 2027-02-20",
       "source": "Timable·香港活动",
-      "id": "b5bb34459fbbdc32"
+      "id": "23a3d439ec979a7d"
     },
     {
       "title": "「玩转冬日园」圣诞装饰 @海洋公园",
@@ -2521,7 +2168,7 @@
       "link": "https://timable.com/hk/cn/event/6af56e3f01c3a2968ed1f7c7/玩转冬日园-圣诞装饰-海洋公园",
       "time_note": "活动时间: 2026-12-12 ~ 2027-01-10",
       "source": "Timable·香港活动",
-      "id": "2aff9adb7061799b"
+      "id": "2a415c4e86e42a0c"
     },
     {
       "title": "FF FAM \"BLOOMING CHRISTMAS\" 圣诞嘉年华 2026",
@@ -2537,7 +2184,7 @@
       "link": "https://timable.com/hk/cn/event/6b0ea75c4b636a246770a1a7/BLOOMINGCHRISTMAS-圣诞嘉年华2026",
       "time_note": "活动时间: 2026-12-12 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "fc9180499cd2ea50"
+      "id": "02a2a4091834dfa0"
     },
     {
       "title": "香港邮政 「冬日『印』记・鹿车漫『邮』西九」2026",
@@ -2553,7 +2200,7 @@
       "link": "https://timable.com/hk/cn/event/6b1b9f586738f84ba758d0fc/香港邮政-冬日-印-记-鹿车漫-邮-西九-",
       "time_note": "活动时间: 2026-12-12 ~ 2027-01-04",
       "source": "Timable·香港活动",
-      "id": "f221c5cc827c4c60"
+      "id": "a174439e71f5a4d6"
     },
     {
       "title": "「香港人眼泪的故事」展览",
@@ -2569,7 +2216,7 @@
       "link": "https://timable.com/hk/cn/event/6b1a799197b27dea6c3a979f/香港人眼泪的故事-展览",
       "time_note": "活动时间: 2026-12-13 ~ 2027-01-16",
       "source": "Timable·香港活动",
-      "id": "5925e70da4908d9d"
+      "id": "16dabf44bd336b14"
     },
     {
       "title": "Fortnum & Mason 季节限定礼品店 2026",
@@ -2585,7 +2232,7 @@
       "link": "https://timable.com/hk/cn/event/6b1fb96be6f009cf4ab68f33/Fortnum-Mason季节限定礼品店2026",
       "time_note": "活动时间: 2026-12-14 ~ 2027-02-21",
       "source": "Timable·香港活动",
-      "id": "832b4b41128c23a2"
+      "id": "02a57c05c84b0570"
     },
     {
       "title": "圣诞白雪雪美食好物市集",
@@ -2601,7 +2248,7 @@
       "link": "https://timable.com/hk/cn/event/6b1a5eefe6f009cf4a6303bf/圣诞白雪雪美食好物市集",
       "time_note": "活动时间: 2026-12-15 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "e9f1bf7069e2ef34"
+      "id": "a932a8f27d2fbb03"
     },
     {
       "title": "第三届全国优秀音乐剧展演在深圳开幕",
@@ -2616,7 +2263,7 @@
       "link": "https://wtl.sz.gov.cn/whfw/whxw/content/post_13112113.html",
       "source": "深圳文旅局·文化服务",
       "city": "深圳",
-      "id": "b31f8be4a3b50636"
+      "id": "320ae7f29be350c6"
     },
     {
       "title": "《Happy Wednesday 冬日仙境 》 圣诞表演 @跑马地马场",
@@ -2632,7 +2279,7 @@
       "link": "https://timable.com/hk/cn/event/6af567c15a828187b981aa94/HappyWednesday冬日仙境-圣诞表演-跑马地马场",
       "time_note": "活动时间: 2026-12-16 ~ 2027-01-20",
       "source": "Timable·香港活动",
-      "id": "3bd65e142d85d0ef"
+      "id": "90c43ba535ba019e"
     },
     {
       "title": "以演艺新空间培育音乐剧多元生态",
@@ -2647,7 +2294,7 @@
       "link": "https://wtl.sz.gov.cn/xxgk/qt/gzdt/content/post_13113627.html",
       "source": "深圳文旅局·工作动态",
       "city": "深圳",
-      "id": "6235c849d5c6b49c"
+      "id": "90c9999cc5d2a0a6"
     },
     {
       "title": "Bandai Gashapon「圣诞扭出惊喜」限定扭蛋机",
@@ -2663,7 +2310,7 @@
       "link": "https://timable.com/hk/cn/event/6b28febd792079f2cb66de15/BandaiGashapon-圣诞扭出惊喜-限定扭蛋机",
       "time_note": "活动时间: 2026-12-16 ~ 2027-01-04",
       "source": "Timable·香港活动",
-      "id": "377f3a4e27c2fa1c"
+      "id": "1c07892a49dd8865"
     },
     {
       "title": "「圣诞跨年企划: 抱紧暖烘烘 2026」@SOHO MARKET",
@@ -2679,23 +2326,7 @@
       "link": "https://timable.com/hk/cn/event/6b054b143ebe58419e656ee3/抱紧暖烘烘-圣诞跨年企划2026--SOHOMARKET",
       "time_note": "活动时间: 2026-12-17 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "e7669ff9fb019a85"
-    },
-    {
-      "title": "SOHO MARKET 「抱紧暖烘烘」圣诞跨年市集 2026",
-      "date_start": "2026-12-17",
-      "date_end": "2027-01-03",
-      "city": "香港",
-      "district_raw": "香港",
-      "district": "周边",
-      "location": "",
-      "category": "市集",
-      "price": "免费",
-      "is_free": "免费",
-      "link": "https://timable.com/hk/cn/event/6b054b143ebe58419e656ee3/抱紧暖烘烘-圣诞跨年企划2026--SOHOMARKET",
-      "time_note": "活动时间: 2026-12-17 ~ 2027-01-03",
-      "source": "Timable·香港活动",
-      "id": "a21e05444cdb613e"
+      "id": "4a2eafa968d4ead3"
     },
     {
       "title": "曲奇．芝麻美食市集 2026 @Merry Sesame 宝贝圣诞派对",
@@ -2711,7 +2342,7 @@
       "link": "https://timable.com/hk/cn/event/6b2202546738f84ba7ba328f/曲奇-芝麻美食市集-12月17日至1月3日登陆屯门市广场",
       "time_note": "活动时间: 2026-12-17 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "fbfed1aea258991f"
+      "id": "ce6eccaa7127e389"
     },
     {
       "title": "「香港地」巨型充气嘉年华 2026",
@@ -2727,7 +2358,7 @@
       "link": "https://timable.com/hk/cn/event/6ae2fa7aea5b5089ed671c74/香港地-巨型充气嘉年华",
       "time_note": "活动时间: 2026-12-18 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "4fd2a113d375e934"
+      "id": "a439a2760fd947ff"
     },
     {
       "title": "香港科学馆「遇见海洋」专题展览",
@@ -2743,7 +2374,7 @@
       "link": "https://timable.com/hk/cn/event/6b1fafafe6f009cf4ab60a03/香港科学馆-遇见海洋-专题展览",
       "time_note": "活动时间: 2026-12-18 ~ 2027-04-14",
       "source": "Timable·香港活动",
-      "id": "0517a37b550ec3b3"
+      "id": "0c745bc758210d7d"
     },
     {
       "title": "「庙语大屿」展览",
@@ -2759,7 +2390,7 @@
       "link": "https://timable.com/hk/cn/event/6b21109ae6f009cf4ac7e040/庙语大屿-展览",
       "time_note": "活动时间: 2026-12-18 ~ 2027-02-14",
       "source": "Timable·香港活动",
-      "id": "115390bd48ea133b"
+      "id": "3f63c2d94da844fe"
     },
     {
       "title": "SUNRISEPOP x《世界计画 缤纷舞台！ feat. 初音未来》期间限定店",
@@ -2775,23 +2406,7 @@
       "link": "https://timable.com/hk/cn/event/6b226a25d6e52df3c0acc5ae/SUNRISEPOPx-世界计画缤纷舞台-feat-初音未来-期间限定店",
       "time_note": "活动时间: 2026-12-18 ~ 2027-01-04",
       "source": "Timable·香港活动",
-      "id": "762f316506b01893"
-    },
-    {
-      "title": "「香港地」巨型充气嘉年华 2026",
-      "date_start": "2026-12-18",
-      "date_end": "2027-01-03",
-      "city": "香港",
-      "district_raw": "香港",
-      "district": "周边",
-      "location": "",
-      "category": "其他",
-      "price": "HK$165 起",
-      "is_free": "收费",
-      "link": "https://timable.com/hk/cn/event/6ae2fa7aea5b5089ed671c74/香港地-巨型充气嘉年华 2026",
-      "time_note": "活动时间: 2026-12-18 ~ 2027-01-03",
-      "source": "Timable·香港活动",
-      "id": "0e7a9625254db6a5"
+      "id": "f691f679e8f19902"
     },
     {
       "title": "刘德华 \"About Life\" 巡迴演唱会 2026/2027 香港站",
@@ -2807,7 +2422,7 @@
       "link": "https://timable.com/hk/cn/event/69e97f6fd4f08d0bd554c592/刘德华红馆演唱会2026",
       "time_note": "活动时间: 2026-12-18 ~ 2027-01-10",
       "source": "Timable·香港活动",
-      "id": "adad91448632ddf7"
+      "id": "72ef9ff8fbf84829"
     },
     {
       "title": "Merry Balloon Park 大型IP气球市集 @Merry Balloon Hong Kong 2026",
@@ -2823,7 +2438,22 @@
       "link": "https://timable.com/hk/cn/event/6b24c648d6e52df3c0df0896/MerryBalloonPark大型IP气球市集",
       "time_note": "活动时间: 2026-12-18 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "61fbd19a0cdf789d"
+      "id": "de36e9ed917c8511"
+    },
+    {
+      "title": "展览上新｜沧岫问道——关坚中国画展",
+      "date_start": "2026-12-18",
+      "date_end": "2027-01-17",
+      "city": "深圳",
+      "district_raw": "福田区",
+      "district": "福田",
+      "location": "关山月美术馆",
+      "category": "展览",
+      "price": "免费",
+      "is_free": "免费",
+      "link": "http://www.gsyart.com/exhibition_detail.action?id=2355",
+      "source": "关山月美术馆·正在展出",
+      "id": "7ea3797d1d6652e9"
     },
     {
       "title": "「Butter and Bites Fest 奶油圣诞派对」市集 2026",
@@ -2839,7 +2469,7 @@
       "link": "https://timable.com/hk/cn/event/6b066d0eb9d49ee589d69404/MIND-A-DAYCoverCat抢镜圣诞首映礼2026-如心广场",
       "time_note": "活动时间: 2026-12-19 ~ 2027-01-27",
       "source": "Timable·香港活动",
-      "id": "731554469454b9ce"
+      "id": "46ea531fc32e3370"
     },
     {
       "title": "好芝味市集 @北角汇",
@@ -2855,7 +2485,7 @@
       "link": "https://timable.com/hk/cn/event/6b113c33c9d600195745af40/好芝味市集-北角汇",
       "time_note": "活动时间: 2026-12-19 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "4008d97aaf027915"
+      "id": "6f234f2cd1b1b4bb"
     },
     {
       "title": "职趣童萌派对",
@@ -2871,7 +2501,7 @@
       "link": "https://timable.com/hk/cn/event/6b190e59c9d6001957ade306/职趣童萌派对",
       "time_note": "活动时间: 2026-12-19 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "7fe369c69bc34dd6"
+      "id": "6bb52833d7118837"
     },
     {
       "title": "圣诞精灵村 2026",
@@ -2887,7 +2517,7 @@
       "link": "https://timable.com/hk/cn/event/6b1bb8ba6738f84ba75ac370/圣诞精灵村2026",
       "time_note": "活动时间: 2026-12-19 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "fa24c393a2163f7b"
+      "id": "284fb5d8f2d4c2f4"
     },
     {
       "title": "黄埔天地铁道星遊 ＠Le Petit Prince X Zu and Pi",
@@ -2903,7 +2533,7 @@
       "link": "https://timable.com/hk/cn/event/6b22526a16c13c0d78d45fbb/黄埔天地铁道星遊-LePetitPrinceXZuandPi",
       "time_note": "活动时间: 2026-12-19 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "65f01023f5a51ba3"
+      "id": "78bcd7d396aa6bf6"
     },
     {
       "title": "\"Reflections\" 展览",
@@ -2919,7 +2549,7 @@
       "link": "https://timable.com/hk/cn/event/6b237449a9fabcdd3b46bed3/Reflections-展览",
       "time_note": "活动时间: 2026-12-19 ~ 2027-01-08",
       "source": "Timable·香港活动",
-      "id": "7c0345079dbc8abd"
+      "id": "ba68dd24a617d707"
     },
     {
       "title": "郑波 x Katrien Jacobs \"Liquid Hominid\" 展览",
@@ -2935,23 +2565,7 @@
       "link": "https://timable.com/hk/cn/event/6b23699aa9fabcdd3b45b4e4/郑波xKatrienJacobs-LiquidHominid-展览",
       "time_note": "活动时间: 2026-12-19 ~ 2027-01-10",
       "source": "Timable·香港活动",
-      "id": "93051225186c45c6"
-    },
-    {
-      "title": "好芝味市集 @北角汇周末美食市集",
-      "date_start": "2026-12-19",
-      "date_end": "2027-01-03",
-      "city": "香港",
-      "district_raw": "香港",
-      "district": "周边",
-      "location": "北角汇周末美食市集",
-      "category": "市集",
-      "price": "免费",
-      "is_free": "免费",
-      "link": "https://timable.com/hk/cn/event/6b113c33c9d600195745af40/好芝味市集-北角汇",
-      "time_note": "活动时间: 2026-12-19 ~ 2027-01-03",
-      "source": "Timable·香港活动",
-      "id": "5ea3cfc50def239f"
+      "id": "36988fde00757937"
     },
     {
       "title": "Home-run 收藏卡圣诞 Pop Up Store 2026",
@@ -2967,7 +2581,7 @@
       "link": "https://timable.com/hk/cn/event/6b28ee207651fe50ef870819/Home-run 收藏卡圣诞 Pop Up Store 2026",
       "time_note": "活动时间: 2026-12-21 ~ 2027-01-21",
       "source": "Timable·香港活动",
-      "id": "095924c734b83054"
+      "id": "5fdd8c0b56232a3b"
     },
     {
       "title": "AIA Carnival 友邦嘉年华 2026",
@@ -2983,7 +2597,7 @@
       "link": "https://timable.com/hk/cn/event/6ad8834e1415a737885046f2/AIACarnival友邦嘉年华2026",
       "time_note": "活动时间: 2026-12-22 ~ 2027-02-21",
       "source": "Timable·香港活动",
-      "id": "82fcc2350cac252b"
+      "id": "97a6cddb8ae8c66c"
     },
     {
       "title": "Art Tells 迷你圣诞树展览",
@@ -2999,7 +2613,22 @@
       "link": "https://timable.com/hk/cn/event/6b2b8bf4eeac0b59dc8d9024/ArtTells迷你圣诞树展览",
       "time_note": "活动时间: 2026-12-22 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "556700894800c74d"
+      "id": "b47d941e383e4eeb"
+    },
+    {
+      "title": "展览上新｜问梅 —— 许敦平中国画艺术展",
+      "date_start": "2026-12-22",
+      "date_end": "2027-03-07",
+      "city": "深圳",
+      "district_raw": "福田区",
+      "district": "福田",
+      "location": "关山月美术馆",
+      "category": "展览",
+      "price": "免费",
+      "is_free": "免费",
+      "link": "http://www.gsyart.com/exhibition_detail.action?id=2356",
+      "source": "关山月美术馆·正在展出",
+      "id": "1a03ae9642dce9f7"
     },
     {
       "title": "深圳美术馆建馆50周年系列展览和活动昨举行",
@@ -3014,7 +2643,7 @@
       "link": "https://wtl.sz.gov.cn/whfw/whxw/content/post_13131054.html",
       "source": "深圳文旅局·文化服务",
       "city": "深圳",
-      "id": "b7c4beb59eb3dd95"
+      "id": "5adfbe2986f31636"
     },
     {
       "title": "JAY B \"OUT OF PLACE\" 巡迴演唱会 2026-2027 香港站",
@@ -3030,7 +2659,7 @@
       "link": "https://timable.com/hk/cn/event/6b0fdf14c6d750d88d10648b/JAYB-OUTOFPLACE-巡迴演唱会2026香港站",
       "time_note": "活动时间: 2026-12-30 ~ 2027-01-31",
       "source": "Timable·香港活动",
-      "id": "1e0ecdfd6314c73d"
+      "id": "405190ee53476395"
     },
     {
       "title": "\"HOLIDAY HOUSE\" HYBE MUSIC GROUP 2027 SEASON’S GREETINGS POP-UP",
@@ -3046,7 +2675,7 @@
       "link": "https://timable.com/hk/cn/event/6b2a22747651fe50efa3258d/HYBEMUSICGROUP2027SEASON-SGREETINGSPOP-UP",
       "time_note": "活动时间: 2026-12-30 ~ 2027-01-15",
       "source": "Timable·香港活动",
-      "id": "9d6954a6dd989943"
+      "id": "60658aa1892a22d2"
     },
     {
       "title": "Jimmy Rice \"LOST VIBES\" 个人巡迴展览",
@@ -3062,7 +2691,7 @@
       "link": "https://timable.com/hk/cn/event/6b335cd250a2e6ba57c63639/Jimmy Rice \"LOST VIBES\" 个人巡迴展览",
       "time_note": "活动时间: 2026-12-30 ~ 2027-01-09",
       "source": "Timable·香港活动",
-      "id": "2e13750455616295"
+      "id": "aa88c6d70f96a0da"
     },
     {
       "title": "2026周传雄念念不忘再遇见plus演唱会深圳站",
@@ -3077,24 +2706,8 @@
       "link": "http://sz.bendibao.com/xiuxian/202694/1012231.shtm",
       "time_note": "活动时间: 2026.12.31-2027.01.01",
       "source": "深圳本地宝·活动汇总",
-      "id": "1e21af9a070809ab",
+      "id": "e824fdb5fd7e69ee",
       "city": "深圳"
-    },
-    {
-      "title": "2026周传雄念念不忘再遇见plus演唱会深圳站",
-      "date_start": "2026-12-31",
-      "date_end": "2027-01-01",
-      "city": "深圳",
-      "district_raw": "其他",
-      "district": "其他",
-      "location": "深圳湾体育中心“春茧”体育场",
-      "category": "演出",
-      "price": "需购票",
-      "is_free": "收费",
-      "link": "https://sz.bendibao.com/xiuxian/202694/1012231.shtm",
-      "time_note": "活动时间: 2026.12.31-2027.01.01",
-      "source": "深圳本地宝·活动汇总",
-      "id": "c34244a917d780ea"
     },
     {
       "title": "Tauceti (FR)  \"Elowen\" 新年音乐派对",
@@ -3110,7 +2723,7 @@
       "link": "https://timable.com/hk/cn/event/6b0d42f6c6d750d88defcf39/Tauceti-FR--Elowen新年派对-音乐会",
       "time_note": "活动时间: 2026-12-31 ~ 2027-01-01",
       "source": "Timable·香港活动",
-      "id": "539ed247fcac0e75"
+      "id": "7483c81184d163c7"
     },
     {
       "title": "Jer 柳应廷 x 泳儿 x 周吉佩 x VIVA 「新城市广场除夕倒数夜迎接 2027」",
@@ -3126,7 +2739,7 @@
       "link": "https://timable.com/hk/cn/event/6b2500a8d6e52df3c0e2b0c1/Jer柳应廷-泳儿-周吉佩-VIVA-新城市广场除夕倒数派对-2027",
       "time_note": "活动时间: 2026-12-31 ~ 2027-01-01",
       "source": "Timable·香港活动",
-      "id": "8e0f93ff8a8c0ec6"
+      "id": "81ab2f7bf1372796"
     },
     {
       "title": "郭富城 \"ICONIC MOMENT\" 啟德跨年演唱会26/27 香港站 演唱会 2026",
@@ -3142,7 +2755,7 @@
       "link": "https://timable.com/hk/cn/event/6976e21ff3100daf7429e17a/郭富城-ICONIC-世界巡迴演唱会Part22026香港站",
       "time_note": "活动时间: 2026-12-31 ~ 2027-01-01",
       "source": "Timable·香港活动",
-      "id": "7307b2daee965e02"
+      "id": "0244fa3113743b5b"
     },
     {
       "title": "星合有限公司「钉孤枝热血大乱斗」@玩转大馆马戏季 2026",
@@ -3158,23 +2771,7 @@
       "link": "https://timable.com/hk/cn/event/6b2caaf2eeac0b59dcb3a4a9/星合有限公司-钉孤枝热血大乱斗--玩转大馆马戏季2026",
       "time_note": "活动时间: 2026-12-31 ~ 2027-01-01",
       "source": "Timable·香港活动",
-      "id": "e475616bade218d8"
-    },
-    {
-      "title": "郭富城 \"ICONIC MOMENT\" 啟德跨年演唱会26/27 香港站",
-      "date_start": "2026-12-31",
-      "date_end": "2027-01-01",
-      "city": "香港",
-      "district_raw": "香港",
-      "district": "周边",
-      "location": "",
-      "category": "演出",
-      "price": "HK$480 起",
-      "is_free": "收费",
-      "link": "https://timable.com/hk/cn/event/6976e21ff3100daf7429e17a/郭富城-ICONIC-世界巡迴演唱会Part22026香港站",
-      "time_note": "活动时间: 2026-12-31 ~ 2027-01-01",
-      "source": "Timable·香港活动",
-      "id": "8a9ef697825ee707"
+      "id": "4fc5560c53cf61c5"
     },
     {
       "title": "染色体家族 \"THE NEXT CHAPTER\" 演唱会 2027 香港站",
@@ -3190,7 +2787,7 @@
       "link": "https://timable.com/hk/cn/event/6b09600ec9d6001957cceb11/染色体家族-THENEXTCHAPTER-新年演唱会2027",
       "time_note": "活动时间: 2027-01-01 ~ 2027-01-01",
       "source": "Timable·香港活动",
-      "id": "3661bce48bf4c5c6"
+      "id": "942961feeaf2aecd"
     },
     {
       "title": "《粤・乐・茶韵》茶馆剧场",
@@ -3206,7 +2803,7 @@
       "link": "https://timable.com/hk/cn/event/6b0d3ccac6d750d88def72a5/粤-乐-茶韵-茶馆剧场",
       "time_note": "活动时间: 2027-01-01 ~ 2027-02-28",
       "source": "Timable·香港活动",
-      "id": "fcbefddcb882a98a"
+      "id": "365af4eab42b6144"
     },
     {
       "title": "深圳·2027GTF创作未来·元旦场",
@@ -3221,7 +2818,7 @@
       "link": "https://www.douban.com/event/38178305/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "c6c4d0a45425cc39"
+      "id": "f231795aafc58f87"
     },
     {
       "title": "深圳AD06动漫展",
@@ -3236,7 +2833,7 @@
       "link": "https://www.douban.com/event/38203702/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "4f1a928b8df2ab6f"
+      "id": "db66eb98d0e284f1"
     },
     {
       "title": "指人儿新专辑《热血无用》巡演深圳站",
@@ -3251,7 +2848,7 @@
       "link": "https://www.douban.com/event/38145712/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "17cee373c3148a9e"
+      "id": "572f64606e2f949e"
     },
     {
       "title": "[早鸟特惠]深圳新年音乐会《梁祝&卡农》中外经典传世名曲音乐会",
@@ -3266,7 +2863,7 @@
       "link": "https://www.douban.com/event/38083768/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "84e6b4354857119c"
+      "id": "a1d454ee86e89b2e"
     },
     {
       "title": "2027新年音乐会-汤沐海 × 深圳歌剧舞剧院合唱团",
@@ -3281,7 +2878,7 @@
       "link": "https://www.douban.com/event/38202087/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "8dbd78f354c6b63b"
+      "id": "cf00a3a98fc82a57"
     },
     {
       "title": "「犬傲天｜头盔摇滚少女」2027新年首场Live演唱会-深圳站",
@@ -3296,7 +2893,7 @@
       "link": "https://www.douban.com/event/38080153/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "617c2e27a1f811dc"
+      "id": "d4604f28618a45ce"
     },
     {
       "title": "《聆听2027》世界十大经典爱情名曲新年音乐会（元旦专场）",
@@ -3311,7 +2908,7 @@
       "link": "https://www.douban.com/event/38179628/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "067ddc4bd6ece094"
+      "id": "54cf020d301e3f2d"
     },
     {
       "title": "《告别2026》—爱乐之城沉浸式治愈系新年音乐会·深圳站",
@@ -3326,7 +2923,7 @@
       "link": "https://www.douban.com/event/38174136/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "2b386aeb72099a6e"
+      "id": "001d8f4cd939a13a"
     },
     {
       "title": "龙岗新年古典音乐季——《中国交响乐团2027深圳新年音乐会》",
@@ -3341,7 +2938,7 @@
       "link": "https://www.douban.com/event/38137123/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "8aee767883e5719a"
+      "id": "af59d0e922284766"
     },
     {
       "title": "2027维也纳之声新年音乐会-维也纳宫廷圆舞曲交响乐团中国巡演·深圳站",
@@ -3356,7 +2953,7 @@
       "link": "https://www.douban.com/event/37972733/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "46af42464ee5c62d"
+      "id": "51b0d874d7596624"
     },
     {
       "title": "供销社乐队“今日开市”2026巡演-深圳站",
@@ -3371,7 +2968,7 @@
       "link": "https://www.douban.com/event/38177839/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "39105deff961ca38"
+      "id": "b8d747fb0f60e405"
     },
     {
       "title": "熊猫堂 G.A.M.E. 大湾区新年庆典演唱会-湾剧场",
@@ -3386,7 +2983,7 @@
       "link": "https://www.douban.com/event/38222217/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "55248b6b4c349bf0"
+      "id": "f0bc3102b7066978"
     },
     {
       "title": "「玩转微香港」微型艺术馆展览 2027",
@@ -3402,7 +2999,7 @@
       "link": "https://timable.com/hk/cn/event/6b1bd25de6f009cf4a79e045/玩转微香港-微型艺术馆展览2027",
       "time_note": "活动时间: 2027-01-01 ~ 2027-12-31",
       "source": "Timable·香港活动",
-      "id": "5f2dfc79c1dd9270"
+      "id": "5b240e98fb15050e"
     },
     {
       "title": "星海纪元-元旦机器人嘉年华",
@@ -3417,7 +3014,7 @@
       "link": "https://www.douban.com/event/38244272/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "502c36deb54732fe"
+      "id": "ba12da887c2376f6"
     },
     {
       "title": "奇妙嘿夜烛光音乐会“最伟大的作品”流行曲目钢琴&小提琴&大提琴演奏",
@@ -3432,7 +3029,7 @@
       "link": "https://www.douban.com/event/37970179/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "8987eae2b6a71732"
+      "id": "229295ee8f475c88"
     },
     {
       "title": "奇妙嘿夜烛光音乐会“夜的第七章”流行曲目钢琴&小提琴&大提琴演奏",
@@ -3447,7 +3044,7 @@
       "link": "https://www.douban.com/event/38006209/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "04d2eeb4feb141ba"
+      "id": "7d26d934254a4a51"
     },
     {
       "title": "李锺硕 \"For My WITH: The Royal Invitation\" 巡迴粉丝见面会 2027 香港站",
@@ -3463,7 +3060,7 @@
       "link": "https://timable.com/hk/cn/event/6b349682f3dacb8f65378628/李锺硕-ForMyWITH-TheRoyalInvitation-巡迴粉丝见面会2027香港站",
       "time_note": "活动时间: 2027-01-01 ~ 2027-01-01",
       "source": "Timable·香港活动",
-      "id": "493e053e4464c14a"
+      "id": "f821ae3150b1f96c"
     },
     {
       "title": "伦嘉乐「混乱指引」展览",
@@ -3479,7 +3076,7 @@
       "link": "https://timable.com/hk/cn/event/6b3608dd8a4ef692e9d5a218/伦嘉乐-混乱指引-展览",
       "time_note": "活动时间: 2027-01-01 ~ 2027-02-28",
       "source": "Timable·香港活动",
-      "id": "e26354550d0d0400"
+      "id": "a820444494c4da5f"
     },
     {
       "title": "好戏来了！全场半价！成人浪漫奇幻！治愈系《小王子》",
@@ -3494,7 +3091,7 @@
       "link": "https://www.douban.com/event/38154667/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "04a0cf1149b870de"
+      "id": "2da4ea05f647230a"
     },
     {
       "title": "零距离！互动破案！《暴雨将至2》环境式悬疑剧",
@@ -3509,7 +3106,23 @@
       "link": "https://www.douban.com/event/38211246/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "c8191997efaf4b0c"
+      "id": "5176c45b6d136f04"
+    },
+    {
+      "title": "交通银行之夜 BBC威尔士国家交响乐团2027新年音乐会",
+      "date_start": "2027-01-01",
+      "date_end": null,
+      "city": "深圳",
+      "district_raw": "福田区",
+      "district": "福田",
+      "location": "深圳音乐厅",
+      "category": "演出",
+      "price": "需购票",
+      "is_free": "收费",
+      "link": "https://www.szyyt.com/performance/show_100001108167168.html",
+      "time_note": "开演时间: 2027.01.01(星期五)   20:00",
+      "source": "深圳音乐厅·演出排期",
+      "id": "2ceb346d2122d92d"
     },
     {
       "title": "QWER \"ROCKATION: ROCKET LAUNCH!!\" 香港站2027",
@@ -3525,7 +3138,7 @@
       "link": "https://timable.com/hk/cn/event/6a570cb97cf1fb0d6e247633/QWER-ROCKATION-ROCKETLAUNCH---第二次巡迴演唱会香港站",
       "time_note": "活动时间: 2027-01-02 ~ 2027-01-02",
       "source": "Timable·香港活动",
-      "id": "11804971e25a8316"
+      "id": "f7ac564517b96b81"
     },
     {
       "title": "【元旦专场】爱乐之城·经典电影作品音乐会",
@@ -3540,7 +3153,7 @@
       "link": "https://www.douban.com/event/38183553/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "b75c5d80151724ba"
+      "id": "721f1fdfab21d547"
     },
     {
       "title": "2027·新年国风音乐会",
@@ -3555,7 +3168,7 @@
       "link": "https://www.douban.com/event/38183572/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "d7f0002525cc6310"
+      "id": "d5d00e1a6e984754"
     },
     {
       "title": "“比·柴”浪漫古典室内乐音乐会-罗湖站",
@@ -3570,7 +3183,7 @@
       "link": "https://www.douban.com/event/38173538/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "0ec6e8688da7889c"
+      "id": "255abd30573a6b9e"
     },
     {
       "title": "2027年1月2日《聆听2027》世界十大经典爱情名曲新年音乐会（元旦专场）",
@@ -3585,7 +3198,7 @@
       "link": "https://www.douban.com/event/38136724/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "65f25944d24a5897"
+      "id": "8edcbaa903df97ff"
     },
     {
       "title": "第二十四届中外艺术精品演出季【新年专场】爱乐之城·电影配乐交响音乐会",
@@ -3600,7 +3213,7 @@
       "link": "https://www.douban.com/event/38144085/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "9c5e6669563bd923"
+      "id": "9243b4cacd6e9329"
     },
     {
       "title": "2027 现场时刻 宝岛音乐祭-深圳站",
@@ -3615,7 +3228,7 @@
       "link": "https://www.douban.com/event/38189402/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "e589d35c2316976f"
+      "id": "74ab5263d32347a5"
     },
     {
       "title": "温哥华卧室流行怀旧迷幻Old Man Canyon巡演 深圳站",
@@ -3630,7 +3243,7 @@
       "link": "https://www.douban.com/event/38219154/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "128bd9906a64d3c5"
+      "id": "f2829527581c2652"
     },
     {
       "title": "第三届全国优秀音乐剧展演 原创音乐剧《喜欢你》",
@@ -3645,7 +3258,7 @@
       "link": "https://www.douban.com/event/38169789/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "7880bfc9ccba8ec0"
+      "id": "6ab1746b2721d63f"
     },
     {
       "title": "Electric Bloom Festival 2027",
@@ -3661,7 +3274,7 @@
       "link": "https://timable.com/hk/cn/event/6b28cd2eeeac0b59dc562347/ElectricBloomFestival2027",
       "time_note": "活动时间: 2027-01-02 ~ 2027-01-02",
       "source": "Timable·香港活动",
-      "id": "f2ffdb66b1a9582a"
+      "id": "e0225f4176b7eaa6"
     },
     {
       "title": "华禧艺术 青春回响2 千禧流行热歌 民乐音乐会",
@@ -3676,7 +3289,7 @@
       "link": "https://www.douban.com/event/38201232/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "f9950a031dcf86fd"
+      "id": "d7886f5be851feb5"
     },
     {
       "title": "浪花文创市集 @香港海洋文学阅读嘉年华 2027",
@@ -3692,7 +3305,7 @@
       "link": "https://timable.com/hk/cn/event/6b34b355ff2d950dc8954868/浪花文创市集-香港海洋文学阅读嘉年华2027",
       "time_note": "活动时间: 2027-01-02 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "c2387ce98e0a9771"
+      "id": "48324851084b3c5f"
     },
     {
       "title": "韦礼安✖蔡旻佑「如果可以我可以」演唱会",
@@ -3707,7 +3320,7 @@
       "link": "https://www.douban.com/event/38206991/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "1671211c698ba374"
+      "id": "6316caf2d852a409"
     },
     {
       "title": "《春之声·卡农》新年音乐会",
@@ -3722,7 +3335,7 @@
       "link": "https://www.douban.com/event/38190994/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "0cd505e95b15ae57"
+      "id": "443737dd63687b6e"
     },
     {
       "title": "2027维也纳之声新年音乐会-维也纳宫廷圆舞曲交响乐团中国巡演-坪山站",
@@ -3737,7 +3350,7 @@
       "link": "https://www.douban.com/event/38176744/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "53ea066a0d953d92"
+      "id": "a136d6703560e896"
     },
     {
       "title": "声音共和新年音乐季·深圳专场《Siyan x 反返》",
@@ -3752,7 +3365,7 @@
       "link": "https://www.douban.com/event/38194689/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "9b5b885ef3a57c6a"
+      "id": "81844a6564573609"
     },
     {
       "title": "2027「音你小队」 演唱会 深圳站",
@@ -3767,7 +3380,7 @@
       "link": "https://www.douban.com/event/38183142/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "74f2bf38ff482312"
+      "id": "97960713c4120182"
     },
     {
       "title": "LOOP VERSE·「环游宇宙」巡回演唱会-深圳站",
@@ -3782,7 +3395,7 @@
       "link": "https://www.douban.com/event/38185270/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "a0f728a8fa67c4b9"
+      "id": "1ed5ae3612928b4a"
     },
     {
       "title": "郑秀文《We Are Samily 开心茶聚》歌迷聚会",
@@ -3798,7 +3411,7 @@
       "link": "https://timable.com/hk/cn/event/6b167df4c9d6001957917beb/郑秀文-WeAreSamily开心茶聚-歌迷聚会",
       "time_note": "活动时间: 2027-01-03 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "e8f3e871283361bd"
+      "id": "0cf9144c57aacb21"
     },
     {
       "title": "《MyGO!!!!! 9th LIVE 「つなぎ目の向こうに」- 香港还想编 -》 演唱会 2027",
@@ -3814,7 +3427,7 @@
       "link": "https://timable.com/hk/cn/event/6adefe4f1415a73788b1409e/MyGO-----9thLIVE----目-向-----香港还想编--演唱会2027",
       "time_note": "活动时间: 2027-01-03 ~ 2027-01-03",
       "source": "Timable·香港活动",
-      "id": "871b2c5b08b78473"
+      "id": "4219de04a5a50e34"
     },
     {
       "title": "【戏聊八卦】话剧《致命发布会》-罗湖站",
@@ -3829,7 +3442,7 @@
       "link": "https://www.douban.com/event/38203696/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "21ec0eab0480f854"
+      "id": "a7ea3087021f3717"
     },
     {
       "title": "华禧艺术 春江花月（第二季）民族音乐会",
@@ -3844,7 +3457,7 @@
       "link": "https://www.douban.com/event/38202402/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "a94823631ca687ab"
+      "id": "45b75009602e093b"
     },
     {
       "title": "华禧艺术 侠骨柔情 影视金曲民乐主题音乐会",
@@ -3859,7 +3472,7 @@
       "link": "https://www.douban.com/event/38075096/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "a8b2f9ee2eb96264"
+      "id": "e58be0519ccd1132"
     },
     {
       "title": "「PIPE DREAMS 横樑梦」展览",
@@ -3875,7 +3488,7 @@
       "link": "https://timable.com/hk/cn/event/6b24ffd4a9fabcdd3b65509c/PIPEDREAMS横樑梦-展览",
       "time_note": "活动时间: 2027-01-05 ~ 2027-04-03",
       "source": "Timable·香港活动",
-      "id": "1efcc678b3d38a03"
+      "id": "152e0046c70305cf"
     },
     {
       "title": "第三届全国优秀音乐剧展演 音乐剧《织梦》",
@@ -3890,7 +3503,7 @@
       "link": "https://www.douban.com/event/38186588/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "2aab0d73ebc489a7"
+      "id": "26d64508e491f1a3"
     },
     {
       "title": "《光影之声: 从银幕到舞台》音乐剧 @艺穗节27",
@@ -3906,7 +3519,7 @@
       "link": "https://timable.com/hk/cn/event/6b28ac04eeac0b59dc531d15/光影之声-从银幕到舞台-音乐剧-艺穗节27",
       "time_note": "活动时间: 2027-01-06 ~ 2027-01-06",
       "source": "Timable·香港活动",
-      "id": "798ae6d9ac884e80"
+      "id": "db447c339311a085"
     },
     {
       "title": "刘惠鸣 x 余仲欣《梁祝》戏曲",
@@ -3922,7 +3535,7 @@
       "link": "https://timable.com/hk/cn/event/6b0d403a4b636a24675fe07b/刘惠鸣x余仲欣-梁祝-戏曲",
       "time_note": "活动时间: 2027-01-07 ~ 2027-01-07",
       "source": "Timable·香港活动",
-      "id": "b18f89a25ecea02f"
+      "id": "14cb77af70d66890"
     },
     {
       "title": "维也纳施特劳斯乐团2027新年音乐会",
@@ -3937,7 +3550,7 @@
       "link": "https://www.douban.com/event/37972982/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "5617295862196a74"
+      "id": "e2f359717d9c4be3"
     },
     {
       "title": "【东方歌舞团演出季】《东方回响》春晚传世金曲音乐会",
@@ -3952,7 +3565,7 @@
       "link": "https://www.douban.com/event/38205835/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "ad7e1a67e0dc5142"
+      "id": "8327d9b0a4088125"
     },
     {
       "title": "华禧艺术 次元漫游 动漫金曲 民乐音乐会",
@@ -3967,7 +3580,7 @@
       "link": "https://www.douban.com/event/38114361/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "c88bf95983b98689"
+      "id": "f2ab7144b4272ea9"
     },
     {
       "title": "BABYMONSTER \"CHOOM\" 世界巡迴演唱会 2027 香港站",
@@ -3983,7 +3596,7 @@
       "link": "https://timable.com/hk/cn/event/6a015d84b4b2e9056dd5dcc3/BABYMONSTER-CHOOM-世界巡迴演唱会2027香港站",
       "time_note": "活动时间: 2027-01-08 ~ 2027-01-10",
       "source": "Timable·香港活动",
-      "id": "21548f3dbeb22784"
+      "id": "75934629a5ceae70"
     },
     {
       "title": "「又嚟开」朱咪咪 慈善演唱会 2027",
@@ -3999,7 +3612,7 @@
       "link": "https://timable.com/hk/cn/event/6aea9952f0de2836cdfd497a/又嚟开-朱咪咪慈善演唱会",
       "time_note": "活动时间: 2027-01-08 ~ 2027-01-09",
       "source": "Timable·香港活动",
-      "id": "8e600eae2dc7235a"
+      "id": "b042663cb78b54b7"
     },
     {
       "title": "《我的音乐日记: 麦莱莱的超级玩具王国》音乐会 @香港小交响乐团",
@@ -4015,7 +3628,7 @@
       "link": "https://timable.com/hk/cn/event/6b0d201ec6d750d88dedb5da/我的音乐日记-麦莱莱的超级玩具王国-音乐会-香港小交响乐团",
       "time_note": "活动时间: 2027-01-08 ~ 2027-01-10",
       "source": "Timable·香港活动",
-      "id": "36529cf85a3c1ad0"
+      "id": "52e68d124231a38c"
     },
     {
       "title": "MNEMOZYNE x 山缪《奥菲尔之罪》专场音乐会 2027 香港站",
@@ -4031,7 +3644,7 @@
       "link": "https://timable.com/hk/cn/event/6b0fdc69c9d60019573012de/山缪-奥菲尔之罪-专场音乐会2027香港站",
       "time_note": "活动时间: 2027-01-08 ~ 2027-01-08",
       "source": "Timable·香港活动",
-      "id": "3881c5369aa19ba5"
+      "id": "6ba90f1b53191fc0"
     },
     {
       "title": "第三届全国优秀音乐剧展演 音乐剧《最后一颗子弹》",
@@ -4046,7 +3659,7 @@
       "link": "https://www.douban.com/event/38186501/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "0c3be976acb34686"
+      "id": "ca1d0343bf56f529"
     },
     {
       "title": "庄达菲「感，觉」Live Tour 深圳站",
@@ -4061,7 +3674,7 @@
       "link": "https://www.douban.com/event/38218214/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "90026e63ceb0cb68"
+      "id": "8d5bbc6aec9d262a"
     },
     {
       "title": "经典回响追忆家驹beyond金曲演唱会",
@@ -4076,7 +3689,7 @@
       "link": "https://www.douban.com/event/38207672/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "c5c2d45eaa88881a"
+      "id": "7878f35c082c1fd5"
     },
     {
       "title": "《英雄本色》再会英雄四十周年展览",
@@ -4092,7 +3705,7 @@
       "link": "https://timable.com/hk/cn/event/6b34943950a2e6ba57d91309/英雄本色-再会英雄四十周年展览",
       "time_note": "活动时间: 2027-01-08 ~ 2027-01-31",
       "source": "Timable·香港活动",
-      "id": "68dd304fe636d7f8"
+      "id": "42df3adae8f12c88"
     },
     {
       "title": "「冬日开怀集」系列: 《捣蛋四人组》舞台剧 @巴西鬼马剧团",
@@ -4108,7 +3721,7 @@
       "link": "https://timable.com/hk/cn/event/6afac0d001c3a2968e1fd3d8/捣蛋四人组-舞台剧-巴西鬼马剧团",
       "time_note": "活动时间: 2027-01-08 ~ 2027-01-10",
       "source": "Timable·香港活动",
-      "id": "b724148d0993de54"
+      "id": "635d0a62f6ac2641"
     },
     {
       "title": "紧急祭《愿世界如你所想》演唱会 2027",
@@ -4124,7 +3737,7 @@
       "link": "https://timable.com/hk/cn/event/6b09c56f4b636a24672d29ed/紧急祭-愿世界如你所想-演唱会2027",
       "time_note": "活动时间: 2027-01-09 ~ 2027-01-09",
       "source": "Timable·香港活动",
-      "id": "ac3c10921c8ccc9d"
+      "id": "f6ee53295de22852"
     },
     {
       "title": "BEAUZ \"BADDIELAND 2027\" 巡迴演唱会 2027 香港站",
@@ -4140,7 +3753,7 @@
       "link": "https://timable.com/hk/cn/event/6b0fe0cc4b636a24677ff0a4/BEAUZ-BADDIELAND2027-巡迴演唱会2027香港站",
       "time_note": "活动时间: 2027-01-09 ~ 2027-01-09",
       "source": "Timable·香港活动",
-      "id": "dadf7ce3fc915fd6"
+      "id": "e3e1b13fa752e86a"
     },
     {
       "title": "李龙基《新基遇》演唱会 2027",
@@ -4156,7 +3769,7 @@
       "link": "https://timable.com/hk/cn/event/6b19220c9f9f7e98454fbe86/李龙基-新基遇-演唱会2027",
       "time_note": "活动时间: 2027-01-09 ~ 2027-01-09",
       "source": "Timable·香港活动",
-      "id": "c2e461e68d18cbad"
+      "id": "8359bf1208fac36e"
     },
     {
       "title": "开圈行动｜ 中文说唱派对 深圳站 嘉宾：冯政FrieDrippin&露可羲",
@@ -4171,7 +3784,7 @@
       "link": "https://www.douban.com/event/38193673/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "91d0d95fc56ba0b7"
+      "id": "40a7c0819851f6b9"
     },
     {
       "title": "那英「我来，因为你在」巡回演唱会-深圳站",
@@ -4186,7 +3799,7 @@
       "link": "https://www.douban.com/event/38209845/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "2ec4062d3a0ba768"
+      "id": "d4063b9d2d2d9efd"
     },
     {
       "title": "Mr.Miss「十年之后」暨《先生小姐》发布十周年限定音乐会——深圳站",
@@ -4201,7 +3814,7 @@
       "link": "https://www.douban.com/event/38167138/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "624105c1aad5350d"
+      "id": "9cc3d055b68121fb"
     },
     {
       "title": "2027 邱锋泽 Dream Walkers 演唱会 深圳站",
@@ -4216,7 +3829,7 @@
       "link": "https://www.douban.com/event/38203402/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "2eb8d8de894db3ed"
+      "id": "2c87bf6db8d420d4"
     },
     {
       "title": "「我们为何歌唱」溯乐声音实验室2026/2027演出季·新年音乐会",
@@ -4231,7 +3844,7 @@
       "link": "https://www.douban.com/event/38210262/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "a636c5d79a34ff03"
+      "id": "8fbed79d24a177ff"
     },
     {
       "title": "拉赫林的疯狂一日",
@@ -4246,7 +3859,7 @@
       "link": "https://www.douban.com/event/38047941/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "a77da5e7180c8ed0"
+      "id": "0c66992621c64b02"
     },
     {
       "title": "龙岗新年古典音乐季——《王传越独唱音乐会》",
@@ -4261,7 +3874,7 @@
       "link": "https://www.douban.com/event/38137137/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "c85fd0b67611bc9b"
+      "id": "c3d24a4aac41de4c"
     },
     {
       "title": "沼泽「时间已回到这地方」新专巡演 （弦乐会）2026-2027 深圳站",
@@ -4276,7 +3889,7 @@
       "link": "https://www.douban.com/event/38151523/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "bf39598f8903beac"
+      "id": "8b0395435331ce67"
     },
     {
       "title": "黄子芳 x 香港芭蕾舞团《琴键上的足尖舞》芭蕾舞剧 @2026-27东区文化节",
@@ -4292,7 +3905,7 @@
       "link": "https://timable.com/hk/cn/event/6b210cf697b27dea6c9618c1/黄子芳x香港芭蕾舞团-琴键上的足尖舞-芭蕾舞剧-2026-27东区文化节",
       "time_note": "活动时间: 2027-01-09 ~ 2027-01-09",
       "source": "Timable·香港活动",
-      "id": "ae650eb8286e942b"
+      "id": "4b0ba41e3b863bf9"
     },
     {
       "title": "Michael Wilson x 张纬晴 \"Schumanns in Dialogue\" 音乐会",
@@ -4308,7 +3921,7 @@
       "link": "https://timable.com/hk/cn/event/6b24cf4ad6e52df3c0df9425/MichaelWilsonx张纬晴-SchumannsinDialogue-音乐会",
       "time_note": "活动时间: 2027-01-09 ~ 2027-01-09",
       "source": "Timable·香港活动",
-      "id": "78e663f2b222acba"
+      "id": "b7fcb269be5db6c2"
     },
     {
       "title": "歌声里 满满光——飞越彩虹童声合唱新年音乐会",
@@ -4323,7 +3936,7 @@
       "link": "https://www.douban.com/event/38243214/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "64ece30274c6ebda"
+      "id": "115a0c607a76257b"
     },
     {
       "title": "QZB \"Dreams To Dust\" 巡迴演唱会 2027 香港站",
@@ -4339,7 +3952,7 @@
       "link": "https://timable.com/hk/cn/event/6b28d0ba7651fe50ef8423b0/QZB-DreamsToDust-巡迴演唱会2027香港站",
       "time_note": "活动时间: 2027-01-09 ~ 2027-01-09",
       "source": "Timable·香港活动",
-      "id": "effa3cb3ead4c43c"
+      "id": "b1795df036e941b9"
     },
     {
       "title": "FUFUWA and family 『全家「FU」萌羊照相馆』2027 ＠沙田置富第一城",
@@ -4355,7 +3968,7 @@
       "link": "https://timable.com/hk/cn/event/6b33638965daea9cb3b0ce3d/FUFUWAandfamily-全家-FU-萌羊照相馆-2027-沙田置富第一城",
       "time_note": "活动时间: 2027-01-09 ~ 2027-03-09",
       "source": "Timable·香港活动",
-      "id": "39997ccc8d4573d0"
+      "id": "812c19b77923f410"
     },
     {
       "title": "FUFUWA and family「一线牵羊结缘祭」2027 ＠+WOO嘉湖",
@@ -4371,7 +3984,7 @@
       "link": "https://timable.com/hk/cn/event/6b33622250a2e6ba57c682b8/FUFUWAandfamily-一线牵羊结缘祭-2027--WOO嘉湖",
       "time_note": "活动时间: 2027-01-09 ~ 2027-03-09",
       "source": "Timable·香港活动",
-      "id": "0c19410aae0b3d6d"
+      "id": "bfb0d5225814631b"
     },
     {
       "title": "FUFUWA and family「羊眉吐气年宵大街」2027 ＠置富都会",
@@ -4387,7 +4000,7 @@
       "link": "https://timable.com/hk/cn/event/6b33613df3dacb8f65249371/FUFUWAandfamily-羊眉吐气年宵大街-2027-置富都会",
       "time_note": "活动时间: 2027-01-09 ~ 2027-03-09",
       "source": "Timable·香港活动",
-      "id": "6095cc35ea91dcc6"
+      "id": "7f0ecfe34d0c5dcc"
     },
     {
       "title": "FUFUWA and family「羊羊领先开运馆」2027 ＠马鞍山广场",
@@ -4403,7 +4016,55 @@
       "link": "https://timable.com/hk/cn/event/6b335fec65daea9cb3b0991e/FUFUWAandfamily-羊羊领先开运馆-2027-马鞍山广场",
       "time_note": "活动时间: 2027-01-09 ~ 2027-03-09",
       "source": "Timable·香港活动",
-      "id": "69d9a826403d8dd8"
+      "id": "1bffd687ac7fb369"
+    },
+    {
+      "title": "拉赫林的疯狂一日I",
+      "date_start": "2027-01-09",
+      "date_end": null,
+      "city": "深圳",
+      "district_raw": "福田区",
+      "district": "福田",
+      "location": "深圳音乐厅",
+      "category": "演出",
+      "price": "需购票",
+      "is_free": "收费",
+      "link": "https://www.szyyt.com/performance/show_100001026229427.html",
+      "time_note": "开演时间: 2027.01.09(星期六)   11:00",
+      "source": "深圳音乐厅·演出排期",
+      "id": "65d2933e8488a2cb"
+    },
+    {
+      "title": "拉赫林的疯狂一日II",
+      "date_start": "2027-01-09",
+      "date_end": null,
+      "city": "深圳",
+      "district_raw": "福田区",
+      "district": "福田",
+      "location": "深圳音乐厅",
+      "category": "演出",
+      "price": "需购票",
+      "is_free": "收费",
+      "link": "https://www.szyyt.com/performance/show_100001027669173.html",
+      "time_note": "开演时间: 2027.01.09(星期六)   16:00",
+      "source": "深圳音乐厅·演出排期",
+      "id": "bfc621c746329f0c"
+    },
+    {
+      "title": "拉赫林的疯狂一日III",
+      "date_start": "2027-01-09",
+      "date_end": null,
+      "city": "深圳",
+      "district_raw": "福田区",
+      "district": "福田",
+      "location": "深圳音乐厅",
+      "category": "演出",
+      "price": "需购票",
+      "is_free": "收费",
+      "link": "https://www.szyyt.com/performance/show_100001029737768.html",
+      "time_note": "开演时间: 2027.01.09(星期六)   20:30",
+      "source": "深圳音乐厅·演出排期",
+      "id": "025ff76e7aade7f0"
     },
     {
       "title": "礒部花凛 香港粉丝见面会 2027",
@@ -4419,7 +4080,7 @@
       "link": "https://timable.com/hk/cn/event/6b0949eb4b636a246725e2cb/礒部花凛粉丝见面会2027香港站",
       "time_note": "活动时间: 2027-01-10 ~ 2027-01-10",
       "source": "Timable·香港活动",
-      "id": "1cad3fc23fb54e93"
+      "id": "18f9da1f9eeff25d"
     },
     {
       "title": "香港玩具展 2027",
@@ -4435,7 +4096,7 @@
       "link": "https://timable.com/hk/cn/event/6b191c4597f551eda82e3d31/香港玩具展2027",
       "time_note": "活动时间: 2027-01-10 ~ 2027-01-13",
       "source": "Timable·香港活动",
-      "id": "8e63b7474f308b57"
+      "id": "5aabc18ad3e5c982"
     },
     {
       "title": "“致敬生命中最重要的人”【HONG KONG JAZZ QUARTET】香港爵士巨匠四重奏-湾剧场",
@@ -4450,7 +4111,7 @@
       "link": "https://www.douban.com/event/38223853/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "fcef8f6c9a063593"
+      "id": "e8868c887ba7df39"
     },
     {
       "title": "闪千手呈现｜Frost Children 2027 Live in Shenzhen",
@@ -4465,7 +4126,7 @@
       "link": "https://www.douban.com/event/38227286/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "278f68f2de8fa3a0"
+      "id": "a49815ce31163a18"
     },
     {
       "title": "声音共和新年音乐季·深圳专场《魏诗莹》",
@@ -4480,7 +4141,7 @@
       "link": "https://www.douban.com/event/38194663/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "f126d193c23539b8"
+      "id": "b9b66c4d88ece1ad"
     },
     {
       "title": "《旺影浮光》舞台剧",
@@ -4496,7 +4157,7 @@
       "link": "https://timable.com/hk/cn/event/6b2b5a49eeac0b59dc874bd9/旺影浮光-舞台剧",
       "time_note": "活动时间: 2027-01-10 ~ 2027-01-10",
       "source": "Timable·香港活动",
-      "id": "79a09d114736306c"
+      "id": "863424a1b6182891"
     },
     {
       "title": "胡睿文《既定之外》钢琴独奏会",
@@ -4512,7 +4173,7 @@
       "link": "https://timable.com/hk/cn/event/6b31cc2c792079f2cb363277/胡睿文-既定之外-钢琴独奏会",
       "time_note": "活动时间: 2027-01-10 ~ 2027-01-10",
       "source": "Timable·香港活动",
-      "id": "3e91f94347878187"
+      "id": "f2dd6aec7f6a73df"
     },
     {
       "title": "房俊文 × 曾建煌《告别Emo》剧场 @艺穗会27",
@@ -4528,7 +4189,7 @@
       "link": "https://timable.com/hk/cn/event/6b35fb831ab67de385975010/房俊文-曾建煌-告别Emo-剧场-艺穗会27",
       "time_note": "活动时间: 2027-01-10 ~ 2027-01-12",
       "source": "Timable·香港活动",
-      "id": "32c1e7e21cff31c7"
+      "id": "b1b013d0e85907cc"
     },
     {
       "title": "元朗区青年发展系列: 课外活动及职业博览 2026-2027",
@@ -4544,7 +4205,7 @@
       "link": "https://timable.com/hk/cn/event/6b360d528a4ef692e9d5ebc0/元朗区青年发展系列-课外活动及职业博览-2026-2027",
       "time_note": "活动时间: 2027-01-10 ~ 2027-01-10",
       "source": "Timable·香港活动",
-      "id": "6c959907e2ad091f"
+      "id": "bbe5b02878437508"
     },
     {
       "title": "《超时空辉耀姬！》1st Anniversary Pop-Up Event 2027",
@@ -4560,7 +4221,7 @@
       "link": "https://timable.com/hk/cn/event/6b2a239d792079f2cb830141/超时空辉耀姬--1stAnniversaryPop-UpEvent",
       "time_note": "活动时间: 2027-01-12 ~ 2027-02-01",
       "source": "Timable·香港活动",
-      "id": "c389aca8f6001a04"
+      "id": "9bd7fb86aba396e9"
     },
     {
       "title": "Maru Z x Aconitine Schale x M.A.D x NOVA \"Feel Alive\" 专辑发佈会 2027",
@@ -4576,7 +4237,7 @@
       "link": "https://timable.com/hk/cn/event/6b34ad75ff2d950dc8950dd2/MaruZxAconitineSchalexM-A-DxNOVA-FeelAlive-专辑发佈会2027",
       "time_note": "活动时间: 2027-01-12 ~ 2027-01-12",
       "source": "Timable·香港活动",
-      "id": "f0166f1d798cc1b8"
+      "id": "9ffb1ee93fff41df"
     },
     {
       "title": "《超时空辉耀姬！》一週年纪念期间限定店",
@@ -4592,7 +4253,7 @@
       "link": "https://timable.com/hk/cn/event/6b3606be8a4ef692e9d588f5/超时空辉耀姬--官方週年企划期间限定店",
       "time_note": "活动时间: 2027-01-12 ~ 2027-02-01",
       "source": "Timable·香港活动",
-      "id": "7434a9f5b5ea5be0"
+      "id": "67d465f7921eaff2"
     },
     {
       "title": "「冬日开怀集」系列: 泡泡实验室《玩转太空泡泡Show》（澳洲）",
@@ -4608,7 +4269,7 @@
       "link": "https://timable.com/hk/cn/event/6afd10d75b16fcf85e9490ab/冬日开怀集-系列-泡泡实验室-玩转太空泡泡Show--澳洲-",
       "time_note": "活动时间: 2027-01-13 ~ 2027-01-17",
       "source": "Timable·香港活动",
-      "id": "063c167bab558575"
+      "id": "55723ccb7529d1fc"
     },
     {
       "title": "陈卉蕾《第六届 即兴喜剧夜 IMPROV NIGHT》剧场栋笃笑演出",
@@ -4624,7 +4285,7 @@
       "link": "https://timable.com/hk/cn/event/6af585016842ba2c825a558f/陈卉蕾-第六届即兴喜剧夜IMPROVNIGHT-剧场栋笃笑演出",
       "time_note": "活动时间: 2027-01-15 ~ 2027-01-15",
       "source": "Timable·香港活动",
-      "id": "f2d841040eb75296"
+      "id": "2b04f8afb4d7bc00"
     },
     {
       "title": "「记忆之舟 Inherited Tides」梁俭丰 当代舞剧场",
@@ -4640,7 +4301,7 @@
       "link": "https://timable.com/hk/cn/event/6afd770eed1c6932cad4000a/记忆之舟InheritedTides-梁俭丰当代舞剧场",
       "time_note": "活动时间: 2027-01-15 ~ 2027-01-17",
       "source": "Timable·香港活动",
-      "id": "beb30aa37782d5c2"
+      "id": "b9de989aa76b8e4e"
     },
     {
       "title": "HVOB 亚洲巡迴演唱会 2027 香港站",
@@ -4656,7 +4317,7 @@
       "link": "https://timable.com/hk/cn/event/6afd722b4af748c4b1da98bb/HVOB亚洲巡迴演唱会2027香港站",
       "time_note": "活动时间: 2027-01-15 ~ 2027-01-15",
       "source": "Timable·香港活动",
-      "id": "f7815e6027b445ab"
+      "id": "b4e6661b249fc0f5"
     },
     {
       "title": "《我的家乡我的歌》民歌互动音乐会",
@@ -4671,7 +4332,7 @@
       "link": "https://www.douban.com/event/38209422/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "75374925a007089c"
+      "id": "38c9c318f9925483"
     },
     {
       "title": "1月15日玫瑰之约——著名女高音歌唱家罗莎·费奥拉独唱音乐会",
@@ -4686,7 +4347,7 @@
       "link": "https://www.douban.com/event/38209834/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "0b1fdeb73b4a1579"
+      "id": "3d7713a41f73a9a9"
     },
     {
       "title": "《依兰爱情故事》原唱|「遥哪走·海角篇」东北民谣代言人方天雷2027巡演 深圳站",
@@ -4701,7 +4362,7 @@
       "link": "https://www.douban.com/event/38141720/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "8a6c2a5988799636"
+      "id": "67a737bc004b587c"
     },
     {
       "title": "第三届全国优秀音乐剧展演 音乐剧《飞天》",
@@ -4716,7 +4377,7 @@
       "link": "https://www.douban.com/event/38169766/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "450379dd0d094f34"
+      "id": "798f941b96a2922c"
     },
     {
       "title": "「如虎愿望事务所」市集",
@@ -4732,7 +4393,7 @@
       "link": "https://timable.com/hk/cn/event/6b2a1fdbeeac0b59dc7358a0/如虎愿望事务所-市集",
       "time_note": "活动时间: 2027-01-15 ~ 2027-01-17",
       "source": "Timable·香港活动",
-      "id": "10d983a8e257d9ed"
+      "id": "5d8e55abe09e4c7b"
     },
     {
       "title": "Young K \"YOUNGEST\" 巡迴演唱会 2027 香港站",
@@ -4748,7 +4409,7 @@
       "link": "https://timable.com/hk/cn/event/6a5da8ffa0d75d7d50b4f82b/YoungK-YOUNGEST-巡迴演唱会2027香港站",
       "time_note": "活动时间: 2027-01-15 ~ 2027-01-15",
       "source": "Timable·香港活动",
-      "id": "5de95f9f3d47712f"
+      "id": "931867b1298f75ff"
     },
     {
       "title": "Yelo《PRETTY BAD》个人栋笃笑专场 @艺穗节27",
@@ -4764,7 +4425,7 @@
       "link": "https://timable.com/hk/cn/event/6b2b6b6ceeac0b59dc896874/Yelo-PRETTYBAD-个人栋笃笑专场-艺穗节27",
       "time_note": "活动时间: 2027-01-15 ~ 2027-01-15",
       "source": "Timable·香港活动",
-      "id": "091e56b0ccb50b6b"
+      "id": "532c0707ea0c775f"
     },
     {
       "title": "【惠民演出】百青乐集《弦键魔声》小提琴与钢琴音乐会",
@@ -4779,7 +4440,7 @@
       "link": "https://www.douban.com/event/38225315/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "cd1a2b24214bb553"
+      "id": "ecd315ebed9c8655"
     },
     {
       "title": "音乐剧《寻找李二狗》",
@@ -4794,7 +4455,7 @@
       "link": "https://www.douban.com/event/38227049/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "78a7e120325638d0"
+      "id": "296c491d91076747"
     },
     {
       "title": "正能量企鹅「花漾幸福新春园」2027 ＠新港城中心",
@@ -4810,7 +4471,7 @@
       "link": "https://timable.com/hk/cn/event/6b3211de792079f2cb3bd57a/正能量企鹅-花漾幸福新春园--新港城中心",
       "time_note": "活动时间: 2027-01-15 ~ 2027-02-21",
       "source": "Timable·香港活动",
-      "id": "51549da4e93f0202"
+      "id": "6d0d1abfb4750853"
     },
     {
       "title": "都敬秀 \"DAY OFF\" 巡迴演唱会 2027 香港站",
@@ -4826,7 +4487,7 @@
       "link": "https://timable.com/hk/cn/event/6a7ad15397024b799aa7bf12/都暻秀-DAYOFF-巡迴演唱会2026-2027香港站",
       "time_note": "活动时间: 2027-01-16 ~ 2027-01-16",
       "source": "Timable·香港活动",
-      "id": "dc9c017e1dcaa9fd"
+      "id": "56e2451a85d0850c"
     },
     {
       "title": "迪玛希2027年《声临万境》巡回演唱会深圳站",
@@ -4841,7 +4502,7 @@
       "link": "https://www.douban.com/event/38231940/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "e48589541e71aeca"
+      "id": "d41cb98abc837337"
     },
     {
       "title": "《梁祝》浪漫烛光国风音乐会",
@@ -4856,7 +4517,7 @@
       "link": "https://www.douban.com/event/38224720/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "caca3110fdfaf7ca"
+      "id": "6761eac8ee85b190"
     },
     {
       "title": "蒋易主演 爱丁堡艺穗节获奖剧作《驯鹿宝贝》-南山站",
@@ -4871,7 +4532,7 @@
       "link": "https://www.douban.com/event/38190427/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "d15e21407a543b1b"
+      "id": "89e12494b9f87f19"
     },
     {
       "title": "于意Yee「E」巡演-深圳站",
@@ -4886,7 +4547,7 @@
       "link": "https://www.douban.com/event/38169272/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "06cbce8597efe4c7"
+      "id": "a97361360ed0a888"
     },
     {
       "title": "“滢声竹韵”——陈滢竹独唱音乐会·深圳站",
@@ -4901,7 +4562,7 @@
       "link": "https://www.douban.com/event/38218207/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "5df22756aea8fd2a"
+      "id": "77950f0c2deb4158"
     },
     {
       "title": "Сова鸮 2027巡演｜俄罗斯新浪潮之星！深圳站",
@@ -4916,7 +4577,7 @@
       "link": "https://www.douban.com/event/38214545/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "111e2d05056d4be3"
+      "id": "ad71ce4fdd341184"
     },
     {
       "title": "丁海寅 \"Meet Me There\"  粉丝见面会 2027 香港站",
@@ -4932,7 +4593,7 @@
       "link": "https://timable.com/hk/cn/event/6b24ab00d6e52df3c0dc5a54/丁海寅-MeetMeThere-2027粉丝见面会香港站",
       "time_note": "活动时间: 2027-01-16 ~ 2027-01-16",
       "source": "Timable·香港活动",
-      "id": "0f26cefbaf32a101"
+      "id": "a4e583761e0d2929"
     },
     {
       "title": "深圳·新白马次元9号x深圳韭菜漫展",
@@ -4947,7 +4608,7 @@
       "link": "https://www.douban.com/event/38239077/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "d478676ee112d463"
+      "id": "5b4dbaef56d33910"
     },
     {
       "title": "《请回答1988》《鬼怪》浪漫烛光钢琴音乐会",
@@ -4962,7 +4623,7 @@
       "link": "https://www.douban.com/event/38170102/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "c4f3c57de33379e7"
+      "id": "39d182a75b66a002"
     },
     {
       "title": "让世界充满爱一港粤2027新年音乐汇（深圳站）",
@@ -4977,7 +4638,7 @@
       "link": "https://www.douban.com/event/38240576/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "abc9dd420aa4e4f2"
+      "id": "b31b39d895d22a43"
     },
     {
       "title": "BOYNEXTDOOR \"KNOCK ON Vol.2\" 巡迴演唱会 2027 香港站",
@@ -4993,7 +4654,7 @@
       "link": "https://timable.com/hk/cn/event/6a040c4e64b301ef52387227/BOYNEXTDOOR-KNOCKONVol-2-巡迴演唱会2027香港站",
       "time_note": "活动时间: 2027-01-16 ~ 2027-01-17",
       "source": "Timable·香港活动",
-      "id": "4a10c8d6cfb6adb7"
+      "id": "142483f00d20c304"
     },
     {
       "title": "《爱乐之城&梦中的婚礼》浪漫烛光钢琴音乐会",
@@ -5008,7 +4669,7 @@
       "link": "https://www.douban.com/event/38224733/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "cad31f7b388b06f2"
+      "id": "d62b65308921959b"
     },
     {
       "title": "第二十四届中外艺术精品演出季——柴可夫斯基《天鹅湖》主题音乐会",
@@ -5023,7 +4684,7 @@
       "link": "https://www.douban.com/event/38190157/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "2c30ae1bcb0b89d3"
+      "id": "6a20b59d2e18ecae"
     },
     {
       "title": "【机器狗上线】开心麻花爆笑奇谈大戏《开心聊斋.三生PLUS》",
@@ -5038,7 +4699,39 @@
       "link": "https://www.douban.com/event/38223150/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "bdb727b24a467635"
+      "id": "f73a3ede441255e2"
+    },
+    {
+      "title": "第二十四届中外艺术精品演出季  柴可夫斯基《天鹅湖》主题音乐会",
+      "date_start": "2027-01-16",
+      "date_end": null,
+      "city": "深圳",
+      "district_raw": "福田区",
+      "district": "福田",
+      "location": "深圳音乐厅",
+      "category": "演出",
+      "price": "需购票",
+      "is_free": "收费",
+      "link": "https://www.szyyt.com/performance/show_100001109529788.html",
+      "time_note": "开演时间: 2027.01.16(星期六)   19:30",
+      "source": "深圳音乐厅·演出排期",
+      "id": "5818dbda73b0080b"
+    },
+    {
+      "title": "“滢声竹韵”——陈滢竹独唱音乐会·深圳站",
+      "date_start": "2027-01-16",
+      "date_end": null,
+      "city": "深圳",
+      "district_raw": "福田区",
+      "district": "福田",
+      "location": "深圳音乐厅",
+      "category": "演出",
+      "price": "需购票",
+      "is_free": "收费",
+      "link": "https://www.szyyt.com/performance/show_100001112363933.html",
+      "time_note": "开演时间: 2027.01.16(星期六)   20:00",
+      "source": "深圳音乐厅·演出排期",
+      "id": "6f00b0547f5713cc"
     },
     {
       "title": "CHANGMO \"CONCRETE SPARK 2.0\" 巡迴演唱会 2026 香港站",
@@ -5054,7 +4747,7 @@
       "link": "https://timable.com/hk/cn/event/6b06af9db9d49ee589dc6252/CHANGMO-CONCRETESPARK2-0-巡迴演唱会2026香港站",
       "time_note": "活动时间: 2027-01-17 ~ 2027-01-17",
       "source": "Timable·香港活动",
-      "id": "e68d37f1129b0bc4"
+      "id": "9725c49c49e30897"
     },
     {
       "title": "岑宁儿 x 张贝芝 \"between you and me…\" 小巡迴演唱会 2027 香港站",
@@ -5070,7 +4763,7 @@
       "link": "https://timable.com/hk/cn/event/6b113fb1c9d600195745fdb6/岑宁儿x张贝芝-betweenyouandme--小巡迴演唱会2027香港站",
       "time_note": "活动时间: 2027-01-17 ~ 2027-01-21",
       "source": "Timable·香港活动",
-      "id": "368369605601b310"
+      "id": "232f49c0ea373e8d"
     },
     {
       "title": "CHANGMO x Paul Blanco \"CONCRETE SPARK 2.0\" 巡迴演唱会 2027 香港站",
@@ -5086,7 +4779,7 @@
       "link": "https://timable.com/hk/cn/event/6b225a8016c13c0d78d51e1d/CHANGMOxPaulBlanco-CONCRETESPARK2-0-巡迴演唱会2027香港站",
       "time_note": "活动时间: 2027-01-17 ~ 2027-01-17",
       "source": "Timable·香港活动",
-      "id": "a3ea1b0a123492e7"
+      "id": "e223ddf494b17025"
     },
     {
       "title": "比蜜甜-6501乐队2027巡演暨法茹克个人专辑发布 深圳站",
@@ -5101,7 +4794,7 @@
       "link": "https://www.douban.com/event/38223184/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "3b1a15500a2f933d"
+      "id": "b42a56093340cd41"
     },
     {
       "title": "深圳星幻动漫节2027第26届|深圳漫展",
@@ -5116,7 +4809,7 @@
       "link": "https://www.douban.com/event/38229402/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "dbdac03e2b7f5d8d"
+      "id": "b0f900f1ffe2691f"
     },
     {
       "title": "Bellaholics《友达以上 The In-Between》手铃音乐会",
@@ -5132,7 +4825,7 @@
       "link": "https://timable.com/hk/cn/event/6b24fbd016c13c0d780c6f48/Bellaholics《友达以上 The In-Between》手铃音乐会",
       "time_note": "活动时间: 2027-01-17 ~ 2027-01-17",
       "source": "Timable·香港活动",
-      "id": "b8d1722ad20494e1"
+      "id": "c44378fce498b40a"
     },
     {
       "title": "《好运来》籁之音歌行合唱团经典流行歌曲新年合唱音乐会",
@@ -5147,22 +4840,7 @@
       "link": "https://www.douban.com/event/38200208/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "1ccb37e2c2305832"
-    },
-    {
-      "title": "(早鸟7折）《好运来》籁之音歌行合唱团经典流行歌曲新年合唱音乐会",
-      "date_start": "2027-01-17",
-      "date_end": null,
-      "district_raw": "罗湖区",
-      "district": "罗湖",
-      "location": "深圳大剧院 深南东路5018号",
-      "category": "演出",
-      "price": "100.0元起",
-      "is_free": "收费",
-      "link": "https://www.douban.com/event/38200208/",
-      "source": "豆瓣同城·深圳热门活动",
-      "city": "深圳",
-      "id": "db2cb37bcfb73568"
+      "id": "dcc9a12ad7811557"
     },
     {
       "title": "容祖儿 \"Aura\" 巡迴演唱会 2027 香港站 @啟德主场馆",
@@ -5178,7 +4856,7 @@
       "link": "https://timable.com/hk/cn/event/66d6822ad56ce31a2f2418ff/容祖儿巡迴演唱会 2026 香港站 @啟德主场馆",
       "time_note": "活动时间: 2027-01-18 ~ 2027-01-24",
       "source": "Timable·香港活动",
-      "id": "c9801a3298c3b7f8"
+      "id": "c782b2c9bcfbbf85"
     },
     {
       "title": "「油蔴地警署光影之旅」第二期展览",
@@ -5194,7 +4872,7 @@
       "link": "https://timable.com/hk/cn/event/6b34b4fdff2d950dc8955c3a/油蔴地警署光影之旅-第二期展览",
       "time_note": "活动时间: 2027-01-18 ~ 2027-03-01",
       "source": "Timable·香港活动",
-      "id": "5e4210dc78fce179"
+      "id": "ff11cb8ef0eec04f"
     },
     {
       "title": "《2027新年交响音乐会》-深圳站",
@@ -5209,7 +4887,7 @@
       "link": "https://www.douban.com/event/38193660/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "06d111f59fe6e596"
+      "id": "e4fc9242c1263cf4"
     },
     {
       "title": "Gareth.T 汤令山 Coliseum 演唱会 2027",
@@ -5225,7 +4903,7 @@
       "link": "https://timable.com/hk/cn/event/6a4ef0024dc0b24de00562a3/Gareth-T汤令山红馆演唱会2027",
       "time_note": "活动时间: 2027-01-20 ~ 2027-01-23",
       "source": "Timable·香港活动",
-      "id": "ee5014437efa7f6d"
+      "id": "5f9d042753bd35a2"
     },
     {
       "title": "YOASOBI  \"SUPER PLANET\"  亚洲巡迴演唱会 2027 香港站",
@@ -5241,7 +4919,7 @@
       "link": "https://timable.com/hk/cn/event/692d050b67fc5f31050747f6/YOASOBI香港演唱会2026-27",
       "time_note": "活动时间: 2027-01-21 ~ 2027-01-22",
       "source": "Timable·香港活动",
-      "id": "f37d77ec8c6c57b7"
+      "id": "f2c3945051236c09"
     },
     {
       "title": "Mystery-E「笑运常开」迎羊年 2027  @太古城中心",
@@ -5257,7 +4935,7 @@
       "link": "https://timable.com/hk/cn/event/6b31eeef7651fe50ef589c37/Mystery-E-笑运常开-迎羊年-太古城中心",
       "time_note": "活动时间: 2027-01-21 ~ 2027-02-22",
       "source": "Timable·香港活动",
-      "id": "bb590426a0003bc9"
+      "id": "f68b7ca806a7dc7a"
     },
     {
       "title": "第三届全国优秀音乐剧展演 音乐剧《潮起大湾》",
@@ -5272,7 +4950,7 @@
       "link": "https://www.douban.com/event/38169727/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "ed6869897cf1b6ea"
+      "id": "88223c5631156bf7"
     },
     {
       "title": "SPICY & WARM: 冬日微温暖笠笠市集",
@@ -5288,7 +4966,7 @@
       "link": "https://timable.com/hk/cn/event/6b2a20e6eeac0b59dc73748a/SPICY-WARM-冬日微温暖笠笠市集",
       "time_note": "活动时间: 2027-01-22 ~ 2027-01-24",
       "source": "Timable·香港活动",
-      "id": "a20b2477d692119f"
+      "id": "34996c2680b82f66"
     },
     {
       "title": "深圳交响乐团2026-2027乐季--谭盾指挥·斯特拉文斯基-现代交响乐与协奏曲之夜",
@@ -5303,7 +4981,7 @@
       "link": "https://www.douban.com/event/38167832/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "a880d00037a9d01a"
+      "id": "e043ccf71677a8c2"
     },
     {
       "title": "笑林 OPEN MIC《烂GAG超渡大会》栋笃笑",
@@ -5319,7 +4997,23 @@
       "link": "https://timable.com/hk/cn/event/6b3609b0c0ad098cab7ee8af/笑林OPENMIC-烂GAG超渡大会-栋笃笑",
       "time_note": "活动时间: 2027-01-22 ~ 2027-01-22",
       "source": "Timable·香港活动",
-      "id": "1fec0d101a18aee9"
+      "id": "0d52dd4cd0404912"
+    },
+    {
+      "title": "深圳交响乐团2026-2027乐季——谭盾指挥·斯特拉文斯基-现代交响乐与协奏曲之夜",
+      "date_start": "2027-01-22",
+      "date_end": null,
+      "city": "深圳",
+      "district_raw": "福田区",
+      "district": "福田",
+      "location": "深圳音乐厅",
+      "category": "演出",
+      "price": "需购票",
+      "is_free": "收费",
+      "link": "https://www.szyyt.com/performance/show_100001105393844.html",
+      "time_note": "开演时间: 2027.01.22(星期五)   20:00",
+      "source": "深圳音乐厅·演出排期",
+      "id": "7e48bb9572c9341a"
     },
     {
       "title": "无限极广场新春市集 2027",
@@ -5335,7 +5029,7 @@
       "link": "https://timable.com/hk/cn/event/6b236c57d6e52df3c0c1d0e5/无限极广场新春市集2027",
       "time_note": "活动时间: 2027-01-23 ~ 2027-02-04",
       "source": "Timable·香港活动",
-      "id": "99b722268252ac6d"
+      "id": "52ce0d1a40d2a369"
     },
     {
       "title": "吴凤鸣《五个火滚的Betty》读剧",
@@ -5351,7 +5045,7 @@
       "link": "https://timable.com/hk/cn/event/6b236b8016c13c0d78eb8acc/吴凤鸣-五个火滚的Betty-读剧",
       "time_note": "活动时间: 2027-01-23 ~ 2027-01-24",
       "source": "Timable·香港活动",
-      "id": "4b759402491549aa"
+      "id": "e2c9ed9672dc9639"
     },
     {
       "title": "剧读实验室《曝光》读剧演出 @艺穗节27",
@@ -5367,7 +5061,7 @@
       "link": "https://timable.com/hk/cn/event/6b24ce1a16c13c0d780986b4/剧读实验室-曝光-读剧演出-艺穗节27",
       "time_note": "活动时间: 2027-01-23 ~ 2027-01-24",
       "source": "Timable·香港活动",
-      "id": "b06196968eb8cc1f"
+      "id": "2cee8d0b14c82ea3"
     },
     {
       "title": "1208 Studio六周年感谢祭 2027",
@@ -5383,7 +5077,7 @@
       "link": "https://timable.com/hk/cn/event/6b29fd157651fe50efa0acd8/1208Studio六周年感谢祭2027",
       "time_note": "活动时间: 2027-01-23 ~ 2027-01-23",
       "source": "Timable·香港活动",
-      "id": "651cb61c9823801d"
+      "id": "9697abb42c0957e7"
     },
     {
       "title": "MAMASMART 新春手作市集 2027",
@@ -5399,7 +5093,7 @@
       "link": "https://timable.com/hk/cn/event/6b2ca5d1eeac0b59dcb324d6/MAMASMART新春手作市集2027",
       "time_note": "活动时间: 2027-01-23 ~ 2027-01-31",
       "source": "Timable·香港活动",
-      "id": "856482a3eed0d75e"
+      "id": "2d72042c40abf65d"
     },
     {
       "title": "1.23《葡萄酒的香气有哪些？》| 实物对比葡萄酒闻香体验",
@@ -5414,7 +5108,7 @@
       "link": "https://www.douban.com/event/38243940/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "d1f2e4602c9b5cbc"
+      "id": "5d71104176383b70"
     },
     {
       "title": "深圳站《爱·永恒》理查德·克莱德曼新春钢琴音乐会",
@@ -5429,7 +5123,7 @@
       "link": "https://www.douban.com/event/37969833/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "e7267c20171722d7"
+      "id": "1bbc423af33f5b38"
     },
     {
       "title": "milet \"ASIA TOUR 2027\" 巡迴演唱会 2027 香港站",
@@ -5445,7 +5139,7 @@
       "link": "https://timable.com/hk/cn/event/6aa75b2958126ca83fb83d46/milet-ASIATOUR2027-巡迴演唱会2027香港站",
       "time_note": "活动时间: 2027-01-24 ~ 2027-01-24",
       "source": "Timable·香港活动",
-      "id": "899f70cb2bbfa19a"
+      "id": "1b687ffd1cd3f443"
     },
     {
       "title": "墨尔本迷幻放克 The Seven Ups 七喜四城巡演 深圳站",
@@ -5460,7 +5154,7 @@
       "link": "https://www.douban.com/event/38210815/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "6aaa9f1ee8a1b24c"
+      "id": "c0cf154f85f5ef83"
     },
     {
       "title": "2027粤港澳大湾区国际青年音乐周 丹尼尔·哈丁与 YMCG 管弦乐团深圳音乐会",
@@ -5475,7 +5169,23 @@
       "link": "https://www.douban.com/event/38256141/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "a52c3a417303a3e7"
+      "id": "f50ece5b773fefe8"
+    },
+    {
+      "title": "2027YMCG音乐周 丹尼尔·哈丁与 YMCG 管弦乐团深圳音乐会",
+      "date_start": "2027-01-24",
+      "date_end": null,
+      "city": "深圳",
+      "district_raw": "福田区",
+      "district": "福田",
+      "location": "深圳音乐厅",
+      "category": "演出",
+      "price": "需购票",
+      "is_free": "收费",
+      "link": "https://www.szyyt.com/performance/show_100001113796994.html",
+      "time_note": "开演时间: 2027.01.24(星期日)   15:00",
+      "source": "深圳音乐厅·演出排期",
+      "id": "411089a1496ac828"
     },
     {
       "title": "WESTLIFE 25週年纪念世界巡迴演唱会 2027 香港站",
@@ -5491,7 +5201,7 @@
       "link": "https://timable.com/hk/cn/event/6a016049b4b2e9056dd5fd98/WESTLIFE25週年世界巡迴演唱会2027香港站",
       "time_note": "活动时间: 2027-01-27 ~ 2027-01-30",
       "source": "Timable·香港活动",
-      "id": "17cb26dd49c9edbb"
+      "id": "08cd05fb561e0914"
     },
     {
       "title": "kanekoayano 亚洲巡迴演唱会 2027 香港站",
@@ -5507,7 +5217,7 @@
       "link": "https://timable.com/hk/cn/event/6b1678989f9f7e9845337fbb/kanekoayano亚洲巡迴演唱会2027香港站",
       "time_note": "活动时间: 2027-01-29 ~ 2027-01-29",
       "source": "Timable·香港活动",
-      "id": "534043a58556badf"
+      "id": "f41f2374e8efcef5"
     },
     {
       "title": "廖国敏《格拉斯与约翰．亚当斯生日快乐》音乐会",
@@ -5523,7 +5233,7 @@
       "link": "https://timable.com/hk/cn/event/6b1bd09a6738f84ba75cb212/廖国敏-格拉斯与约翰-亚当斯生日快乐-音乐会",
       "time_note": "活动时间: 2027-01-29 ~ 2027-01-29",
       "source": "Timable·香港活动",
-      "id": "32ee6bb4d213e3a7"
+      "id": "5e46d55586d72932"
     },
     {
       "title": "深圳歌剧舞剧院《咏春》舞剧 @「再遇湾区．精品巡礼」系列",
@@ -5539,7 +5249,7 @@
       "link": "https://timable.com/hk/cn/event/6b1a25116738f84ba7420726/深圳歌剧舞剧院《咏春》舞剧 @「再遇湾区．精品巡礼」系列",
       "time_note": "活动时间: 2027-01-29 ~ 2027-01-31",
       "source": "Timable·香港活动",
-      "id": "df1c1ed621e022f8"
+      "id": "f22a5339d82817fa"
     },
     {
       "title": "香港普罗乐团《钢琴三重奏：萧邦 x 佛瑞 x 诺瓦克》音乐会",
@@ -5555,7 +5265,7 @@
       "link": "https://timable.com/hk/cn/event/6b31ce68eeac0b59dc1d8916/香港普罗乐团-卢卓安x郑恩浩x许力行钢琴三重奏-",
       "time_note": "活动时间: 2027-01-29 ~ 2027-01-29",
       "source": "Timable·香港活动",
-      "id": "a3f8353ab301fb26"
+      "id": "096d1b10301a0949"
     },
     {
       "title": "乐童音乐家 AKMU \"AKDONGDEUL\" 亚洲巡迴演唱会 2027 香港站",
@@ -5571,7 +5281,7 @@
       "link": "https://timable.com/hk/cn/event/6ad6d18e2c2d3a916089a22f/AKMU乐童音乐家-AKDONGDEUL-亚洲巡迴演唱会2027香港站",
       "time_note": "活动时间: 2027-01-30 ~ 2027-01-30",
       "source": "Timable·香港活动",
-      "id": "5c37e94a3b29738a"
+      "id": "be5f3c2bb5754947"
     },
     {
       "title": "LIFE MART「火舞耀羊」大型年宵市集 2027",
@@ -5587,7 +5297,7 @@
       "link": "https://timable.com/hk/cn/event/6b17d2139f9f7e9845422868/LIFEMART-火舞耀羊-大型年宵市集2027",
       "time_note": "活动时间: 2027-01-30 ~ 2027-02-04",
       "source": "Timable·香港活动",
-      "id": "17788c6cc229990d"
+      "id": "b202deb64600a761"
     },
     {
       "title": "Mini Makers 儿童年宵市集 2027",
@@ -5603,7 +5313,7 @@
       "link": "https://timable.com/hk/cn/event/6b2b5ae7792079f2cb97e3fb/MiniMakers儿童年宵市集2027",
       "time_note": "活动时间: 2027-01-30 ~ 2027-01-31",
       "source": "Timable·香港活动",
-      "id": "de94dc3834ac1da5"
+      "id": "911465f50c1b5d46"
     },
     {
       "title": "第三届全国优秀音乐剧展演 音乐剧《鼓浪之声》",
@@ -5618,7 +5328,39 @@
       "link": "https://www.douban.com/event/38186525/",
       "source": "豆瓣同城·深圳热门活动",
       "city": "深圳",
-      "id": "8cedec2f1c52c981"
+      "id": "1e02c1a5962e5968"
+    },
+    {
+      "title": "安德拉什·席夫爵士与德累斯顿国家管弦乐团音乐会 I",
+      "date_start": "2027-01-30",
+      "date_end": null,
+      "city": "深圳",
+      "district_raw": "福田区",
+      "district": "福田",
+      "location": "深圳音乐厅",
+      "category": "演出",
+      "price": "需购票",
+      "is_free": "收费",
+      "link": "https://www.szyyt.com/performance/show_100001067532649.html",
+      "time_note": "开演时间: 2027.01.30(星期六)   20:00",
+      "source": "深圳音乐厅·演出排期",
+      "id": "27e2592d4b264e3a"
+    },
+    {
+      "title": "安德拉什·席夫爵士与德累斯顿国家管弦乐团音乐会 II",
+      "date_start": "2027-01-31",
+      "date_end": null,
+      "city": "深圳",
+      "district_raw": "福田区",
+      "district": "福田",
+      "location": "深圳音乐厅",
+      "category": "演出",
+      "price": "需购票",
+      "is_free": "收费",
+      "link": "https://www.szyyt.com/performance/show_100001068294823.html",
+      "time_note": "开演时间: 2027.01.31(星期日)   15:00",
+      "source": "深圳音乐厅·演出排期",
+      "id": "02a46929eb590435"
     },
     {
       "title": "「萌动新春・小熊猫春日花见」市集",
@@ -5634,7 +5376,7 @@
       "link": "https://timable.com/hk/cn/event/6b1bd752e6f009cf4a7a3184/萌动新春-小熊猫春日花见-市集",
       "time_note": "活动时间: 2027-02-01 ~ 2027-02-01",
       "source": "Timable·香港活动",
-      "id": "439608bea0d865ee"
+      "id": "454cb423abed9321"
     },
     {
       "title": "KATSEYE \"THE WILDWORLD\" 巡迴演唱会 2027 香港站",
@@ -5650,7 +5392,7 @@
       "link": "https://timable.com/hk/cn/event/6ae2cc1717f5a5d6d2846184/KATSEYE-THEWILDWORLD巡迴演唱会-",
       "time_note": "活动时间: 2027-02-01 ~ 2027-02-01",
       "source": "Timable·香港活动",
-      "id": "fdd16a30841ee55e"
+      "id": "7df15f110c337d9a"
     },
     {
       "title": "张家辉 《大娱乐骚》红馆演唱会 2027",
@@ -5666,23 +5408,7 @@
       "link": "https://timable.com/hk/cn/event/6ae837e3d31eae1b8720242b/张家辉红馆演唱会2027",
       "time_note": "活动时间: 2027-02-06 ~ 2027-02-08",
       "source": "Timable·香港活动",
-      "id": "bbcdb6f216b30e93"
-    },
-    {
-      "title": "张家辉《大娱乐骚》红馆演唱会 2027",
-      "date_start": "2027-02-06",
-      "date_end": "2027-02-10",
-      "city": "香港",
-      "district_raw": "香港",
-      "district": "周边",
-      "location": "",
-      "category": "演出",
-      "price": "HK$580 起",
-      "is_free": "收费",
-      "link": "https://timable.com/hk/cn/event/6ae837e3d31eae1b8720242b/张家辉红馆演唱会2027",
-      "time_note": "活动时间: 2027-02-06 ~ 2027-02-10",
-      "source": "Timable·香港活动",
-      "id": "a049320abf3fc59d"
+      "id": "3a655d1849b9c447"
     },
     {
       "title": "林村许愿节 2027",
@@ -5698,7 +5424,39 @@
       "link": "https://timable.com/hk/cn/event/6b31e16c792079f2cb37f86c/林村许愿节 2027",
       "time_note": "活动时间: 2027-02-06 ~ 2027-02-14",
       "source": "Timable·香港活动",
-      "id": "46d054663c3e8b55"
+      "id": "8b34fce3c7aa9b0f"
+    },
+    {
+      "title": "2027深圳韦尔比耶音乐周 开幕音乐会—民族瑰宝",
+      "date_start": "2027-02-09",
+      "date_end": null,
+      "city": "深圳",
+      "district_raw": "福田区",
+      "district": "福田",
+      "location": "深圳音乐厅",
+      "category": "演出",
+      "price": "需购票",
+      "is_free": "收费",
+      "link": "https://www.szyyt.com/performance/show_100001062685787.html",
+      "time_note": "开演时间: 2027.02.09(星期二)   20:00",
+      "source": "深圳音乐厅·演出排期",
+      "id": "1c57b662d417516c"
+    },
+    {
+      "title": "2027深圳韦尔比耶音乐周 变奏与私语",
+      "date_start": "2027-02-10",
+      "date_end": null,
+      "city": "深圳",
+      "district_raw": "福田区",
+      "district": "福田",
+      "location": "深圳音乐厅",
+      "category": "演出",
+      "price": "需购票",
+      "is_free": "收费",
+      "link": "https://www.szyyt.com/performance/show_100001063394739.html",
+      "time_note": "开演时间: 2027.02.10(星期三)   11:00",
+      "source": "深圳音乐厅·演出排期",
+      "id": "a4b4402256ffa91f"
     },
     {
       "title": "tiny yawn \"into the blue.\" 巡迴演唱会 2027 香港站",
@@ -5714,7 +5472,7 @@
       "link": "https://timable.com/hk/cn/event/6b1a80826738f84ba746e5a6/tinyyawn-intotheblue--巡迴演唱会2027香港站",
       "time_note": "活动时间: 2027-02-13 ~ 2027-02-13",
       "source": "Timable·香港活动",
-      "id": "abe2054d10380a5d"
+      "id": "54a6647aaeb72212"
     },
     {
       "title": "PERSES \"OUR TIME\" 演场会 2027 香港站",
@@ -5730,7 +5488,7 @@
       "link": "https://timable.com/hk/cn/event/6b2a249ceeac0b59dc73a55b/PERSES-OURTIME-演场会2027香港站",
       "time_note": "活动时间: 2027-02-13 ~ 2027-02-13",
       "source": "Timable·香港活动",
-      "id": "b7c313033573b35b"
+      "id": "09f46e088d82c660"
     },
     {
       "title": "圭贤 KYUHYUN \"CONTINUE\" 亚洲巡迴演唱会 2027 香港站",
@@ -5746,7 +5504,7 @@
       "link": "https://timable.com/hk/cn/event/6aeae07901b2e8d0e998dcd3/圭贤KYUHYUN-CONTINUE-亚洲巡迴演唱会2027香港站",
       "time_note": "活动时间: 2027-02-13 ~ 2027-02-14",
       "source": "Timable·香港活动",
-      "id": "148e5fba3d0cd0e4"
+      "id": "630da9b177eb10fc"
     },
     {
       "title": "NEXZ \"SAUCIN' THE WORLD\" 亚洲巡迴演唱会 2027 香港站",
@@ -5762,7 +5520,7 @@
       "link": "https://timable.com/hk/cn/event/6ad6d76c2c2d3a916089f069/NEXZ-SAUCIN-THEWORLD-亚洲巡迴演唱会香港站",
       "time_note": "活动时间: 2027-02-14 ~ 2027-02-14",
       "source": "Timable·香港活动",
-      "id": "8d5f3e023803f9c7"
+      "id": "51b34aac42c93f16"
     },
     {
       "title": "香港宠物节 2027",
@@ -5778,7 +5536,7 @@
       "link": "https://timable.com/hk/cn/event/6b2ca2d3792079f2cbc6a984/香港宠物节2027",
       "time_note": "活动时间: 2027-02-18 ~ 2027-02-21",
       "source": "Timable·香港活动",
-      "id": "11756c6d947f7e91"
+      "id": "6692c541d21e82e1"
     },
     {
       "title": "北谷洋《NAKAMA NO SHIRUSHI》巡迴演唱会 2027 香港站",
@@ -5794,7 +5552,7 @@
       "link": "https://timable.com/hk/cn/event/6b31f209eeac0b59dc202fcb/北谷洋-NAKAMANOSHIRUSHI-巡迴演唱会2027香港站",
       "time_note": "活动时间: 2027-02-18 ~ 2027-02-18",
       "source": "Timable·香港活动",
-      "id": "4ab0e0d2ff62999a"
+      "id": "54ac1b471dc782b5"
     },
     {
       "title": "Medic Music Alliance 週年音乐会",
@@ -5810,7 +5568,7 @@
       "link": "https://timable.com/hk/cn/event/6b1b6d3097b27dea6c466fe2/MedicMusicAlliance週年音乐会",
       "time_note": "活动时间: 2027-02-20 ~ 2027-02-20",
       "source": "Timable·香港活动",
-      "id": "e536fa00a8a0c9cc"
+      "id": "430730ed9f3805e5"
     },
     {
       "title": "林子祥 x 叶蒨文《白头到老》ENCORE 演唱会 2027",
@@ -5826,7 +5584,7 @@
       "link": "https://timable.com/hk/cn/event/6b0ce90dc9d60019570600dc/林子祥x叶蒨文-白头到老-ENCORE演唱会",
       "time_note": "活动时间: 2027-02-20 ~ 2027-02-26",
       "source": "Timable·香港活动",
-      "id": "8cc1a86bf776e61b"
+      "id": "1a9e5a0862fa93ac"
     },
     {
       "title": "JEONGHAN X JOSHUA \"JOURNEY INTO DREAMING\" 巡迴演唱会 香港站 2027",
@@ -5842,7 +5600,7 @@
       "link": "https://timable.com/hk/cn/event/6b052c7eed1c6932ca47eaae/JEONGHANXJOSHUA-JOURNEYINTODREAMING-巡迴演唱会香港站2027",
       "time_note": "活动时间: 2027-02-20 ~ 2027-02-21",
       "source": "Timable·香港活动",
-      "id": "67613f8fd7ed9814"
+      "id": "8a1a385a0003071b"
     },
     {
       "title": "EVAN \"EVERLASTING\" FAN LIVE 2026 香港站",
@@ -5858,23 +5616,7 @@
       "link": "https://timable.com/hk/cn/event/6b0f9e6ac9d60019572cd659/EVAN-EVERLASTING-FANLIVE2026香港站",
       "time_note": "活动时间: 2027-02-20 ~ 2027-02-20",
       "source": "Timable·香港活动",
-      "id": "cb3419c7829a0c6f"
-    },
-    {
-      "title": "林子祥 x 叶蒨文《白头到老》ENCORE 演唱会 2027 (加场)",
-      "date_start": "2027-02-20",
-      "date_end": "2027-02-27",
-      "city": "香港",
-      "district_raw": "香港",
-      "district": "周边",
-      "location": "",
-      "category": "演出",
-      "price": "HK$680 起",
-      "is_free": "收费",
-      "link": "https://timable.com/hk/cn/event/6b0ce90dc9d60019570600dc/林子祥x叶蒨文-白头到老-ENCORE演唱会",
-      "time_note": "活动时间: 2027-02-20 ~ 2027-02-27",
-      "source": "Timable·香港活动",
-      "id": "09f978c0aa7a5c3c"
+      "id": "2b9558175365adae"
     },
     {
       "title": "增永红实 x 齐鼓乐《一齐玩！》25週年音乐会",
@@ -5890,7 +5632,7 @@
       "link": "https://timable.com/hk/cn/event/6b3601de8a4ef692e9d53cb3/增永红实x齐鼓乐-一齐玩--25週年音乐会",
       "time_note": "活动时间: 2027-02-23 ~ 2027-02-23",
       "source": "Timable·香港活动",
-      "id": "1a322c3529f6dbe7"
+      "id": "159f497ce82f628c"
     },
     {
       "title": "角落小伙伴 15週年主题期间限定店",
@@ -5906,7 +5648,7 @@
       "link": "https://timable.com/hk/cn/event/6b360512c0ad098cab7eaace/角落小伙伴15週年主题期间限定店",
       "time_note": "活动时间: 2027-02-24 ~ 2027-03-24",
       "source": "Timable·香港活动",
-      "id": "f9d3a84d64d8279c"
+      "id": "25100f148012e3ba"
     },
     {
       "title": "凌文龙 x 吴肇轩《阿Q正传》戏剧 @第55届香港艺术节",
@@ -5922,7 +5664,7 @@
       "link": "https://timable.com/hk/cn/event/6b0559b2b9d49ee589ca6030/凌文龙x吴肇轩-阿Q正传-戏剧-第55届香港艺术节",
       "time_note": "活动时间: 2027-02-25 ~ 2027-03-07",
       "source": "Timable·香港活动",
-      "id": "d95bb93997b31d98"
+      "id": "356ee2d2a3f68716"
     },
     {
       "title": "Underscores \"Galleria Asian Chapter\" 巡迴演唱会 2027 香港站",
@@ -5938,7 +5680,7 @@
       "link": "https://timable.com/hk/cn/event/6b1fc8c697b27dea6c8615c6/Underscores-GalleriaAsianChapter-巡迴演唱会2027香港站",
       "time_note": "活动时间: 2027-02-25 ~ 2027-02-25",
       "source": "Timable·香港活动",
-      "id": "d7ad0973b853ae01"
+      "id": "475bb67078d39cfe"
     },
     {
       "title": "罗马尼亚锡比乌国家剧院《长夜漫漫路迢迢》戏剧 @第55届香港艺术节",
@@ -5954,7 +5696,7 @@
       "link": "https://timable.com/hk/cn/event/6b055c2f3ebe58419e664c9b/罗马尼亚锡比乌国家剧院-长夜漫漫路迢迢-戏剧-第55届香港艺术节",
       "time_note": "活动时间: 2027-02-26 ~ 2027-02-27",
       "source": "Timable·香港活动",
-      "id": "c4f4a2890f385c1f"
+      "id": "210601f4adbe439f"
     },
     {
       "title": "超ときめき♡宣传部 \"TOKISEN ASIA TOUR\" 亚洲巡迴演唱会 2027 香港站",
@@ -5970,7 +5712,7 @@
       "link": "https://timable.com/hk/cn/event/6b16731397f551eda81089cf/超-----宣传部-TOKISENASIATOUR-亚洲巡迴演唱会2027香港站",
       "time_note": "活动时间: 2027-02-26 ~ 2027-02-26",
       "source": "Timable·香港活动",
-      "id": "fc7885b661b8b330"
+      "id": "eaec59374dc1d020"
     },
     {
       "title": "王拓「无人为证」展览",
@@ -5986,7 +5728,7 @@
       "link": "https://timable.com/hk/cn/event/6b2ccc84792079f2cbcb3e8c/王拓-无人为证-展览",
       "time_note": "活动时间: 2027-02-26 ~ 2027-05-30",
       "source": "Timable·香港活动",
-      "id": "f5dd0eb8ee5f9bc0"
+      "id": "2bba0eae33a15daa"
     },
     {
       "title": "亚当・彭德尔顿「与我同在」展览",
@@ -6002,7 +5744,7 @@
       "link": "https://timable.com/hk/cn/event/6b2cc898eeac0b59dcb6c404/亚当-彭德尔顿-与我同在-展览",
       "time_note": "活动时间: 2027-02-26 ~ 2027-05-30",
       "source": "Timable·香港活动",
-      "id": "3a2a311d83680bc5"
+      "id": "d8deaf00c78137ee"
     },
     {
       "title": "曾韵 X 韦子健《圆号及钢琴音乐会》 @第55届香港艺术节",
@@ -6018,7 +5760,7 @@
       "link": "https://timable.com/hk/cn/event/6b055d5dd77334a3ce9d207f/曾韵X韦子健-圆号及钢琴音乐会--第55届香港艺术节",
       "time_note": "活动时间: 2027-02-27 ~ 2027-02-27",
       "source": "Timable·香港活动",
-      "id": "d417bd4b6d4f7f14"
+      "id": "0564c4d3c52ea532"
     },
     {
       "title": "角落小伙伴 15 週年 Fun Run 2027",
@@ -6034,7 +5776,7 @@
       "link": "https://timable.com/hk/cn/event/6b35fe64ff2d950dc8ad6593/角落小伙伴15週年FunRun2027",
       "time_note": "活动时间: 2027-02-28 ~ 2027-02-28",
       "source": "Timable·香港活动",
-      "id": "bbabfa9ff071fa91"
+      "id": "268609dbf55ea18f"
     },
     {
       "title": "迷犬舞蹈剧场《最后一位哈姆雷特》剧场 @第55届香港艺术节",
@@ -6050,7 +5792,7 @@
       "link": "https://timable.com/hk/cn/event/6b114050c9d600195746066a/迷犬舞蹈剧场-最后一位哈姆雷特-剧场-第55届香港艺术节",
       "time_note": "活动时间: 2027-03-03 ~ 2027-03-09",
       "source": "Timable·香港活动",
-      "id": "1a5d85d9c429a87f"
+      "id": "568f948ec7ae7b57"
     },
     {
       "title": "BTS \"ARIRANG\" 世界巡迴演唱会 2027 香港站",
@@ -6066,7 +5808,7 @@
       "link": "https://timable.com/hk/cn/event/6966eb6ec7e30d3b81c6adb2/BTS-ARIRANG-世界巡迴演唱会2027香港站",
       "time_note": "活动时间: 2027-03-04 ~ 2027-03-07",
       "source": "Timable·香港活动",
-      "id": "9dfe5010e0be2c57"
+      "id": "36b5a8090de7f30b"
     },
     {
       "title": "阮兆辉 x 黎耀威《赵氏孤儿》粤剧 @第55届香港艺术节",
@@ -6082,7 +5824,7 @@
       "link": "https://timable.com/hk/cn/event/6b17e3f297f551eda8217022/阮兆辉x黎耀威-赵氏孤儿-粤剧-第55届香港艺术节",
       "time_note": "活动时间: 2027-03-04 ~ 2027-03-06",
       "source": "Timable·香港活动",
-      "id": "ba8e3908be867337"
+      "id": "b15160e048490812"
     },
     {
       "title": "第43届香港国际珠宝展 2027",
@@ -6098,7 +5840,7 @@
       "link": "https://timable.com/hk/cn/event/6b24eaaf16c13c0d780b6a11/香港国际钻石-宝石及珍珠展2027-香港国际珠宝展2027",
       "time_note": "活动时间: 2027-03-04 ~ 2027-04-08",
       "source": "Timable·香港活动",
-      "id": "d156ddde2bfc9092"
+      "id": "37659ba762fab6f4"
     },
     {
       "title": "香港中乐团《帝女花》中乐清唱 @第55届香港艺术节",
@@ -6114,7 +5856,7 @@
       "link": "https://timable.com/hk/cn/event/6b17dddec9d6001957a17f87/香港中乐团-帝女花-中乐清唱-第55届香港艺术节",
       "time_note": "活动时间: 2027-03-05 ~ 2027-03-05",
       "source": "Timable·香港活动",
-      "id": "96a269dc3f6db25c"
+      "id": "d50da9c18c83ab4b"
     },
     {
       "title": "林可嘉 × 尹溥程 \"Desk to Destination\" 双人卡巴莱音乐会 @香港音乐剧节 2027",
@@ -6130,7 +5872,7 @@
       "link": "https://timable.com/hk/cn/event/6b28cb87792079f2cb61f644/林可嘉-尹溥程-DesktoDestination-双人卡巴莱音乐会-香港音乐剧节2027",
       "time_note": "活动时间: 2027-03-05 ~ 2027-03-06",
       "source": "Timable·香港活动",
-      "id": "59ab12d15671060d"
+      "id": "f383c2cf5001ca08"
     },
     {
       "title": "水曜日のカンパネラ \"Wednesday Campanella Live in Hong Kong 2027\" 演唱会",
@@ -6146,7 +5888,7 @@
       "link": "https://timable.com/hk/cn/event/6b225c4716c13c0d78d545b7/水曜日-------WednesdayCampanellaLiveinHongKong2027-演唱会",
       "time_note": "活动时间: 2027-03-06 ~ 2027-03-06",
       "source": "Timable·香港活动",
-      "id": "8f41fc5f18e8d5b7"
+      "id": "fdcbe8cb338835d5"
     },
     {
       "title": "锺嘉欣 \"A Walk To Remember\" 世界巡迴演唱会 香港站 2027",
@@ -6162,7 +5904,7 @@
       "link": "https://timable.com/hk/cn/event/6ad81eb517f5a5d6d2e3213b/锺嘉欣-AWalkToRemember-世界巡迴演唱会香港站",
       "time_note": "活动时间: 2027-03-06 ~ 2027-03-06",
       "source": "Timable·香港活动",
-      "id": "50ab3ff50d645329"
+      "id": "7fccc0dc8d2e1aa9"
     },
     {
       "title": "三浦凉介《25 Years of Entertainment Career》香港见面会",
@@ -6178,7 +5920,7 @@
       "link": "https://timable.com/hk/cn/event/6b360c528a4ef692e9d5df55/三浦凉介-25YearsofEntertainmentCareer-香港见面会",
       "time_note": "活动时间: 2027-03-06 ~ 2027-03-06",
       "source": "Timable·香港活动",
-      "id": "e5b1dd1b7e04d66a"
+      "id": "fc81b5c3d513eb5a"
     },
     {
       "title": "全城狗狗行善日 2027",
@@ -6194,7 +5936,7 @@
       "link": "https://timable.com/hk/cn/event/6b3359f165daea9cb3b02ec7/全城狗狗行善日2027",
       "time_note": "活动时间: 2027-03-07 ~ 2027-03-07",
       "source": "Timable·香港活动",
-      "id": "fcf6cb2e6d21e667"
+      "id": "ece01e9895338c8f"
     },
     {
       "title": "\"Ogre You Asshole\" 巡迴演唱会 2026-2027 香港站",
@@ -6210,7 +5952,7 @@
       "link": "https://timable.com/hk/cn/event/6b055a78b9d49ee589ca69d8/OgreYouAsshole-巡迴演唱会香港站2026-2027",
       "time_note": "活动时间: 2027-03-11 ~ 2027-03-11",
       "source": "Timable·香港活动",
-      "id": "a886ada407b39650"
+      "id": "2a2f58b918f20591"
     },
     {
       "title": "杜小乔 x 陈琳欣 x 邓栢聪《看香奈儿剪碎了花朵》原创音乐剧",
@@ -6226,7 +5968,7 @@
       "link": "https://timable.com/hk/cn/event/6b24faa5d6e52df3c0e25e07/杜小乔x陈琳欣x邓栢聪-看香奈儿剪碎了花朵-原创音乐剧",
       "time_note": "活动时间: 2027-03-13 ~ 2027-03-14",
       "source": "Timable·香港活动",
-      "id": "6af193d73218a188"
+      "id": "1dd8d3da7726f71d"
     },
     {
       "title": "机少 \"Fighter\" 亚洲巡迴演唱会 2027 香港站",
@@ -6242,7 +5984,7 @@
       "link": "https://timable.com/hk/cn/event/6b3495bc65daea9cb3c45adc/机少-Fighter-亚洲巡迴演唱会2027香港站",
       "time_note": "活动时间: 2027-03-14 ~ 2027-03-14",
       "source": "Timable·香港活动",
-      "id": "724b90495cc2062a"
+      "id": "d883ec9663514e58"
     },
     {
       "title": "拉尔夫・范拉特演奏 基夫・谢利特《科隆音乐会》@第55届香港艺术节",
@@ -6258,7 +6000,7 @@
       "link": "https://timable.com/hk/cn/event/6b129aef9f9f7e9845fef590/科隆音乐会-音乐会-第55届香港艺术节",
       "time_note": "活动时间: 2027-03-15 ~ 2027-03-15",
       "source": "Timable·香港活动",
-      "id": "f435f19fdf58e09e"
+      "id": "097e401cfb0b4484"
     },
     {
       "title": "《马克白》胡军 x 卢芳 舞台剧 @第55届香港艺术节",
@@ -6274,7 +6016,7 @@
       "link": "https://timable.com/hk/cn/event/6afd5f2d4af748c4b1d96bfa/马克白-胡军x卢芳舞台剧-第55届香港艺术节",
       "time_note": "活动时间: 2027-03-18 ~ 2027-03-21",
       "source": "Timable·香港活动",
-      "id": "8a3c2da55f3fbac2"
+      "id": "ed924becc7a0c53b"
     },
     {
       "title": "比利时东尼浩斯剧院 x 奥林匹克剧团《海鸥》舞台剧",
@@ -6290,7 +6032,7 @@
       "link": "https://timable.com/hk/cn/event/6b1297f19f9f7e9845fece2c/比利时东尼浩斯剧院x奥林匹克剧团-海鸥-舞台剧",
       "time_note": "活动时间: 2027-03-19 ~ 2027-03-21",
       "source": "Timable·香港活动",
-      "id": "ecbfa27cddbb4f60"
+      "id": "b333de753bda7633"
     },
     {
       "title": "伍尔夫・朗海因里希《移光换影》3D舞蹈 @第55届香港艺术节",
@@ -6306,7 +6048,7 @@
       "link": "https://timable.com/hk/cn/event/6b17d9dec9d6001957a153fa/伍尔夫-朗海因里希-移光换影-3D舞蹈-第55届香港艺术节",
       "time_note": "活动时间: 2027-03-19 ~ 2027-03-21",
       "source": "Timable·香港活动",
-      "id": "7d050a09cb8ed864"
+      "id": "7f267297d3582647"
     },
     {
       "title": "于魁智、李胜素联袂中国戏曲学院 《京崑盛典》京剧名段演唱会 @第55届香港艺术节",
@@ -6322,7 +6064,7 @@
       "link": "https://timable.com/hk/cn/event/6b1928196738f84ba736c37c/于魁智-李胜素联袂中国戏曲学院-京崑盛典-京剧名段演唱会-第55届香港艺术节",
       "time_note": "活动时间: 2027-03-19 ~ 2027-03-21",
       "source": "Timable·香港活动",
-      "id": "264be261876a9195"
+      "id": "108266cccefcf0fa"
     },
     {
       "title": "告五人《在这裡》世界巡迴演唱会 2027 香港站",
@@ -6338,7 +6080,7 @@
       "link": "https://timable.com/hk/cn/event/6b28ced7eeac0b59dc56509d/告五人-在这裡-世界巡迴演唱会2027香港站",
       "time_note": "活动时间: 2027-03-19 ~ 2027-03-21",
       "source": "Timable·香港活动",
-      "id": "66892fcef34725e6"
+      "id": "8b024194d819b779"
     },
     {
       "title": "「小小大馆: 儿童文化遗产」儿童展厅",
@@ -6354,7 +6096,7 @@
       "link": "https://timable.com/hk/cn/event/6b2cc6307651fe50efea8367/小小大馆-儿童文化遗产-儿童展厅",
       "time_note": "活动时间: 2027-03-19 ~ 2032-12-31",
       "source": "Timable·香港活动",
-      "id": "66f06c909139804d"
+      "id": "d10a3b15537e6d51"
     },
     {
       "title": "ComplexCon Hong Kong 2027",
@@ -6370,7 +6112,7 @@
       "link": "https://timable.com/hk/cn/event/6b167aff97f551eda810f6b9/ComplexConHongKong2027",
       "time_note": "活动时间: 2027-03-20 ~ 2027-03-21",
       "source": "Timable·香港活动",
-      "id": "8b0833ec6a216ae4"
+      "id": "96dc0ac281a1ff22"
     },
     {
       "title": "陈玮亮 x 林芍彬 管风琴演奏会 @第55届香港艺术节",
@@ -6386,7 +6128,7 @@
       "link": "https://timable.com/hk/cn/event/6b17e0cac9d6001957a19d6a/陈玮亮x林芍彬管风琴演奏会-第55届香港艺术节",
       "time_note": "活动时间: 2027-03-20 ~ 2027-03-20",
       "source": "Timable·香港活动",
-      "id": "212be2228cec0dad"
+      "id": "6f6d2333828d8e86"
     },
     {
       "title": "\"BIG ART Festival\" 艺术节 2027",
@@ -6402,7 +6144,7 @@
       "link": "https://timable.com/hk/cn/event/6afbcc63f5a0ad92c9a72069/大型-BIGARTFestival-艺术节",
       "time_note": "活动时间: 2027-03-24 ~ 2027-03-24",
       "source": "Timable·香港活动",
-      "id": "2ff32ec95bf87003"
+      "id": "dce0d858b312e1c0"
     },
     {
       "title": "香港小交响乐团 \"Jazz, Classical & Everything in Between\" 音乐会 @第55届香港艺术节",
@@ -6418,7 +6160,7 @@
       "link": "https://timable.com/hk/cn/event/6b06bb7c3ebe58419e7a340c/香港小交响乐团 \"Jazz, Classical & Everything in Between\" 音乐会 @第55届香港艺术节",
       "time_note": "活动时间: 2027-03-25 ~ 2027-03-27",
       "source": "Timable·香港活动",
-      "id": "9e28c6a6ab31b35d"
+      "id": "6cbc6fc75f6054cd"
     },
     {
       "title": "TAEYEON \"F.L.Y.\" 巡迴演唱会 香港站 2027",
@@ -6434,7 +6176,7 @@
       "link": "https://timable.com/hk/cn/event/6afd3ab15354ffffe36a7a50/TAEYEON-F-L-Y--巡迴演唱会香港站2027",
       "time_note": "活动时间: 2027-03-27 ~ 2027-03-28",
       "source": "Timable·香港活动",
-      "id": "0d0fe4fac3bf1c7c"
+      "id": "0d75c387c6a4f601"
     },
     {
       "title": "\"Pete Roth Trio\" feat. Bill Bruford 音乐会 2026",
@@ -6450,7 +6192,7 @@
       "link": "https://timable.com/hk/cn/event/6b06be873ebe58419e7a6dc9/PeteRothTrio-feat-BillBruford音乐会2026",
       "time_note": "活动时间: 2027-03-28 ~ 2027-03-28",
       "source": "Timable·香港活动",
-      "id": "5bfa7612b83e793b"
+      "id": "4aa4fa922abe39f6"
     },
     {
       "title": "达哥 x Yesports \"Street Fighter 6 Run Hong Kong: Run to The K.O.\" 路跑及嘉年华",
@@ -6466,7 +6208,7 @@
       "link": "https://timable.com/hk/cn/event/6b166c37c9d6001957908d1c/达哥xYesports-StreetFighter6RunHongKong-RuntoTheK-O--路跑及嘉年华",
       "time_note": "活动时间: 2027-03-28 ~ 2027-03-28",
       "source": "Timable·香港活动",
-      "id": "b606df558f6b8146"
+      "id": "f2bd3a89f559c768"
     },
     {
       "title": "SUPER JUNIOR \"THE 15/15\" D&E 巡迴演唱会 2027 香港站",
@@ -6482,7 +6224,7 @@
       "link": "https://timable.com/hk/cn/event/6b0fe2b2c6d750d88d108b07/SUPERJUNIOR-D-E-2027SUPERJUNIOR-D-ELIVETOURD-ESTIVAL-THE15-15-香港站",
       "time_note": "活动时间: 2027-04-03 ~ 2027-04-04",
       "source": "Timable·香港活动",
-      "id": "a4f999c415129cac"
+      "id": "6370dee2a86d2ef1"
     },
     {
       "title": "尹伟程 x 梁天尺《解剖外星人》舞台剧",
@@ -6498,7 +6240,7 @@
       "link": "https://timable.com/hk/cn/event/6b1a54cae6f009cf4a627262/尹伟程x梁天尺-解剖外星人-舞台剧",
       "time_note": "活动时间: 2027-04-03 ~ 2027-04-09",
       "source": "Timable·香港活动",
-      "id": "4bc61896062ae584"
+      "id": "c7b01d718d4757f1"
     },
     {
       "title": "许冠杰《大佬SAM》演唱会 2027 香港站",
@@ -6514,7 +6256,7 @@
       "link": "https://timable.com/hk/cn/event/6b1a0d2597b27dea6c35395a/许冠杰演唱会2027",
       "time_note": "活动时间: 2027-04-03 ~ 2027-04-05",
       "source": "Timable·香港活动",
-      "id": "e2555244b50162b4"
+      "id": "22c23efeab99ddf2"
     },
     {
       "title": "大桥彩香 香港粉丝见面会 2027",
@@ -6530,7 +6272,7 @@
       "link": "https://timable.com/hk/cn/event/6b2b54e07651fe50efb705a1/大桥彩香香港粉丝见面会2027",
       "time_note": "活动时间: 2027-04-10 ~ 2027-04-10",
       "source": "Timable·香港活动",
-      "id": "b29ed0c6c4e95295"
+      "id": "dd44931eae2d1311"
     },
     {
       "title": "125周年《如果岁月有声》感恩音乐会",
@@ -6546,7 +6288,7 @@
       "link": "https://timable.com/hk/cn/event/6b28b69aeeac0b59dc541f87/如果岁月有声-125周年感恩音乐会",
       "time_note": "活动时间: 2027-04-17 ~ 2027-04-17",
       "source": "Timable·香港活动",
-      "id": "c258e9f2ce611667"
+      "id": "0674fa8e5420ceb3"
     },
     {
       "title": "任贤齐《齐迹》巡迴演唱会 2027 香港站",
@@ -6562,7 +6304,7 @@
       "link": "https://timable.com/hk/cn/event/6adedc6217f5a5d6d2483b73/任贤齐红馆演唱会2027",
       "time_note": "活动时间: 2027-04-17 ~ 2027-04-18",
       "source": "Timable·香港活动",
-      "id": "b8315306d168f264"
+      "id": "238d0d319023a6d2"
     },
     {
       "title": "风车草剧团《偷偷记得》絮语音乐剧场（重演）",
@@ -6578,7 +6320,7 @@
       "link": "https://timable.com/hk/cn/event/6b128c00c9d60019575931b3/风车草剧团-偷偷记得-絮语音乐剧场-重演-",
       "time_note": "活动时间: 2027-04-20 ~ 2027-04-30",
       "source": "Timable·香港活动",
-      "id": "0545f960e4035e06"
+      "id": "eae923ae2efd2ac0"
     },
     {
       "title": "卢广仲《HeartBreakFast 伤心早餐店》演唱会 2027 香港站",
@@ -6594,7 +6336,7 @@
       "link": "https://timable.com/hk/cn/event/6b1f9ba8e6f009cf4ab4f058/卢广仲-HeartBreakFast伤心早餐店-演唱会2027香港站",
       "time_note": "活动时间: 2027-04-23 ~ 2027-04-25",
       "source": "Timable·香港活动",
-      "id": "d15e8bb7fab0c0c6"
+      "id": "a4d72cf1da978cc3"
     },
     {
       "title": "绚香 Ayaka《缘》巡迴演唱会 2027 香港站",
@@ -6610,7 +6352,7 @@
       "link": "https://timable.com/hk/cn/event/6b28c81aeeac0b59dc55b973/绚香Ayaka-缘-巡迴演唱会2027香港站",
       "time_note": "活动时间: 2027-04-24 ~ 2027-04-24",
       "source": "Timable·香港活动",
-      "id": "ea7caccea8037eb0"
+      "id": "f6813a70c4938b31"
     },
     {
       "title": "IU \"WORLD TOUR CONCERT\" 巡迴演唱会 香港站 2027",
@@ -6626,7 +6368,7 @@
       "link": "https://timable.com/hk/cn/event/6b04f6fa4af748c4b149de98/IU-WORLDTOURCONCERT-巡迴演唱会2027",
       "time_note": "活动时间: 2027-04-24 ~ 2027-04-25",
       "source": "Timable·香港活动",
-      "id": "c8cd9f11b4c12116"
+      "id": "e96100493dab0a35"
     },
     {
       "title": "NCT WISH \"Face our Wish\" 巡迴演唱会 2027 香港站",
@@ -6642,7 +6384,7 @@
       "link": "https://timable.com/hk/cn/event/6aceed0555d23e3c57fa4cdc/NCTWISH-FaceourWish-巡迴演唱会2027香港站",
       "time_note": "活动时间: 2027-04-30 ~ 2027-04-30",
       "source": "Timable·香港活动",
-      "id": "03642079bcde75d3"
+      "id": "0246d4c33e5a115a"
     },
     {
       "title": "German 古淖文 红馆演唱会2027",
@@ -6658,7 +6400,7 @@
       "link": "https://timable.com/hk/cn/event/6acdddaa3220a6fedb4515f5/German古淖文2027红馆演唱会",
       "time_note": "活动时间: 2027-05-01 ~ 2027-05-01",
       "source": "Timable·香港活动",
-      "id": "035531d02a344592"
+      "id": "d8aef8d936b10864"
     },
     {
       "title": "Bruno Mars \"The Romantic Tour\" 巡迴演唱会 2027 香港站",
@@ -6674,7 +6416,7 @@
       "link": "https://timable.com/hk/cn/event/6a8fa449c5dca661e8e981b6/BrunoMars-TheRomanticTour-巡迴演唱会2027香港站",
       "time_note": "活动时间: 2027-05-07 ~ 2027-05-12",
       "source": "Timable·香港活动",
-      "id": "d7037bcdf861d743"
+      "id": "199dc1d78b92a603"
     },
     {
       "title": "结束バンド Kessoku Band \"To Asia\" 亚洲巡迴演唱会 2027 香港站",
@@ -6690,7 +6432,7 @@
       "link": "https://timable.com/hk/cn/event/6ae81744ed6a556686a9a901/结束----ToAsia--亚洲巡迴演唱会2027香港站",
       "time_note": "活动时间: 2027-05-22 ~ 2027-05-22",
       "source": "Timable·香港活动",
-      "id": "f444acb23f9dd69f"
+      "id": "5e94791466c687a5"
     },
     {
       "title": "蔡琴《不要告别》演唱会 2027 香港站",
@@ -6706,7 +6448,7 @@
       "link": "https://timable.com/hk/cn/event/6b20ef6ae6f009cf4ac5dc24/蔡琴-不要告别-演唱会2027香港站",
       "time_note": "活动时间: 2027-05-22 ~ 2027-05-23",
       "source": "Timable·香港活动",
-      "id": "badecf41ef98844e"
+      "id": "ed680f26ff543cd0"
     },
     {
       "title": "蔡雅丝《筝缘50》音乐会",
@@ -6722,7 +6464,7 @@
       "link": "https://timable.com/hk/cn/event/6b2b52d7792079f2cb969598/蔡雅丝-筝缘50-音乐会",
       "time_note": "活动时间: 2027-05-22 ~ 2027-05-23",
       "source": "Timable·香港活动",
-      "id": "e1827579e6e6ff8a"
+      "id": "554fe4cf7bd1dd40"
     },
     {
       "title": "Sammi 郑秀文 \"You & Mi\" 世界巡迴演唱会 2027 香港终点站",
@@ -6738,7 +6480,7 @@
       "link": "https://timable.com/hk/cn/event/69ae5ebe8839fe73596f20f8/Sammi郑秀文-You-Mi-世界巡迴演唱会2026香港终点站",
       "time_note": "活动时间: 2027-05-28 ~ 2027-05-30",
       "source": "Timable·香港活动",
-      "id": "f48a2b05380eeb8b"
+      "id": "88aa24782591611d"
     },
     {
       "title": "中岛美嘉 出道 25 週年演唱会 香港站 2027",
@@ -6754,23 +6496,7 @@
       "link": "https://timable.com/hk/cn/event/6afab43d5a828187b9cc9077/中岛美嘉出道25週年演唱会香港站2027",
       "time_note": "活动时间: 2027-05-29 ~ 2027-05-29",
       "source": "Timable·香港活动",
-      "id": "b5256270403d26ee"
-    },
-    {
-      "title": "中岛美嘉 「25週年专属演唱会」香港站 2027",
-      "date_start": "2027-05-29",
-      "date_end": "2027-05-29",
-      "city": "香港",
-      "district_raw": "香港",
-      "district": "周边",
-      "location": "",
-      "category": "演出",
-      "price": "HK$680 起",
-      "is_free": "收费",
-      "link": "https://timable.com/hk/cn/event/6afab43d5a828187b9cc9077/中岛美嘉出道25週年演唱会香港站2027",
-      "time_note": "活动时间: 2027-05-29 ~ 2027-05-29",
-      "source": "Timable·香港活动",
-      "id": "5553e91d4fcceadf"
+      "id": "d4c733c10c675889"
     },
     {
       "title": "TOMORROW X TOGETHER \"STEAL THE WIND\" 世界巡迴演唱会 2027 香港站",
@@ -6786,7 +6512,7 @@
       "link": "https://timable.com/hk/cn/event/6a8fe7eb46201711ffb830b7/TOMORROWXTOGETHER-STEALTHEWIND-巡迴演出2027香港站",
       "time_note": "活动时间: 2027-06-19 ~ 2027-06-20",
       "source": "Timable·香港活动",
-      "id": "157c799163111e41"
+      "id": "bb45b0772ab8c4bf"
     },
     {
       "title": "高倩彤 个人展览",
@@ -6802,7 +6528,7 @@
       "link": "https://timable.com/hk/cn/event/6b2cca387651fe50efeaebcd/高倩彤个人展览",
       "time_note": "活动时间: 2027-07-09 ~ 2027-10-10",
       "source": "Timable·香港活动",
-      "id": "486b8e44831435e3"
+      "id": "c80c5d2e76a0d7a1"
     },
     {
       "title": "丽娜．拉蓓利代「我们以小时构筑岁月」展览",
@@ -6818,7 +6544,7 @@
       "link": "https://timable.com/hk/cn/event/6b2cc9717651fe50efead93d/丽娜-拉蓓利代-我们以小时构筑岁月展览",
       "time_note": "活动时间: 2027-07-09 ~ 2027-10-10",
       "source": "Timable·香港活动",
-      "id": "4a16e72f0515ad30"
+      "id": "fe6aecb266fe6aea"
     },
     {
       "title": "Justin Bieber \"THE ERAS\" 世界巡迴演唱会 2027 香港站",
@@ -6834,7 +6560,7 @@
       "link": "https://timable.com/hk/cn/event/69e58e1fb7dc6867e9d8b918/JustinBieber-THEERAS-世界巡迴演唱会2027香港站",
       "time_note": "活动时间: 2027-08-20 ~ 2027-08-20",
       "source": "Timable·香港活动",
-      "id": "86447bdac68271d3"
+      "id": "69e254dce21409b4"
     },
     {
       "title": "唐纳天 个人展览",
@@ -6850,7 +6576,7 @@
       "link": "https://timable.com/hk/cn/event/6b2ccc027651fe50efeb19b9/唐纳天个人展览",
       "time_note": "活动时间: 2027-11-19 ~ 2028-02-13",
       "source": "Timable·香港活动",
-      "id": "15777b91cb24f648"
+      "id": "2d5988e97276158b"
     },
     {
       "title": "约翰・巴尔代萨里 个人展览",
@@ -6866,7 +6592,7 @@
       "link": "https://timable.com/hk/cn/event/6b2ccb7eeeac0b59dcb70bef/约翰-巴尔代萨里个人展览",
       "time_note": "活动时间: 2027-11-19 ~ 2028-02-13",
       "source": "Timable·香港活动",
-      "id": "76c055d032640979"
+      "id": "1e60c477797aab21"
     },
     {
       "title": "Clockenflap 2027",
@@ -6882,7 +6608,7 @@
       "link": "https://timable.com/hk/cn/event/6b16689ac9d6001957906722/Clockenflap2027",
       "time_note": "活动时间: 2027-12-03 ~ 2027-12-05",
       "source": "Timable·香港活动",
-      "id": "602a883bcf8bd3ad"
+      "id": "ec7d409473420739"
     }
   ]
 }
