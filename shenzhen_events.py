@@ -1290,7 +1290,7 @@ def build_html(events):
   .grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:12px; padding:14px 18px 32px; max-width:1100px; margin:0 auto; }}
   .card {{ background:var(--card); border:1px solid var(--line); border-radius:12px; display:flex; overflow:hidden; position:relative; cursor:pointer; }}
   .card:hover {{ box-shadow:0 2px 10px rgba(37,99,235,.12); }}
-  .thumb {{ width:118px; min-height:118px; flex:none; background:linear-gradient(135deg,#dbeafe,#ede9fe); display:flex; align-items:center; justify-content:center; overflow:hidden; }}
+  .thumb {{ width:118px; min-height:118px; flex:none; position:relative; background:linear-gradient(135deg,#dbeafe,#ede9fe); display:flex; align-items:center; justify-content:center; overflow:hidden; }}
   .thumb img {{ width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }}
   .thumb-cat {{ font-size:14px; color:#6366f1; font-weight:600; }}
   .thumb.hasimg .thumb-cat {{ display:none; }}
@@ -1433,8 +1433,11 @@ def build_html(events):
       if(active.fav)render();
       return;
     }}
-    const a=ev.target.closest('.title-link');
-    if(a){{ev.preventDefault();openModal(a);}}
+    const card=ev.target.closest('.card');
+    if(card){{
+      const a=card.querySelector('.title-link');
+      if(a){{ev.preventDefault();openModal(a);}}
+    }}
   }});
   document.querySelectorAll('.heart').forEach(h=>{{
     if(favs.includes(h.getAttribute('data-heart')))h.classList.add('on');
