@@ -1284,7 +1284,8 @@ def build_html(events):
   .hd-top {{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }}
   h1 {{ font-size:17px; margin:0; }}
   .count {{ color:var(--muted); font-size:13px; }}
-  .sub {{ margin-left:auto; background:#f0fdf6; color:var(--green-d); border:1px solid #bbf7d0; padding:6px 12px; border-radius:8px; text-decoration:none; font-size:13px; font-weight:600; }}
+  .sub {{ margin-left:auto; background:#f0fdf6; color:var(--green-d); border:1px solid #bbf7d0; padding:6px 12px; border-radius:8px; font-family:inherit; text-decoration:none; font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap; }}
+  .sub:active {{ background:#dcfce7; }}
   .searchbar {{ margin:10px 0 6px; display:flex; align-items:center; gap:8px; border:1px solid #e5e7eb; border-radius:999px; padding:4px 6px 4px 14px; background:#fff; }}
   .searchbar:focus-within {{ border-color:var(--green); box-shadow:0 0 0 3px rgba(0,185,107,.1); }}
   .s-ico {{ display:flex; color:#9ca3af; }}
@@ -1313,13 +1314,13 @@ def build_html(events):
   .card {{ background:var(--card); border:1px solid var(--line); border-radius:12px; display:flex; overflow:hidden; position:relative; cursor:pointer; }}
   .card:hover {{ box-shadow:0 2px 10px rgba(37,99,235,.12); }}
   .thumb {{ width:118px; min-height:118px; flex:none; position:relative; background:linear-gradient(135deg,#dbeafe,#ede9fe); display:flex; align-items:center; justify-content:center; overflow:hidden; }}
-  .thumb img {{ width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }}
+  .thumb img {{ display:block; width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }}
   .thumb-cat {{ font-size:14px; color:#6366f1; font-weight:600; }}
   .thumb.hasimg .thumb-cat {{ display:none; }}
   .cbody {{ flex:1; padding:10px 12px; display:flex; flex-direction:column; gap:4px; min-width:0; }}
   .heart {{ position:absolute; top:6px; right:6px; border:none; background:rgba(255,255,255,.85); border-radius:50%; width:28px; height:28px; font-size:15px; color:#9ca3af; cursor:pointer; line-height:1; padding:0; }}
   .heart.on {{ color:#ef4444; }}
-  .title {{ font-size:14px; font-weight:600; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }}
+  .title {{ font-size:14px; font-weight:600; line-height:1.4; padding-right:30px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }}
   .title a {{ color:var(--ink); text-decoration:none; cursor:pointer; }}
   .title a:hover {{ color:var(--blue); }}
   .date {{ font-size:12px; color:var(--blue); font-weight:600; }}
@@ -1345,13 +1346,28 @@ def build_html(events):
   .m-src {{ font-size:12px; color:var(--muted); margin-bottom:10px; }}
   .m-link {{ display:inline-block; color:var(--blue); text-decoration:none; font-size:13px; font-weight:600; }}
   @media (max-width:480px) {{
-    .grid {{ grid-template-columns:1fr; }}
-    .thumb {{ width:104px; }}
     header {{ padding:8px 12px 4px; }}
-    .catrow {{ gap:14px; }}
-    .catbtn {{ font-size:12px; padding-bottom:6px; }}
-    .catbtn svg {{ width:21px; height:21px; }}
-    .dd-btn {{ padding:5px 6px; font-size:13px; }}
+    .hd-top {{ gap:4px 10px; }}
+    h1 {{ order:1; font-size:16px; }}
+    .sub {{ order:2; padding:5px 10px; font-size:12px; }}
+    .count {{ order:3; flex:1 0 100%; font-size:12px; margin-top:2px; }}
+    .searchbar {{ margin:8px 0 4px; }}
+    .catrow {{ gap:12px; }}
+    .catbtn {{ font-size:11px; padding-bottom:6px; }}
+    .catbtn svg {{ width:20px; height:20px; }}
+    .bar {{ gap:2px 4px; padding-top:4px; }}
+    .dd-btn {{ padding:4px 5px; font-size:12px; }}
+    .dd-menu {{ max-width:min(92vw,300px); }}
+    .grid {{ grid-template-columns:1fr; gap:10px; padding:10px 12px 28px; }}
+    .card {{ min-height:96px; }}
+    .thumb {{ width:96px; min-height:96px; }}
+    .cbody {{ padding:8px 10px; gap:3px; }}
+    .title {{ font-size:13px; padding-right:26px; }}
+    .heart {{ width:24px; height:24px; font-size:13px; top:5px; right:5px; }}
+    .date, .loc {{ font-size:11px; }}
+    .meta {{ gap:4px; }}
+    .tag {{ font-size:10px; padding:2px 6px; }}
+    .price {{ font-size:12px; }}
   }}
 </style></head>
 <body>
@@ -1359,7 +1375,7 @@ def build_html(events):
   <div class="hd-top">
     <h1>深圳线下活动看板</h1>
     <span class="count" id="cnt">共 {len(live)} 场 · 更新于 {today}</span>
-    <a class="sub" href="events.ics">订阅日历 (webcal)</a>
+    <button class="sub" id="copy-ics" type="button" title="复制日历订阅链接">复制日历链接</button>
   </div>
   <div class="searchbar">
     <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg></span>
@@ -1496,6 +1512,21 @@ def build_html(events):
   function renderAll(){{renderCatrow();renderBar();renderCards();}}
   kwEl.addEventListener('input',()=>{{kw=kwEl.value;renderCards();}});
   document.getElementById('s-go').onclick=()=>{{kw=kwEl.value;renderCards();kwEl.blur();}};
+  const ICS_URL='https://09hzdu.github.io/shenzhen-events/events.ics';
+  function copyICS(){{
+    if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(ICS_URL);
+    return new Promise((res,rej)=>{{
+      const ta=document.createElement('textarea');ta.value=ICS_URL;
+      ta.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(ta);
+      ta.select();try{{document.execCommand('copy')?res():rej(new Error('copy'));}}catch(e){{rej(e);}}
+      ta.remove();
+    }});
+  }}
+  const icsBtn=document.getElementById('copy-ics');
+  icsBtn.addEventListener('click',()=>{{
+    copyICS().then(()=>{{const old=icsBtn.textContent;icsBtn.textContent='✓ 已复制链接';setTimeout(()=>icsBtn.textContent=old,2000);}})
+      .catch(()=>prompt('复制日历订阅链接：',ICS_URL));
+  }});
   renderAll();
   document.querySelectorAll('.thumb').forEach(t=>{{
     const img=t.querySelector('img');
