@@ -444,8 +444,70 @@ def parse_timable_event(feed):
     return out
 
 
+# ---------- 深圳市内补充源（2027-01 重启时新增） ----------
+
+def parse_szyyt_event(feed):
+    """深圳音乐厅演出排期页（SSR，约 12 场，无分页）。"""
+    raw = fetch_html(feed["url"])
+    out = []
+    for m in re.finditer(
+            r'<div class="name" title="([^"]+)"[^>]*>.*?<div class="time">\s*([^<]+?)\s*</div>'
+            r'.*?href="(/performance/show_\d+\.html)"', raw, re.S):
+        title = html.unescape(m.group(1)).strip()
+        tstr = m.group(2).strip()
+        dm = re.search(r"(20\d{2})[./-](\d{1,2})[./-](\d{1,2})", tstr)
+        if not dm:
+            continue
+        date = "%s-%02d-%02d" % (dm.group(1), int(dm.group(2)), int(dm.group(3)))
+        out.append({
+            "title": title,
+            "date_start": date,
+            "date_end": None,
+            "city": "深圳",
+            "district_raw": "福田区",
+            "district": "福田",
+            "location": "深圳音乐厅",
+            "category": "演出",
+            "price": "需购票",
+            "is_free": "收费",
+            "link": "https://www.szyyt.com" + m.group(3),
+            "time_note": "开演时间: " + tstr,
+        })
+    return out
+
+
+def parse_gsy_event(feed):
+    """关山月美术馆「正在展出」列表（SSR，3 个展，含展期）。
+    按 <tr> 限域，避免把相邻展览的展期错配到当前标题。"""
+    raw = fetch_html(feed["url"])
+    out = []
+    for tr in re.findall(r"<tr[\s\S]*?</tr>", raw):
+        if "展出时间" not in tr:
+            continue
+        ma = re.search(r'<a[^>]+href="/exhibition_detail\.action\?id=(\d+)"[^>]*>([^<]+)</a>', tr)
+        mt = re.search(
+            r"展出时间[:：]?\s*(20\d{2}-\d{1,2}-\d{1,2})\s*至\s*(20\d{2}-\d{1,2}-\d{1,2})", tr)
+        if not (ma and mt):
+            continue
+        out.append({
+            "title": html.unescape(ma.group(2)).strip(),
+            "date_start": mt.group(1),
+            "date_end": mt.group(2),
+            "city": "深圳",
+            "district_raw": "福田区",
+            "district": "福田",
+            "location": "关山月美术馆",
+            "category": "展览",
+            "price": "免费",
+            "is_free": "免费",
+            "link": "http://www.gsyart.com/exhibition_detail.action?id=" + ma.group(1),
+        })
+    return out
+
+
 PARSERS = {"douban_event": parse_douban_event, "gov_event": parse_gov_event,
-           "bendibao_event": parse_bendibao_event, "timable_event": parse_timable_event}
+           "bendibao_event": parse_bendibao_event, "timable_event": parse_timable_event,
+           "szyyt_event": parse_szyyt_event, "gsy_event": parse_gsy_event}
 
 
 def process_feed(feed):
@@ -456,6 +518,10 @@ def process_feed(feed):
         evs = parse_bendibao_event(feed)
     elif parser_name == "timable_event":
         evs = parse_timable_event(feed)
+    elif parser_name == "szyyt_event":
+        evs = parse_szyyt_event(feed)
+    elif parser_name == "gsy_event":
+        evs = parse_gsy_event(feed)
     else:
         raw = fetch(feed["url"])
         root = ET.fromstring(raw)
@@ -467,10 +533,58 @@ def process_feed(feed):
     for ev in evs:
         ev["source"] = feed["name"]
         ev.setdefault("city", "深圳")
-        ev["id"] = hashlib.md5(
-            (ev["title"] + ev["date_start"] + ev["link"]).encode("utf-8")
-        ).hexdigest()[:16]
+        ev["id"] = event_id(ev)
     return evs
+
+
+def norm_link(u):
+    """链接规范化：去掉协议、查询串、锚点、尾斜杠。
+    本地宝等站点会变 http/https，协议一变 id 就漂移，同活动会重复入库。"""
+    u = (u or "").strip()
+    u = re.sub(r"^https?://", "", u, flags=re.I)
+    u = u.split("#")[0].split("?")[0].rstrip("/")
+    return u.lower()
+
+
+def stable_key(link):
+    """从链接里抽稳定标识：同一活动改标题/改日期/换协议，id 都不该变。
+    Timable 用 24 位 event id；豆瓣用数字 event id；本地宝用文章 id。"""
+    u = norm_link(link)
+    m = re.search(r"/event/([0-9a-f]{24})(?:/|$)", u)
+    if m:
+        return "timable:" + m.group(1)
+    m = re.search(r"/event/(\d+)", u)
+    if m:
+        return "douban:" + m.group(1)
+    m = re.search(r"/(\d+)\.shtm", u)
+    if m:
+        return "bendibao:" + m.group(1)
+    # 只看 query 区分的链接（如美术馆 ?id=2356）：norm_link 已把 query 裁掉，
+    # 必须先从原始链接里把 id 抠出来，否则多条会撞成同一个 id。
+    m = re.search(r"[?&]id=(\d+)", link or "")
+    if m:
+        return "qid:" + u + ":" + m.group(1)
+    return u
+
+
+def event_id(ev):
+    return hashlib.md5(stable_key(ev.get("link", "")).encode("utf-8")).hexdigest()[:16]
+
+
+def migrate_ids(existing):
+    """把历史 id 迁移到规范化规则，同时合并重复项。
+    幂等：每次运行都可以跑。"""
+    out, moved, dup = {}, 0, 0
+    for eid, e in existing.items():
+        nid = event_id(e)
+        if nid != eid:
+            moved += 1
+        if nid in out:
+            dup += 1
+            continue
+        e["id"] = nid
+        out[nid] = e
+    return out, moved, dup
 
 
 def load_state():
@@ -659,6 +773,9 @@ def main():
         feeds = json.load(f)
     state = load_state()
     existing = {e["id"]: e for e in state.get("events", [])}
+    existing, moved, dup = migrate_ids(existing)
+    if moved or dup:
+        print("id 迁移: %d 条改号, 合并重复 %d 条" % (moved, dup))
     today = datetime.date.today()
     cutoff = today - datetime.timedelta(days=60)
     added = []
@@ -671,7 +788,8 @@ def main():
         is_gov = feed.get("parser") == "gov_event"
         # 本地宝 / Timable 给的 date_start 就是真实活动日，且多有结束日：
         # 已开始但未结束的（正在展）要保留。
-        is_realtime = feed.get("parser") in ("bendibao_event", "timable_event")
+        is_realtime = feed.get("parser") in (
+            "bendibao_event", "timable_event", "szyyt_event", "gsy_event")
         for ev in evs:
             try:
                 d = datetime.date.fromisoformat(ev["date_start"])
