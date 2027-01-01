@@ -73,17 +73,173 @@ DISTRICT_HINTS = [
     ("大鹏", ("大鹏", "较场尾", "金沙湾")),
 ]
 
+# 香港 18 区：场馆/地标/片区 -> 区名（Timable 香港活动区域标注用）
+HK_DISTRICT_HINTS = [
+    ("油尖旺", ("尖沙咀", "尖东", "旺角", "油麻地", "佐敦", "西九龙", "九龙站", "柯士甸",
+              "M+", "西九文化区", "香港文化中心", "香港历史博物馆", "庙街", "奥运", "南昌")),
+    ("湾仔区", ("铜锣湾", "湾仔", "会展", "跑马地", "天后", "大坑")),
+    ("中西区", ("中环", "上环", "金钟", "西环", "坚尼地城", "石塘咀", "香港大会堂",
+              "大馆", "太平山", "山顶", "兰桂坊")),
+    ("东区", ("北角", "太古", "筲箕湾", "柴湾", "鰂鱼涌", "西湾河", "炮台山")),
+    ("南区", ("香港仔", "鸭脷洲", "南区", "浅水湾", "赤柱", "黄竹坑", "海洋公园", "利东")),
+    ("九龙城区", ("九龙城", "红磡", "何文田", "土瓜湾", "启德", "宋皇台")),
+    ("深水埗区", ("深水埗", "长沙湾", "荔枝角", "美孚", "石硖尾", "西九龙中心")),
+    ("黄大仙区", ("黄大仙", "乐富", "新蒲岗", "钻石山", "慈云山")),
+    ("观塘区", ("观塘", "九龙湾", "牛头角", "将军澳", "调景岭", "蓝田", "APM", "坑口")),
+    ("葵青区", ("葵涌", "葵芳", "青衣", "荃湾西", "葵兴")),
+    ("沙田区", ("沙田", "马鞍山", "大围", "火炭", "科学园", "文化博物馆", "乌溪沙")),
+    ("大埔区", ("大埔", "白石角", "太和")),
+    ("荃湾区", ("荃湾", "深井", "青龙头")),
+    ("屯门区", ("屯门",)),
+    ("元朗区", ("元朗", "天水围", "朗屏", "锦田", "洪水桥")),
+    ("北区", ("上水", "粉岭", "北区", "打鼓岭", "沙头角")),
+    ("西贡区", ("西贡", "将军澳村", "清水湾", "调景岭站")),
+    ("离岛区", ("东涌", "机场", "大屿山", "愉景湾", "长洲", "梅窝", "昂坪", "大澳", "亚洲国际博览馆", "博览馆")),
+]
+
+# 深圳/香港合并后的 district 合法值集合（前端联动筛选用）
+SZ_DISTRICTS = [n for n, _ in DISTRICT_HINTS] + ["其他"]
+HK_DISTRICTS = [n for n, _ in HK_DISTRICT_HINTS] + ["其他"]
+
 
 def enrich_district(ev):
-    """city=深圳 且区域仍是"其他"时，按标题/地点里的场馆关键词补行政区。幂等。"""
-    if ev.get("city") != "深圳" or ev.get("district") not in ("", "其他"):
+    """按标题/地点里的场馆关键词补齐区域。深圳区域=18 区中的对应区；香港同。
+    幂等：已有具体区域（非"其他"/"周边"）的不再改。"""
+    city = ev.get("city") or "深圳"
+    if city == "深圳" and ev.get("district") not in ("", "其他"):
         return
+    if city != "深圳" and ev.get("district") not in ("", "其他", "周边"):
+        return
+    hints = DISTRICT_HINTS if city == "深圳" else HK_DISTRICT_HINTS
+    suffix = "区" if city == "深圳" else ""
     text = (ev.get("title") or "") + " " + (ev.get("location") or "")
-    for name, keys in DISTRICT_HINTS:
+    for name, keys in hints:
         if any(k in text for k in keys):
-            ev["district_raw"] = name + ("新区" if name == "大鹏" else "区")
+            if city == "深圳":
+                ev["district_raw"] = name + ("新区" if name == "大鹏" else "区")
+            else:
+                ev["district_raw"] = name
             ev["district"] = name
             return
+    # 未命中：深圳落"其他"；香港把旧值"周边"规范为"其他"（区分度交给映射，映射不到就是其他）
+    if city != "深圳" and ev.get("district") in ("", "周边"):
+        ev["district"] = "其他"
+
+
+# ---------- 详情页补抓（intro / 封面图，2027-01 新增） ----------
+# 列表页基本不带介绍（Timable/活动行/豆瓣 RSS 都是），介绍和封面图要从详情页拿。
+# detail_cache.json 记录"处理过的链接"，处理过（含确实没有介绍）就不再抓，
+# 保证日常运行只增量抓新活动；网络失败单独计数，连败 3 次放弃（源挂掉时不每天白跑）。
+
+DETAIL_CACHE_FILE = os.path.join(BASE, "detail_cache.json")
+# 防盗链/反爬/无价值详情页：intro 或图不从详情页补
+_DETAIL_SKIP_HOSTS = ("mp.weixin.qq.com", "xhslink.com", "xiaohongshu.com",
+                      "timable.com",   # 详情页 15-20s/页极慢，og:description 只是标签串；
+                                       # 封面图列表页 thumbnail 已带，无需抓详情
+                      )
+_HTTPS_ONLY_HOSTS = ("timable.com",)  # http 连不通的站，保持 https
+_DETAIL_RETRY_LIMIT = 3
+
+
+def _load_detail_cache():
+    if os.path.exists(DETAIL_CACHE_FILE):
+        try:
+            with open(DETAIL_CACHE_FILE, encoding="utf-8") as f:
+                c = json.load(f)
+                c.setdefault("done", {})
+                c.setdefault("fail", {})
+                return c
+        except Exception:
+            pass
+    return {"done": {}, "fail": {}}
+
+
+def _save_detail_cache(c):
+    with open(DETAIL_CACHE_FILE, "w", encoding="utf-8") as f:
+        json.dump(c, f, ensure_ascii=False)
+
+
+def _og_extract(raw):
+    """从详情页 HTML 提取 og:description（或 meta description）与 og:image。"""
+    desc = ""
+    for pat in (r'<meta[^>]+property=["\']og:description["\'][^>]*content=["\']([^"\']+)["\']',
+                r'<meta[^>]+content=["\']([^"\']+)["\'][^>]*property=["\']og:description["\']',
+                r'<meta[^>]+name=["\']description["\'][^>]*content=["\']([^"\']+)["\']'):
+        m = re.search(pat, raw, re.I)
+        if m:
+            desc = html.unescape(m.group(1)).strip()
+            break
+    img = ""
+    for pat in (r'<meta[^>]+property=["\']og:image["\'][^>]*content=["\']([^"\']+)["\']',
+                r'<meta[^>]+content=["\']([^"\']+)["\'][^>]*property=["\']og:image["\']'):
+        m = re.search(pat, raw, re.I)
+        if m:
+            img = html.unescape(m.group(1)).strip()
+            break
+    return desc, img
+
+
+def enrich_details(events):
+    """给 intro 为空或 image 为空的活动抓详情页补内容。幂等 + 缓存。"""
+    cache = _load_detail_cache()
+    done, fail = cache["done"], cache["fail"]
+    dirty = False
+    todo = [e for e in events
+            if e.get("link") and (not e.get("intro") or not e.get("image"))
+            and not any(h in e["link"] for h in _DETAIL_SKIP_HOSTS)]
+    todo = [e for e in todo
+            if e["link"] not in done and fail.get(e["link"], 0) < _DETAIL_RETRY_LIMIT]
+    if not todo:
+        return 0
+    print("详情页补抓: %d 条待处理" % len(todo))
+    got = 0
+    host_fails = {}  # 同域名熔断：连败 N 次说明该站挂了/反爬，本轮剩余全部跳过
+    skipped_host = set()
+
+    def _host(url):
+        m = re.match(r"https?://([^/]+)", url or "")
+        return m.group(1) if m else url
+
+    for i, e in enumerate(todo):
+        h = _host(e["link"])
+        if h in skipped_host:
+            continue
+        if host_fails.get(h, 0) >= 5:
+            print("  [%s] 连续失败 %d 次，本轮跳过该站剩余 %d 条"
+                  % (h, host_fails[h], sum(1 for x in todo[i:] if _host(x["link"]) == h)),
+                  file=sys.stderr)
+            skipped_host.add(h)
+            continue
+        try:
+            raw = fetch_html(e["link"], retries=1)
+        except Exception:
+            host_fails[h] = host_fails.get(h, 0) + 1
+            fail[e["link"]] = fail.get(e["link"], 0) + 1
+            if fail[e["link"]] >= _DETAIL_RETRY_LIMIT:
+                done[e["link"]] = 1  # 连败放弃，防止每天重试
+            dirty = True
+            continue
+        desc, img = _og_extract(raw)
+        changed = False
+        if not e.get("intro") and len(desc) >= 15:
+            e["intro"] = clip(desc, 600)
+            changed = True
+        if not e.get("image") and img:
+            e["image"] = img
+            changed = True
+        # 有内容 → 记 done；页面能打开但啥都没有 → 也记 done（源本来就没有）
+        done[e["link"]] = 1
+        fail.pop(e["link"], None)
+        dirty = True
+        if changed:
+            got += 1
+        if (i + 1) % 50 == 0:
+            _save_detail_cache(cache)  # 分批落盘，中断不全丢
+            print("  详情页进度 %d/%d (补到 %d 条)" % (i + 1, len(todo), got))
+    if dirty:
+        _save_detail_cache(cache)
+    print("详情页补抓完成: 补到内容 %d 条" % got)
+    return got
 
 
 def load_manual():
@@ -175,23 +331,31 @@ def parse_douban_event(item):
 
 
 def fetch_html(url, retries=2):
-    """抓 HTML。政府站对境外/云机房 IP 时常 reset，加少量重试；
-    本地宝有反爬风控，重试反而会激怒它，调用时传 retries=0。"""
+    """抓 HTML。政府站对境外/云机房 IP 时常 reset，加少量重试（降 http 试）；
+    本地宝有反爬风控，重试反而会激怒它，调用时传 retries=0。
+    _HTTPS_ONLY_HOSTS 里的站必须保持 https（http 会连不上/反复重定向）。
+    URL 含中文（Timable permalink）时 urllib 会 ascii 编码报错，先 percent-encode。"""
     last = None
-    for i in range(retries + 1):
-        try:
-            u = "http://" + url[8:] if url.startswith("https://") else url
-            req = urllib.request.Request(u, headers={
-                "User-Agent": UA,
-                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-                "Accept-Language": "zh-CN,zh;q=0.9",
-            })
-            with urllib.request.urlopen(req, timeout=30) as r:
-                return r.read().decode("utf-8", "replace")
-        except Exception as e:
-            last = e
-            if i < retries:
-                time.sleep(2 + 3 * i)
+    from urllib.parse import quote as _q
+    url = _q(url, safe=":/?#[]@!$&'()*+,;=%~")
+    https_only = any(h in url for h in _HTTPS_ONLY_HOSTS)
+    candidates = [url]
+    if url.startswith("https://") and not https_only:
+        candidates.append("http://" + url[8:])
+    for u in candidates:
+        for i in range(retries + 1):
+            try:
+                req = urllib.request.Request(u, headers={
+                    "User-Agent": UA,
+                    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                    "Accept-Language": "zh-CN,zh;q=0.9",
+                })
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    return r.read().decode("utf-8", "replace")
+            except Exception as e:
+                last = e
+                if i < retries:
+                    time.sleep(2 + 3 * i)
     raise last
 
 
@@ -493,25 +657,48 @@ def parse_timable_event(feed):
         mv = re.search(r"[@＠]\s*([^\s@＠]{2,20})\s*$", name)
         d_start, d_end = min(starts), (max(ends) if ends else None)
         note = "活动时间: %s ~ %s" % (d_start, d_end) if d_end else "活动时间: %s 起" % d_start
+        # 场地/地址/图直接从 sections + thumbnail 取（列表页 SSR 自带，不用抓详情页）
+        loc_obj, addr, timg = "", "", ""
+        for s in sections:
+            if isinstance(s.get("location"), dict) and s["location"].get("name"):
+                loc_obj = s["location"]["name"]
+            addr = (s.get("address") or "").strip()
+            if loc_obj or addr:
+                break
+        thumb = ev.get("thumbnail")
+        if isinstance(thumb, dict):
+            timg = (thumb.get("url") or "").strip()
         raw_desc = ev.get("description") or ""
         if not isinstance(raw_desc, str):
             raw_desc = json.dumps(raw_desc, ensure_ascii=False) if raw_desc else ""
         intro = clip(raw_desc, 600)
+        # 场地兜底：标题尾部＠场地 > sections 场地名 > 地址
+        location = (mv.group(1) if mv else "") or loc_obj or addr
+        loc_text = " ".join([loc_obj, addr])  # 18 区匹配文本（地址里有"香港新界屯门…"）
+
+        # 18 区匹配：地址+场地名优先（地址含"香港新界屯门…"这类明确线索），标题兜底
+        dist = "其他"
+        text_d = loc_text + " " + name
+        for hname, keys in HK_DISTRICT_HINTS:
+            if any(k in text_d for k in keys):
+                dist = hname
+                break
 
         out.append({
             "title": name,
             "date_start": d_start.isoformat(),
             "date_end": d_end.isoformat() if d_end else None,
             "city": "香港",
-            "district_raw": "香港",
-            "district": "周边",
-            "location": mv.group(1) if mv else "",
+            "district_raw": dist,
+            "district": dist,
+            "location": location,
             "category": _hk_category(name),
             "price": price,
             "is_free": is_free,
             "link": "https://timable.com/hk/cn/event/%s/%s" % (ev["id"], ev.get("permalink") or ""),
             "intro": intro,
             "time_note": note,
+            "image": timg,
         })
     return out
 
@@ -602,6 +789,8 @@ def parse_hdx_event(feed):
             mt = re.search(r'target="_blank">([^<]+)</a>', card)
             mtime = re.search(r'item-dress[^"]*">\s*<p>\s*([^<]+?)\s*</p>', card)
             mp = re.search(r'item-dress-pp">([^<]+)</span>', card)
+            mimg = re.search(r'data-src=["\']([^"\']+\.(?:jpg|png|webp)[^"\']*)["\']', card, re.I) or \
+                re.search(r'<img[^>]+src=["\']([^"\']+\.(?:jpg|png|webp)[^"\']*)["\']', card, re.I)
             if not (mid and mt and mtime):
                 continue
             eid = mid.group(1)
@@ -660,6 +849,7 @@ def parse_hdx_event(feed):
                 "is_free": is_free,
                 "link": "https://www.huodongxing.com/event/" + eid,
                 "time_note": "活动时间: " + time_raw,
+                "image": (mimg.group(1) if mimg else ""),
             })
     return out
 
@@ -836,6 +1026,7 @@ def parse_szhd_event(feed, known_ids=None):
                 "link": "https://www.szhuodong.com/%s.html" % aid,
                 "intro": clip(text.replace("\n", " ")[:300]),
                 "time_note": "活动时间: " + time_raw,
+                "image": _og_extract(raw_detail)[1],
             })
     if done:
         _szhd_cache_save(done | _szhd_cache_load())
@@ -1039,6 +1230,14 @@ def build_html(events):
     live = [e for e in events if not is_expired(e, today_d)]
     cities = sorted({(e.get("city") or "深圳") for e in live},
                     key=lambda c: (c != "深圳", c))
+    # 城市对应区域集合（前端联动：选城市后区域行只显示该城市的区域）
+    city_districts = {}
+    for c in cities:
+        city_districts[c] = sorted({(e.get("district") or "其他")
+                                    for e in live if (e.get("city") or "深圳") == c},
+                                   key=lambda d: (d == "其他", d))
+    all_dists = sorted({d for ds in city_districts.values() for d in ds},
+                       key=lambda d: (d == "其他", d))
     cards = []
     for ev in live:
         free_badge = {"免费": "free", "收费": "paid", "未知": "unk"}.get(ev["is_free"], "unk")
@@ -1049,18 +1248,28 @@ def build_html(events):
         has_end = "1" if ev.get("date_end") else "0"
         intro = html.escape(ev.get("intro") or "", quote=True)
         src = html.escape(ev.get("source") or "", quote=True)
+        img = html.escape(ev.get("image") or "", quote=True)
+        cat = html.escape(ev["category"])
+        # 图文卡：图左文右；无图用分类字占位
+        thumb = (f'<div class="thumb"><img src="{img}" loading="lazy" alt="">'
+                 f'<span class="thumb-cat">{cat}</span></div>')
+        date_disp = html.escape(ev["date_start"][5:].replace("-", "/")) + \
+            ((' ~ ' + html.escape(ev["date_end"][5:].replace("-", "/"))) if ev.get("date_end") else '')
+        loc_disp = html.escape(" ".join(p for p in [ev["district_raw"] if ev["district_raw"] != "其他" else "", ev.get("location") or ""] if p.strip()))
         cards.append(f"""
         <div class="card" data-id="{ev['id']}" data-city="{html.escape(city)}" data-district="{ev['district']}" data-category="{ev['category']}" data-fee="{ev['is_free']}" data-s="{ev['date_start']}" data-e="{end_attr}" data-hasend="{has_end}">
           <button class="heart" data-heart="{ev['id']}" title="心动">&#9825;</button>
-          <div class="date">{ev['date_start']}{(' ~ '+ev['date_end']) if ev.get('date_end') else ''}</div>
-          <div class="title"><a href="{html.escape(ev['link'])}" target="_blank" rel="noopener" class="title-link" data-intro="{intro}" data-src="{src}">{html.escape(ev['title'])}</a></div>
-          <div class="meta">
-            <span class="tag cat">{html.escape(ev['category'])}</span>
-            {city_tag}<span class="tag dist">{html.escape(ev['district'])}</span>
-            <span class="tag {free_badge}">{html.escape(ev['is_free'])}</span>
-            <span class="price">{html.escape(ev['price'] or '未知')}</span>
+          {thumb}
+          <div class="cbody">
+            <div class="title"><a href="{html.escape(ev['link'])}" target="_blank" rel="noopener" class="title-link" data-intro="{intro}" data-src="{src}" data-img="{img}">{html.escape(ev['title'])}</a></div>
+            <div class="date">{date_disp}</div>
+            <div class="loc">{loc_disp}</div>
+            <div class="meta">
+              <span class="tag cat">{cat}</span>
+              {city_tag}<span class="tag dist">{html.escape(ev['district'])}</span>
+              <span class="price {free_badge}">{html.escape(ev['price'] or '费用未知')}</span>
+            </div>
           </div>
-          <div class="loc">{html.escape(ev['district_raw'] + ' ' + ev['location'])}</div>
         </div>""")
     body = "\n".join(cards) if cards else '<p class="empty">暂无未来活动</p>'
     return f"""<!doctype html>
@@ -1071,40 +1280,52 @@ def build_html(events):
   :root {{ --bg:#f5f7fa; --card:#fff; --ink:#1f2329; --muted:#6b7280; --line:#e5e7eb; --blue:#2563eb; }}
   * {{ box-sizing:border-box; }}
   body {{ margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); }}
-  header {{ position:sticky; top:0; background:#fff; border-bottom:1px solid var(--line); padding:14px 18px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }}
+  header {{ position:sticky; top:0; background:#fff; border-bottom:1px solid var(--line); padding:14px 18px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; z-index:20; }}
   h1 {{ font-size:18px; margin:0; }}
   .count {{ color:var(--muted); font-size:13px; }}
   .sub {{ background:var(--blue); color:#fff; border:none; padding:8px 14px; border-radius:8px; text-decoration:none; font-size:13px; }}
-  .filters {{ display:flex; flex-wrap:wrap; gap:6px; padding:12px 18px; }}
+  .filters {{ display:flex; flex-wrap:wrap; gap:6px; padding:12px 18px; background:#fff; border-bottom:1px solid var(--line); position:sticky; top:49px; z-index:19; }}
   .chip {{ border:1px solid var(--line); background:#fff; border-radius:999px; padding:4px 12px; font-size:12px; cursor:pointer; color:var(--muted); }}
   .chip.on {{ background:var(--blue); color:#fff; border-color:var(--blue); }}
-  .grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:12px; padding:0 18px 32px; }}
-  .card {{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; position:relative; }}
-  .heart {{ position:absolute; top:8px; right:8px; border:none; background:none; font-size:18px; color:#d1d5db; cursor:pointer; line-height:1; padding:4px; }}
+  .grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:12px; padding:14px 18px 32px; max-width:1100px; margin:0 auto; }}
+  .card {{ background:var(--card); border:1px solid var(--line); border-radius:12px; display:flex; overflow:hidden; position:relative; cursor:pointer; }}
+  .card:hover {{ box-shadow:0 2px 10px rgba(37,99,235,.12); }}
+  .thumb {{ width:118px; min-height:118px; flex:none; background:linear-gradient(135deg,#dbeafe,#ede9fe); display:flex; align-items:center; justify-content:center; overflow:hidden; }}
+  .thumb img {{ width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }}
+  .thumb-cat {{ font-size:14px; color:#6366f1; font-weight:600; }}
+  .thumb.hasimg .thumb-cat {{ display:none; }}
+  .cbody {{ flex:1; padding:10px 12px; display:flex; flex-direction:column; gap:4px; min-width:0; }}
+  .heart {{ position:absolute; top:6px; right:6px; border:none; background:rgba(255,255,255,.85); border-radius:50%; width:28px; height:28px; font-size:15px; color:#9ca3af; cursor:pointer; line-height:1; padding:0; }}
   .heart.on {{ color:#ef4444; }}
-  .date {{ font-size:12px; color:var(--blue); font-weight:600; }}
-  .title {{ font-size:15px; font-weight:600; margin:6px 0; line-height:1.4; }}
+  .title {{ font-size:14px; font-weight:600; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }}
   .title a {{ color:var(--ink); text-decoration:none; cursor:pointer; }}
   .title a:hover {{ color:var(--blue); }}
-  .meta {{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:8px; }}
+  .date {{ font-size:12px; color:var(--blue); font-weight:600; }}
+  .loc {{ font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }}
+  .meta {{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:auto; }}
   .tag {{ font-size:11px; padding:2px 8px; border-radius:6px; background:#eef2ff; color:#3730a3; }}
   .tag.dist {{ background:#ecfdf5; color:#047857; }}
   .tag.city {{ background:#fff7ed; color:#c2410c; }}
-  .tag.free {{ background:#ecfdf5; color:#047857; }}
-  .tag.paid {{ background:#fef2f2; color:#b91c1c; }}
-  .tag.unk {{ background:#f3f4f6; color:#6b7280; }}
-  .price {{ font-size:12px; color:var(--muted); }}
-  .loc {{ font-size:12px; color:var(--muted); }}
+  .price {{ font-size:13px; font-weight:600; margin-left:auto; }}
+  .price.free {{ color:#059669; }}
+  .price.paid {{ color:#d97706; }}
+  .price.unk {{ color:var(--muted); font-weight:400; }}
   .empty {{ color:var(--muted); padding:40px; text-align:center; }}
   .modal {{ position:fixed; inset:0; background:rgba(15,23,42,.45); display:none; align-items:center; justify-content:center; z-index:50; padding:20px; }}
   .modal-box {{ background:#fff; border-radius:12px; max-width:640px; width:100%; max-height:82vh; overflow-y:auto; padding:22px 24px; position:relative; }}
-  .modal-x {{ position:absolute; top:10px; right:12px; border:none; background:none; font-size:18px; color:var(--muted); cursor:pointer; }}
+  .m-img {{ margin:-22px -24px 14px; max-height:240px; overflow:hidden; display:none; }}
+  .m-img img {{ width:100%; object-fit:cover; }}
+  .modal-x {{ position:absolute; top:10px; right:12px; border:none; background:rgba(255,255,255,.9); border-radius:50%; width:30px; height:30px; font-size:15px; color:var(--muted); cursor:pointer; z-index:2; }}
   .m-date {{ color:var(--blue); font-weight:600; font-size:13px; }}
   .m-title {{ margin:6px 0 10px; font-size:18px; line-height:1.4; }}
   .m-loc {{ font-size:13px; color:var(--muted); margin:8px 0; }}
   .m-intro {{ font-size:13px; line-height:1.7; white-space:pre-wrap; margin:10px 0; padding:12px; background:#f8fafc; border:1px solid var(--line); border-radius:8px; }}
   .m-src {{ font-size:12px; color:var(--muted); margin-bottom:10px; }}
   .m-link {{ display:inline-block; color:var(--blue); text-decoration:none; font-size:13px; font-weight:600; }}
+  @media (max-width:480px) {{
+    .grid {{ grid-template-columns:1fr; }}
+    .thumb {{ width:104px; }}
+  }}
 </style></head>
 <body>
 <header>
@@ -1116,6 +1337,7 @@ def build_html(events):
 <div class="grid" id="grid">{body}</div>
 <div class="modal" id="modal">
   <div class="modal-box">
+    <div class="m-img" id="mImg"><img src="" alt=""></div>
     <button class="modal-x">&#10005;</button>
     <div class="m-date"></div>
     <h2 class="m-title"></h2>
@@ -1128,10 +1350,11 @@ def build_html(events):
 </div>
 <script>
   const cats=["展览","演出","讲座","市集","亲子","其他"];
-  const dists=["福田","南山","罗湖","宝安","龙华","龙岗","周边","其他"];
   const fees=["免费","收费","未知"];
   const times=[["today","今天"],["week","本周"],["month","本月"],["ongoing","进行中"]];
   const cities={json.dumps(cities, ensure_ascii=False)};
+  const cityDist={json.dumps(city_districts, ensure_ascii=False)};
+  const allDists={json.dumps(all_dists, ensure_ascii=False)};
   let favs=[];
   try{{favs=JSON.parse(localStorage.getItem('szh-fav')||'[]');if(!Array.isArray(favs))favs=[];}}catch(e){{favs=[];}}
   function saveFavs(){{try{{localStorage.setItem('szh-fav',JSON.stringify(favs));}}catch(e){{}}}}
@@ -1146,8 +1369,12 @@ def build_html(events):
     const b=document.createElement('button');
     b.className='chip'+(active[kind]===val?' on':'');
     b.textContent=label;
-    b.onclick=()=>{{active[kind]=active[kind]===val?'':val;render();}};
+    b.onclick=()=>{{active[kind]=active[kind]===val?'':val;if(kind==='city'&&active.dist&&!distList().includes(active.dist))active.dist='';render();}};
     return b;
+  }}
+  function distList(){{
+    if(active.city)return cityDist[active.city]||[];
+    return allDists;
   }}
   function timeOK(c){{
     const t=todayStr();
@@ -1169,7 +1396,7 @@ def build_html(events):
     f.appendChild(chip('全部类型','cat',''));
     cats.forEach(c=>f.appendChild(chip(c,'cat',c)));
     f.appendChild(chip('全部区域','dist',''));
-    dists.forEach(d=>f.appendChild(chip(d,'dist',d)));
+    distList().forEach(d=>f.appendChild(chip(d,'dist',d)));
     f.appendChild(chip('全部费用','fee',''));
     fees.forEach(x=>f.appendChild(chip(x,'fee',x)));
     f.appendChild(chip('♡ 心动','fav','on'));
@@ -1187,6 +1414,13 @@ def build_html(events):
     const cnt=document.getElementById('cnt');
     if(cnt)cnt.textContent='显示 '+n+' / {len(live)} 场 · 更新于 {today}';
   }}
+  render();
+  document.querySelectorAll('.thumb').forEach(t=>{{
+    const img=t.querySelector('img');
+    if(img&&img.src)t.classList.add('hasimg');
+    else img&&(img.style.display='none');
+    img&&img.addEventListener('error',()=>{{img.style.display='none';t.classList.remove('hasimg');}});
+  }});
   const grid=document.getElementById('grid');
   grid.addEventListener('click',ev=>{{
     const h=ev.target.closest('.heart');
@@ -1216,6 +1450,10 @@ def build_html(events):
     modal.querySelector('.m-intro').textContent=intro||'暂无介绍，点下方「查看原文」了解详情。';
     const src=a.getAttribute('data-src')||'';
     modal.querySelector('.m-src').textContent=src?('来源: '+src):'';
+    const mImgBox=modal.querySelector('.m-img'),mImg=mImgBox.querySelector('img');
+    const img=a.getAttribute('data-img')||'';
+    if(img){{mImg.src=img;mImgBox.style.display='block';}}
+    else{{mImgBox.style.display='none';}}
     modal.querySelector('.m-link').href=a.href;
     modal.style.display='flex';
   }}
@@ -1252,9 +1490,16 @@ def main():
                 continue
             if ev["id"] in existing:
                 old = existing[ev["id"]]
-                # 源恢复后重抓到同一条：把库里缺的介绍字段补上（其他字段保持不动）
+                # 源恢复后重抓到同一条：把库里缺的字段补上（其他字段保持不动）
                 if not old.get("intro") and ev.get("intro"):
                     old["intro"] = ev["intro"]
+                if not old.get("image") and ev.get("image"):
+                    old["image"] = ev["image"]
+                # 区域演进：老条目还是粗值（其他/周边/空）而新数据有具体区 → 更新
+                if old.get("district") in ("", "其他", "周边") and \
+                        ev.get("district") and ev["district"] != "其他":
+                    old["district"] = ev["district"]
+                    old["district_raw"] = ev.get("district_raw") or ev["district"]
                 continue
             existing[ev["id"]] = ev
             added.append(ev)
@@ -1286,6 +1531,21 @@ def main():
     for e in merged:
         e.setdefault("city", "深圳")
         enrich_district(e)
+    # 详情页补抓：intro / 封面图（缓存增量，日常只抓新活动）
+    try:
+        enrich_details(merged)
+    except Exception as e:
+        print("详情页补抓失败（不影响本次发布）:", e, file=sys.stderr)
+    # 封面图归一化：相对路径 / 协议相对路径补全为绝对 URL（前端 img 需要可直接加载）
+    from urllib.parse import urlparse
+    for e in merged:
+        img = (e.get("image") or "").strip()
+        if img.startswith("//"):
+            img = "https:" + img
+        elif img.startswith("/"):
+            p = urlparse(e.get("link") or "")
+            img = (p.scheme + "://" + p.netloc + img) if p.scheme else ""
+        e["image"] = img if img.startswith("http") else ""
     merged.sort(key=lambda e: e["date_start"])
     state["events"] = merged
     save_state(state)
