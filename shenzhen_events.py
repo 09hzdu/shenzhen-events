@@ -24,6 +24,8 @@ import xml.etree.ElementTree as ET
 BASE = os.path.dirname(os.path.abspath(__file__))
 FEEDS_FILE = os.path.join(BASE, "feeds.json")
 STATE_FILE = os.path.join(BASE, "events.json")
+# 手动补录：小红书 / 公众号等抓不到的活动，人工维护这个文件，每次运行合并入库
+MANUAL_FILE = os.path.join(BASE, "manual_events.json")
 # 产物输出到项目根目录：便于 GitHub Pages（main 分支 /(root)）直接 serve，
 # 也便于本地直接双击 index.html 预览。
 ICS_FILE = os.path.join(BASE, "events.ics")
@@ -46,6 +48,65 @@ TYPE_MAP = {
     "市集": "市集", "亲子": "亲子",
 }
 PLAN_TYPES = ["展览", "演出", "讲座", "市集", "亲子", "其他"]
+
+
+def clip(s, n=800):
+    """清理 HTML 残留并截断，作为活动介绍文案。"""
+    s = re.sub(r"<[^>]+>", " ", s or "")
+    s = re.sub(r"\s+", " ", s).strip()
+    return s[:n] + ("…" if len(s) > n else "")
+
+
+# 常见场馆/地标 -> 行政区（给区域仍是"其他"的深圳活动补齐区域标注）
+DISTRICT_HINTS = [
+    ("南山", ("海上世界", "蛇口", "华侨城", "世界之窗", "欢乐谷", "深圳湾", "人才公园",
+             "万象天地", "何香凝", "南山", "文化创意园", "西丽", "留仙洞")),
+    ("福田", ("市民中心", "莲花山", "深圳音乐厅", "关山月", "福田", "深业上城", "会展中心",
+             "中心书城", "深圳图书馆", "当代艺术", "香蜜", "COCO Park")),
+    ("罗湖", ("罗湖", "东门", "万象城", "深圳大剧院", "梧桐山", "洪湖")),
+    ("宝安", ("宝安", "欢乐港湾", "海滨文化公园", "国际机场", "F518", "西湾")),
+    ("龙华", ("龙华", "观澜", "大浪", "民治", "白石龙")),
+    ("龙岗", ("龙岗", "大运", "坂田", "布吉", "甘坑")),
+    ("盐田", ("盐田", "大梅沙", "小梅沙", "中英街")),
+    ("坪山", ("坪山",)),
+    ("光明", ("光明", "虹桥公园")),
+    ("大鹏", ("大鹏", "较场尾", "金沙湾")),
+]
+
+
+def enrich_district(ev):
+    """city=深圳 且区域仍是"其他"时，按标题/地点里的场馆关键词补行政区。幂等。"""
+    if ev.get("city") != "深圳" or ev.get("district") not in ("", "其他"):
+        return
+    text = (ev.get("title") or "") + " " + (ev.get("location") or "")
+    for name, keys in DISTRICT_HINTS:
+        if any(k in text for k in keys):
+            ev["district_raw"] = name + ("新区" if name == "大鹏" else "区")
+            ev["district"] = name
+            return
+
+
+def load_manual():
+    """手动补录活动（manual_events.json）。缺字段给默认值，id 按链接算。"""
+    if not os.path.exists(MANUAL_FILE):
+        return []
+    with open(MANUAL_FILE, encoding="utf-8") as f:
+        data = json.load(f)
+    evs = []
+    for raw in data.get("events", []):
+        ev = dict(raw)
+        ev.setdefault("city", "深圳")
+        ev.setdefault("source", "手动补录")
+        ev.setdefault("district_raw", "")
+        ev.setdefault("district", "其他")
+        ev.setdefault("category", "其他")
+        ev.setdefault("is_free", "未知")
+        ev.setdefault("price", "")
+        ev.setdefault("location", "")
+        ev.setdefault("intro", "")
+        ev["id"] = event_id(ev)
+        evs.append(ev)
+    return evs
 
 
 def fetch(url):
@@ -104,6 +165,7 @@ def parse_douban_event(item):
         "category": category,
         "price": price,
         "is_free": is_free,
+        "intro": clip(text),
         "link": link,
     }
 
@@ -339,6 +401,7 @@ def parse_bendibao_event(feed):
             "price": price,
             "is_free": is_free,
             "link": link,
+            "intro": clip(hl),
             "time_note": note,
         })
     return out
@@ -426,6 +489,10 @@ def parse_timable_event(feed):
         mv = re.search(r"[@＠]\s*([^\s@＠]{2,20})\s*$", name)
         d_start, d_end = min(starts), (max(ends) if ends else None)
         note = "活动时间: %s ~ %s" % (d_start, d_end) if d_end else "活动时间: %s 起" % d_start
+        raw_desc = ev.get("description") or ""
+        if not isinstance(raw_desc, str):
+            raw_desc = json.dumps(raw_desc, ensure_ascii=False) if raw_desc else ""
+        intro = clip(raw_desc, 600)
 
         out.append({
             "title": name,
@@ -439,6 +506,7 @@ def parse_timable_event(feed):
             "price": price,
             "is_free": is_free,
             "link": "https://timable.com/hk/cn/event/%s/%s" % (ev["id"], ev.get("permalink") or ""),
+            "intro": intro,
             "time_note": note,
         })
     return out
@@ -695,10 +763,15 @@ def build_html(events):
         city = ev.get("city") or "深圳"
         city_tag = "" if city == "深圳" else \
             f'<span class="tag city">{html.escape(city)}</span>'
+        end_attr = ev.get("date_end") or ev["date_start"]
+        has_end = "1" if ev.get("date_end") else "0"
+        intro = html.escape(ev.get("intro") or "", quote=True)
+        src = html.escape(ev.get("source") or "", quote=True)
         cards.append(f"""
-        <div class="card" data-city="{html.escape(city)}" data-district="{ev['district']}" data-category="{ev['category']}" data-fee="{ev['is_free']}">
+        <div class="card" data-id="{ev['id']}" data-city="{html.escape(city)}" data-district="{ev['district']}" data-category="{ev['category']}" data-fee="{ev['is_free']}" data-s="{ev['date_start']}" data-e="{end_attr}" data-hasend="{has_end}">
+          <button class="heart" data-heart="{ev['id']}" title="心动">&#9825;</button>
           <div class="date">{ev['date_start']}{(' ~ '+ev['date_end']) if ev.get('date_end') else ''}</div>
-          <div class="title"><a href="{html.escape(ev['link'])}" target="_blank" rel="noopener">{html.escape(ev['title'])}</a></div>
+          <div class="title"><a href="{html.escape(ev['link'])}" target="_blank" rel="noopener" class="title-link" data-intro="{intro}" data-src="{src}">{html.escape(ev['title'])}</a></div>
           <div class="meta">
             <span class="tag cat">{html.escape(ev['category'])}</span>
             {city_tag}<span class="tag dist">{html.escape(ev['district'])}</span>
@@ -724,10 +797,13 @@ def build_html(events):
   .chip {{ border:1px solid var(--line); background:#fff; border-radius:999px; padding:4px 12px; font-size:12px; cursor:pointer; color:var(--muted); }}
   .chip.on {{ background:var(--blue); color:#fff; border-color:var(--blue); }}
   .grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:12px; padding:0 18px 32px; }}
-  .card {{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; }}
+  .card {{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; position:relative; }}
+  .heart {{ position:absolute; top:8px; right:8px; border:none; background:none; font-size:18px; color:#d1d5db; cursor:pointer; line-height:1; padding:4px; }}
+  .heart.on {{ color:#ef4444; }}
   .date {{ font-size:12px; color:var(--blue); font-weight:600; }}
   .title {{ font-size:15px; font-weight:600; margin:6px 0; line-height:1.4; }}
-  .title a {{ color:var(--ink); text-decoration:none; }}
+  .title a {{ color:var(--ink); text-decoration:none; cursor:pointer; }}
+  .title a:hover {{ color:var(--blue); }}
   .meta {{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:8px; }}
   .tag {{ font-size:11px; padding:2px 8px; border-radius:6px; background:#eef2ff; color:#3730a3; }}
   .tag.dist {{ background:#ecfdf5; color:#047857; }}
@@ -738,47 +814,133 @@ def build_html(events):
   .price {{ font-size:12px; color:var(--muted); }}
   .loc {{ font-size:12px; color:var(--muted); }}
   .empty {{ color:var(--muted); padding:40px; text-align:center; }}
+  .modal {{ position:fixed; inset:0; background:rgba(15,23,42,.45); display:none; align-items:center; justify-content:center; z-index:50; padding:20px; }}
+  .modal-box {{ background:#fff; border-radius:12px; max-width:640px; width:100%; max-height:82vh; overflow-y:auto; padding:22px 24px; position:relative; }}
+  .modal-x {{ position:absolute; top:10px; right:12px; border:none; background:none; font-size:18px; color:var(--muted); cursor:pointer; }}
+  .m-date {{ color:var(--blue); font-weight:600; font-size:13px; }}
+  .m-title {{ margin:6px 0 10px; font-size:18px; line-height:1.4; }}
+  .m-loc {{ font-size:13px; color:var(--muted); margin:8px 0; }}
+  .m-intro {{ font-size:13px; line-height:1.7; white-space:pre-wrap; margin:10px 0; padding:12px; background:#f8fafc; border:1px solid var(--line); border-radius:8px; }}
+  .m-src {{ font-size:12px; color:var(--muted); margin-bottom:10px; }}
+  .m-link {{ display:inline-block; color:var(--blue); text-decoration:none; font-size:13px; font-weight:600; }}
 </style></head>
 <body>
 <header>
   <h1>深圳线下活动看板</h1>
-  <span class="count">共 {len(live)} 场 · 更新于 {today}</span>
+  <span class="count" id="cnt">共 {len(live)} 场 · 更新于 {today}</span>
   <a class="sub" href="events.ics">订阅日历 (webcal)</a>
 </header>
 <div class="filters" id="filters"></div>
 <div class="grid" id="grid">{body}</div>
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <button class="modal-x">&#10005;</button>
+    <div class="m-date"></div>
+    <h2 class="m-title"></h2>
+    <div class="m-meta meta"></div>
+    <div class="m-loc"></div>
+    <div class="m-intro"></div>
+    <div class="m-src"></div>
+    <a class="m-link" target="_blank" rel="noopener">查看原文 &#8594;</a>
+  </div>
+</div>
 <script>
   const cats=["展览","演出","讲座","市集","亲子","其他"];
   const dists=["福田","南山","罗湖","宝安","龙华","龙岗","周边","其他"];
   const fees=["免费","收费","未知"];
+  const times=[["today","今天"],["week","本周"],["month","本月"],["ongoing","进行中"]];
   const cities={json.dumps(cities, ensure_ascii=False)};
+  let favs=[];
+  try{{favs=JSON.parse(localStorage.getItem('szh-fav')||'[]');if(!Array.isArray(favs))favs=[];}}catch(e){{favs=[];}}
+  function saveFavs(){{try{{localStorage.setItem('szh-fav',JSON.stringify(favs));}}catch(e){{}}}}
+  function pad(n){{return String(n).padStart(2,'0');}}
+  function iso(d){{return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}}
+  function todayStr(){{return iso(new Date());}}
+  function weekRange(){{const d=new Date();const day=(d.getDay()+6)%7;const mon=new Date(d);mon.setDate(d.getDate()-day);const sun=new Date(mon);sun.setDate(mon.getDate()+6);return [iso(mon),iso(sun)];}}
+  function monthRange(){{const d=new Date();return [iso(new Date(d.getFullYear(),d.getMonth(),1)),iso(new Date(d.getFullYear(),d.getMonth()+1,0))];}}
   const f=document.getElementById('filters');
-  let active={{cat:'',dist:'',fee:'',city:''}};
+  let active={{cat:'',dist:'',fee:'',city:'',time:'',fav:''}};
   function chip(label,kind,val){{
     const b=document.createElement('button');
     b.className='chip'+(active[kind]===val?' on':'');
     b.textContent=label;
-    b.onclick=()=>{{ active[kind]=active[kind]===val?'':val; render(); }};
+    b.onclick=()=>{{active[kind]=active[kind]===val?'':val;render();}};
     return b;
+  }}
+  function timeOK(c){{
+    const t=todayStr();
+    if(active.time==='ongoing'){{
+      return c.dataset.s<=t&&(c.dataset.hasend!=='1'||c.dataset.e>=t);
+    }}
+    if(active.time){{
+      const w=active.time==='today'?[t,t]:(active.time==='week'?weekRange():monthRange());
+      return c.dataset.s<=w[1]&&c.dataset.e>=w[0];
+    }}
+    return true;
   }}
   function render(){{
     f.innerHTML='';
+    f.appendChild(chip('全部时间','time',''));
+    times.forEach(x=>f.appendChild(chip(x[1],'time',x[0])));
+    f.appendChild(chip('全部城市','city',''));
+    cities.forEach(c=>f.appendChild(chip(c,'city',c)));
     f.appendChild(chip('全部类型','cat',''));
     cats.forEach(c=>f.appendChild(chip(c,'cat',c)));
     f.appendChild(chip('全部区域','dist',''));
     dists.forEach(d=>f.appendChild(chip(d,'dist',d)));
     f.appendChild(chip('全部费用','fee',''));
     fees.forEach(x=>f.appendChild(chip(x,'fee',x)));
-    f.appendChild(chip('全部城市','city',''));
-    cities.forEach(c=>f.appendChild(chip(c,'city',c)));
+    f.appendChild(chip('♡ 心动','fav','on'));
+    let n=0;
     document.querySelectorAll('.card').forEach(c=>{{
       const ok=(!active.cat||c.dataset.category===active.cat)
               &&(!active.dist||c.dataset.district===active.dist)
               &&(!active.fee||c.dataset.fee===active.fee)
-              &&(!active.city||c.dataset.city===active.city);
+              &&(!active.city||c.dataset.city===active.city)
+              &&(!active.fav||favs.includes(c.dataset.id))
+              &&timeOK(c);
       c.style.display=ok?'':'none';
+      if(ok)n++;
     }});
+    const cnt=document.getElementById('cnt');
+    if(cnt)cnt.textContent='显示 '+n+' / {len(live)} 场 · 更新于 {today}';
   }}
+  const grid=document.getElementById('grid');
+  grid.addEventListener('click',ev=>{{
+    const h=ev.target.closest('.heart');
+    if(h){{
+      const id=h.getAttribute('data-heart');
+      const i=favs.indexOf(id);
+      if(i>=0){{favs.splice(i,1);h.classList.remove('on');}}
+      else{{favs.push(id);h.classList.add('on');}}
+      saveFavs();
+      if(active.fav)render();
+      return;
+    }}
+    const a=ev.target.closest('.title-link');
+    if(a){{ev.preventDefault();openModal(a);}}
+  }});
+  document.querySelectorAll('.heart').forEach(h=>{{
+    if(favs.includes(h.getAttribute('data-heart')))h.classList.add('on');
+  }});
+  const modal=document.getElementById('modal');
+  function openModal(a){{
+    const card=a.closest('.card');
+    modal.querySelector('.m-date').textContent=card.querySelector('.date').textContent;
+    modal.querySelector('.m-title').textContent=a.textContent;
+    modal.querySelector('.m-meta').innerHTML=card.querySelector('.meta').innerHTML;
+    modal.querySelector('.m-loc').textContent=card.querySelector('.loc').textContent;
+    const intro=a.getAttribute('data-intro')||'';
+    modal.querySelector('.m-intro').textContent=intro||'暂无介绍，点下方「查看原文」了解详情。';
+    const src=a.getAttribute('data-src')||'';
+    modal.querySelector('.m-src').textContent=src?('来源: '+src):'';
+    modal.querySelector('.m-link').href=a.href;
+    modal.style.display='flex';
+  }}
+  modal.addEventListener('click',ev=>{{
+    if(ev.target===modal||ev.target.closest('.modal-x'))modal.style.display='none';
+  }});
+  document.addEventListener('keydown',ev=>{{if(ev.key==='Escape')modal.style.display='none';}});
   render();
 </script>
 </body></html>"""
@@ -806,9 +968,22 @@ def main():
             if is_expired(ev, today):
                 continue
             if ev["id"] in existing:
+                old = existing[ev["id"]]
+                # 源恢复后重抓到同一条：把库里缺的介绍字段补上（其他字段保持不动）
+                if not old.get("intro") and ev.get("intro"):
+                    old["intro"] = ev["intro"]
                 continue
             existing[ev["id"]] = ev
             added.append(ev)
+    # 手动补录（小红书 / 公众号等抓不到的）：manual 文件为准，每次运行覆盖合并，
+    # 这样在文件里改了介绍/时间，重跑一次就能生效。
+    manual = load_manual()
+    for ev in manual:
+        if is_expired(ev, today):
+            continue
+        existing[ev["id"]] = ev
+    if manual:
+        print("手动补录: %d 条" % len(manual))
     # 清理已过期事件：过了结束日、或没结束日且已过开始日的，直接从库里删掉。
     # 不做这步 events.json 会无限堆积，越跑越大。
     dropped = 0
@@ -820,6 +995,7 @@ def main():
     merged = list(existing.values())
     for e in merged:
         e.setdefault("city", "深圳")
+        enrich_district(e)
     merged.sort(key=lambda e: e["date_start"])
     state["events"] = merged
     save_state(state)
