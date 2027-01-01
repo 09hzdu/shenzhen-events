@@ -3,16 +3,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>深圳线下活动看板</title>
 <style>
-  :root { --bg:#f5f7fa; --card:#fff; --ink:#1f2329; --muted:#6b7280; --line:#e5e7eb; --blue:#2563eb; }
+  :root { --bg:#f5f7fa; --card:#fff; --ink:#1f2329; --muted:#6b7280; --line:#e5e7eb; --blue:#2563eb; --green:#00b96b; --green-d:#059669; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); }
-  header { position:sticky; top:0; background:#fff; border-bottom:1px solid var(--line); padding:14px 18px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; z-index:20; }
-  h1 { font-size:18px; margin:0; }
+  header { position:sticky; top:0; background:#fff; border-bottom:1px solid var(--line); padding:10px 18px 6px; z-index:30; }
+  .hd-top { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  h1 { font-size:17px; margin:0; }
   .count { color:var(--muted); font-size:13px; }
-  .sub { background:var(--blue); color:#fff; border:none; padding:8px 14px; border-radius:8px; text-decoration:none; font-size:13px; }
-  .filters { display:flex; flex-wrap:wrap; gap:6px; padding:12px 18px; background:#fff; border-bottom:1px solid var(--line); position:sticky; top:49px; z-index:19; }
-  .chip { border:1px solid var(--line); background:#fff; border-radius:999px; padding:4px 12px; font-size:12px; cursor:pointer; color:var(--muted); }
-  .chip.on { background:var(--blue); color:#fff; border-color:var(--blue); }
+  .sub { margin-left:auto; background:#f0fdf6; color:var(--green-d); border:1px solid #bbf7d0; padding:6px 12px; border-radius:8px; text-decoration:none; font-size:13px; font-weight:600; }
+  .searchbar { margin:10px 0 6px; display:flex; align-items:center; gap:8px; border:1px solid #e5e7eb; border-radius:999px; padding:4px 6px 4px 14px; background:#fff; }
+  .searchbar:focus-within { border-color:var(--green); box-shadow:0 0 0 3px rgba(0,185,107,.1); }
+  .s-ico { display:flex; color:#9ca3af; }
+  .s-ico svg { width:18px; height:18px; }
+  .searchbar input { flex:1; min-width:0; border:none; outline:none; font-size:14px; color:var(--ink); background:transparent; }
+  .s-div { width:1px; height:18px; background:var(--line); }
+  .s-go { border:none; background:transparent; color:var(--green); font-size:14px; font-weight:600; padding:6px 12px; cursor:pointer; }
+  .catrow { display:flex; gap:20px; overflow-x:auto; scrollbar-width:none; padding:0 2px; }
+  .catrow::-webkit-scrollbar { display:none; }
+  .catbtn { flex:none; border:none; background:none; padding:4px 2px 8px; display:flex; flex-direction:column; align-items:center; gap:4px; color:#4b5563; font-size:13px; cursor:pointer; white-space:nowrap; border-bottom:2px solid transparent; }
+  .catbtn svg { width:24px; height:24px; stroke:var(--green); }
+  .catbtn.on { color:var(--ink); font-weight:600; border-bottom-color:var(--green); }
+  .bar { display:flex; align-items:center; gap:6px; flex-wrap:wrap; padding:6px 0 2px; border-top:1px solid #f3f4f6; }
+  .dd { position:relative; }
+  .dd-btn { border:none; background:none; font-size:14px; color:var(--ink); padding:6px 10px; cursor:pointer; display:inline-flex; align-items:center; gap:4px; border-radius:8px; }
+  .dd-btn:hover { background:#f9fafb; }
+  .dd-btn.on { color:var(--green); font-weight:600; }
+  .dd-btn .caret { font-size:11px; color:#9ca3af; }
+  .dd-menu { display:none; position:absolute; top:calc(100% + 6px); left:0; z-index:40; min-width:150px; background:#fff; border:1px solid var(--line); border-radius:10px; box-shadow:0 8px 24px rgba(15,23,42,.12); padding:6px; }
+  .dd.open .dd-menu { display:block; }
+  .dd-menu.wide { min-width:300px; max-width:min(92vw,420px); }
+  .dd:last-child .dd-menu.wide { left:auto; right:0; }
+  .opt { display:block; width:100%; text-align:left; border:none; background:none; padding:8px 10px; font-size:13px; border-radius:7px; cursor:pointer; color:var(--ink); }
+  .opt:hover { background:#f3f4f6; }
+  .opt.on { color:var(--green); font-weight:600; background:#f0fdf6; }
+  .more-sec { padding:6px 8px; }
+  .more-t { font-size:12px; color:var(--muted); margin:4px 0 6px; }
+  .mini-chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .mini { border:1px solid var(--line); background:#fff; border-radius:999px; padding:4px 10px; font-size:12px; color:#4b5563; cursor:pointer; }
+  .mini.on { border-color:var(--green); background:#f0fdf6; color:var(--green-d); font-weight:600; }
+  .more-foot { display:flex; justify-content:flex-end; padding:6px 8px 2px; border-top:1px solid #f3f4f6; margin-top:6px; }
+  .reset { border:none; background:none; color:var(--muted); font-size:12px; cursor:pointer; }
+  .reset:hover { color:var(--green); }
+  .badge { display:inline-block; min-width:16px; height:16px; line-height:16px; padding:0 4px; border-radius:999px; background:var(--green); color:#fff; font-size:10px; text-align:center; margin-left:3px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:12px; padding:14px 18px 32px; max-width:1100px; margin:0 auto; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:12px; display:flex; overflow:hidden; position:relative; cursor:pointer; }
   .card:hover { box-shadow:0 2px 10px rgba(37,99,235,.12); }
@@ -51,15 +83,29 @@
   @media (max-width:480px) {
     .grid { grid-template-columns:1fr; }
     .thumb { width:104px; }
+    header { padding:8px 12px 4px; }
+    .catrow { gap:14px; }
+    .catbtn { font-size:12px; padding-bottom:6px; }
+    .catbtn svg { width:21px; height:21px; }
+    .dd-btn { padding:5px 6px; font-size:13px; }
   }
 </style></head>
 <body>
 <header>
-  <h1>深圳线下活动看板</h1>
-  <span class="count" id="cnt">共 495 场 · 更新于 2027-01-01</span>
-  <a class="sub" href="events.ics">订阅日历 (webcal)</a>
+  <div class="hd-top">
+    <h1>深圳线下活动看板</h1>
+    <span class="count" id="cnt">共 495 场 · 更新于 2027-01-01</span>
+    <a class="sub" href="events.ics">订阅日历 (webcal)</a>
+  </div>
+  <div class="searchbar">
+    <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg></span>
+    <input id="kw" placeholder="搜索活动名称、地点、来源" autocomplete="off">
+    <span class="s-div"></span>
+    <button class="s-go" id="s-go">搜索</button>
+  </div>
+  <div class="catrow" id="catrow"></div>
+  <div class="bar" id="bar"></div>
 </header>
-<div class="filters" id="filters"></div>
 <div class="grid" id="grid">
         <div class="card" data-id="97ae4835ddd23db0" data-city="深圳" data-district="福田" data-category="展览" data-fee="免费" data-s="2026-06-19" data-e="2028-09-09" data-hasend="1">
           <button class="heart" data-heart="97ae4835ddd23db0" title="心动">&#9825;</button>
@@ -7500,8 +7546,18 @@
 </div>
 <script>
   const cats=["展览","演出","讲座","市集","亲子","其他"];
+  const catIcons={
+    "全部":'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    "展览":'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-7 7"/>',
+    "演出":'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+    "讲座":'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    "市集":'<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+    "亲子":'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>',
+    "其他":'<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="4" ry="10"/>'
+  };
   const fees=["免费","收费","未知"];
   const times=[["today","今天"],["week","本周"],["month","本月"],["ongoing","进行中"]];
+  const sorts=[["","综合排序"],["free","免费优先"],["img","有图优先"]];
   const cities=["深圳", "香港"];
   const cityDist={"深圳": ["光明", "南山", "坪山", "大鹏", "宝安", "盐田", "福田", "罗湖", "龙华", "龙岗", "其他"], "香港": ["东区", "中西区", "九龙城区", "元朗区", "北区", "南区", "大埔区", "屯门区", "沙田区", "油尖旺", "深水埗区", "湾仔区", "离岛区", "荃湾区", "葵青区", "观塘区", "黄大仙区", "其他"]};
   const allDists=["东区", "中西区", "九龙城区", "元朗区", "光明", "北区", "南区", "南山", "坪山", "大埔区", "大鹏", "宝安", "屯门区", "沙田区", "油尖旺", "深水埗区", "湾仔区", "盐田", "福田", "离岛区", "罗湖", "荃湾区", "葵青区", "观塘区", "黄大仙区", "龙华", "龙岗", "其他"];
@@ -7513,18 +7569,75 @@
   function todayStr(){return iso(new Date());}
   function weekRange(){const d=new Date();const day=(d.getDay()+6)%7;const mon=new Date(d);mon.setDate(d.getDate()-day);const sun=new Date(mon);sun.setDate(mon.getDate()+6);return [iso(mon),iso(sun)];}
   function monthRange(){const d=new Date();return [iso(new Date(d.getFullYear(),d.getMonth(),1)),iso(new Date(d.getFullYear(),d.getMonth()+1,0))];}
-  const f=document.getElementById('filters');
-  let active={cat:'',dist:'',fee:'',city:'',time:'',fav:''};
-  function chip(label,kind,val){
-    const b=document.createElement('button');
-    b.className='chip'+(active[kind]===val?' on':'');
-    b.textContent=label;
-    b.onclick=()=>{active[kind]=active[kind]===val?'':val;if(kind==='city'&&active.dist&&!distList().includes(active.dist))active.dist='';render();};
-    return b;
+  const catrow=document.getElementById('catrow'),bar=document.getElementById('bar');
+  const kwEl=document.getElementById('kw');
+  let active={cat:'',sort:'',time:'',city:'',dist:'',fee:'',fav:''};
+  let kw='',openKey='';
+  function distList(){return active.city?(cityDist[active.city]||[]):allDists;}
+  function closeDD(){openKey='';document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open'));}
+  document.addEventListener('click',e=>{if(!e.target.closest('.dd'))closeDD();});
+  function setFilter(k,v){
+    active[k]=v;
+    if(k==='city'&&active.dist&&!distList().includes(active.dist))active.dist='';
+    renderAll();
   }
-  function distList(){
-    if(active.city)return cityDist[active.city]||[];
-    return allDists;
+  function renderCatrow(){
+    catrow.innerHTML='';
+    [['全部',''],...cats.map(c=>[c,c])].forEach(([label,val])=>{
+      const b=document.createElement('button');
+      b.className='catbtn'+(active.cat===val?' on':'');
+      b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(catIcons[label]||catIcons['其他'])+'</svg><span>'+label+'</span>';
+      b.onclick=()=>setFilter('cat',val);
+      catrow.appendChild(b);
+    });
+  }
+  function moreMenu(){
+    const m=document.createElement('div');m.className='dd-menu wide';
+    function sec(title,list,kind,cur){
+      const box=document.createElement('div');box.className='more-sec';
+      const t=document.createElement('div');t.className='more-t';t.textContent=title;box.appendChild(t);
+      const cs=document.createElement('div');cs.className='mini-chips';
+      list.forEach(([label,val])=>{
+        const b=document.createElement('button');b.className='mini'+(cur===val?' on':'');
+        b.textContent=label;b.onclick=()=>setFilter(kind,val);cs.appendChild(b);
+      });
+      box.appendChild(cs);return box;
+    }
+    m.appendChild(sec('区域',[['全部',''],...distList().map(d=>[d,d])],'dist',active.dist));
+    m.appendChild(sec('费用',[['全部',''],...fees.map(x=>[x,x])],'fee',active.fee));
+    m.appendChild(sec('心动',[['全部',''],['仅看心动','on']],'fav',active.fav));
+    const foot=document.createElement('div');foot.className='more-foot';
+    const rst=document.createElement('button');rst.className='reset';rst.textContent='重置筛选';
+    rst.onclick=()=>{active={cat:'',sort:'',time:'',city:'',dist:'',fee:'',fav:''};kw='';kwEl.value='';closeDD();renderAll();};
+    foot.appendChild(rst);m.appendChild(foot);
+    return m;
+  }
+  function dd(label,on,items,key){
+    const wrap=document.createElement('div');wrap.className='dd';wrap.setAttribute('data-dd',key);
+    const btn=document.createElement('button');btn.className='dd-btn'+(on?' on':'');
+    btn.innerHTML=label+' <span class="caret">⌄</span>';
+    btn.onclick=e=>{e.stopPropagation();const was=openKey===key;closeDD();if(!was){wrap.classList.add('open');openKey=key;}};
+    wrap.appendChild(btn);
+    if(items){
+      const menu=document.createElement('div');menu.className='dd-menu';
+      items.forEach(([text,k,v])=>{
+        const o=document.createElement('button');o.className='opt'+(active[k]===v?' on':'');
+        o.textContent=text;o.onclick=()=>{setFilter(k,v);closeDD();};menu.appendChild(o);
+      });
+      wrap.appendChild(menu);
+    }else wrap.appendChild(moreMenu());
+    return wrap;
+  }
+  function renderBar(){
+    bar.innerHTML='';
+    const sortLabel=(sorts.find(x=>x[0]===active.sort)||sorts[0])[1];
+    bar.appendChild(dd(sortLabel,!!active.sort,sorts.map(([v,t])=>[t,'sort',v]),'sort'));
+    const timeLabel=active.time?(times.find(x=>x[0]===active.time)||[null,'全部时间'])[1]:'全部时间';
+    bar.appendChild(dd(timeLabel,!!active.time,[['全部时间','time',''],...times.map(([v,t])=>[t,'time',v])],'time'));
+    bar.appendChild(dd(active.city||'全部城市',!!active.city,[['全部城市','city',''],...cities.map(c=>[c,'city',c])],'city'));
+    const nMore=[active.dist,active.fee,active.fav].filter(Boolean).length;
+    bar.appendChild(dd('筛选'+(nMore?'<span class="badge">'+nMore+'</span>':''),nMore>0,null,'more'));
+    if(openKey){const el=bar.querySelector('[data-dd="'+openKey+'"]');if(el)el.classList.add('open');}
   }
   function timeOK(c){
     const t=todayStr();
@@ -7537,19 +7650,8 @@
     }
     return true;
   }
-  function render(){
-    f.innerHTML='';
-    f.appendChild(chip('全部时间','time',''));
-    times.forEach(x=>f.appendChild(chip(x[1],'time',x[0])));
-    f.appendChild(chip('全部城市','city',''));
-    cities.forEach(c=>f.appendChild(chip(c,'city',c)));
-    f.appendChild(chip('全部类型','cat',''));
-    cats.forEach(c=>f.appendChild(chip(c,'cat',c)));
-    f.appendChild(chip('全部区域','dist',''));
-    distList().forEach(d=>f.appendChild(chip(d,'dist',d)));
-    f.appendChild(chip('全部费用','fee',''));
-    fees.forEach(x=>f.appendChild(chip(x,'fee',x)));
-    f.appendChild(chip('♡ 心动','fav','on'));
+  function renderCards(){
+    const q=kw.trim().toLowerCase();
     let n=0;
     document.querySelectorAll('.card').forEach(c=>{
       const ok=(!active.cat||c.dataset.category===active.cat)
@@ -7557,14 +7659,23 @@
               &&(!active.fee||c.dataset.fee===active.fee)
               &&(!active.city||c.dataset.city===active.city)
               &&(!active.fav||favs.includes(c.dataset.id))
-              &&timeOK(c);
+              &&timeOK(c)
+              &&(!q||(c.textContent+' '+(c.querySelector('.title-link').getAttribute('data-intro')||'')).toLowerCase().includes(q));
       c.style.display=ok?'':'none';
       if(ok)n++;
     });
+    const g=document.getElementById('grid');
+    const shown=Array.from(g.querySelectorAll('.card')).filter(c=>c.style.display!=='none');
+    if(active.sort==='free')shown.sort((a,b)=>(a.dataset.fee==='免费'?0:1)-(b.dataset.fee==='免费'?0:1));
+    else if(active.sort==='img')shown.sort((a,b)=>(b.querySelector('.thumb').classList.contains('hasimg')?1:0)-(a.querySelector('.thumb').classList.contains('hasimg')?1:0));
+    shown.forEach(c=>g.appendChild(c));
     const cnt=document.getElementById('cnt');
     if(cnt)cnt.textContent='显示 '+n+' / 495 场 · 更新于 2027-01-01';
   }
-  render();
+  function renderAll(){renderCatrow();renderBar();renderCards();}
+  kwEl.addEventListener('input',()=>{kw=kwEl.value;renderCards();});
+  document.getElementById('s-go').onclick=()=>{kw=kwEl.value;renderCards();kwEl.blur();};
+  renderAll();
   document.querySelectorAll('.thumb').forEach(t=>{
     const img=t.querySelector('img');
     if(img&&img.src)t.classList.add('hasimg');
@@ -7580,7 +7691,7 @@
       if(i>=0){favs.splice(i,1);h.classList.remove('on');}
       else{favs.push(id);h.classList.add('on');}
       saveFavs();
-      if(active.fav)render();
+      if(active.fav)renderCards();
       return;
     }
     const card=ev.target.closest('.card');
