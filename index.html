@@ -10,7 +10,8 @@
   .hd-top { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
   h1 { font-size:17px; margin:0; }
   .count { color:var(--muted); font-size:13px; }
-  .sub { margin-left:auto; background:#f0fdf6; color:var(--green-d); border:1px solid #bbf7d0; padding:6px 12px; border-radius:8px; text-decoration:none; font-size:13px; font-weight:600; }
+  .sub { margin-left:auto; background:#f0fdf6; color:var(--green-d); border:1px solid #bbf7d0; padding:6px 12px; border-radius:8px; font-family:inherit; text-decoration:none; font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap; }
+  .sub:active { background:#dcfce7; }
   .searchbar { margin:10px 0 6px; display:flex; align-items:center; gap:8px; border:1px solid #e5e7eb; border-radius:999px; padding:4px 6px 4px 14px; background:#fff; }
   .searchbar:focus-within { border-color:var(--green); box-shadow:0 0 0 3px rgba(0,185,107,.1); }
   .s-ico { display:flex; color:#9ca3af; }
@@ -39,13 +40,13 @@
   .card { background:var(--card); border:1px solid var(--line); border-radius:12px; display:flex; overflow:hidden; position:relative; cursor:pointer; }
   .card:hover { box-shadow:0 2px 10px rgba(37,99,235,.12); }
   .thumb { width:118px; min-height:118px; flex:none; position:relative; background:linear-gradient(135deg,#dbeafe,#ede9fe); display:flex; align-items:center; justify-content:center; overflow:hidden; }
-  .thumb img { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }
+  .thumb img { display:block; width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }
   .thumb-cat { font-size:14px; color:#6366f1; font-weight:600; }
   .thumb.hasimg .thumb-cat { display:none; }
   .cbody { flex:1; padding:10px 12px; display:flex; flex-direction:column; gap:4px; min-width:0; }
   .heart { position:absolute; top:6px; right:6px; border:none; background:rgba(255,255,255,.85); border-radius:50%; width:28px; height:28px; font-size:15px; color:#9ca3af; cursor:pointer; line-height:1; padding:0; }
   .heart.on { color:#ef4444; }
-  .title { font-size:14px; font-weight:600; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .title { font-size:14px; font-weight:600; line-height:1.4; padding-right:30px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
   .title a { color:var(--ink); text-decoration:none; cursor:pointer; }
   .title a:hover { color:var(--blue); }
   .date { font-size:12px; color:var(--blue); font-weight:600; }
@@ -71,21 +72,36 @@
   .m-src { font-size:12px; color:var(--muted); margin-bottom:10px; }
   .m-link { display:inline-block; color:var(--blue); text-decoration:none; font-size:13px; font-weight:600; }
   @media (max-width:480px) {
-    .grid { grid-template-columns:1fr; }
-    .thumb { width:104px; }
     header { padding:8px 12px 4px; }
-    .catrow { gap:14px; }
-    .catbtn { font-size:12px; padding-bottom:6px; }
-    .catbtn svg { width:21px; height:21px; }
-    .dd-btn { padding:5px 6px; font-size:13px; }
+    .hd-top { gap:4px 10px; }
+    h1 { order:1; font-size:16px; }
+    .sub { order:2; padding:5px 10px; font-size:12px; }
+    .count { order:3; flex:1 0 100%; font-size:12px; margin-top:2px; }
+    .searchbar { margin:8px 0 4px; }
+    .catrow { gap:12px; }
+    .catbtn { font-size:11px; padding-bottom:6px; }
+    .catbtn svg { width:20px; height:20px; }
+    .bar { gap:2px 4px; padding-top:4px; }
+    .dd-btn { padding:4px 5px; font-size:12px; }
+    .dd-menu { max-width:min(92vw,300px); }
+    .grid { grid-template-columns:1fr; gap:10px; padding:10px 12px 28px; }
+    .card { min-height:96px; }
+    .thumb { width:96px; min-height:96px; }
+    .cbody { padding:8px 10px; gap:3px; }
+    .title { font-size:13px; padding-right:26px; }
+    .heart { width:24px; height:24px; font-size:13px; top:5px; right:5px; }
+    .date, .loc { font-size:11px; }
+    .meta { gap:4px; }
+    .tag { font-size:10px; padding:2px 6px; }
+    .price { font-size:12px; }
   }
 </style></head>
 <body>
 <header>
   <div class="hd-top">
     <h1>深圳线下活动看板</h1>
-    <span class="count" id="cnt">共 495 场 · 更新于 2027-01-01</span>
-    <a class="sub" href="events.ics">订阅日历 (webcal)</a>
+    <span class="count" id="cnt">共 451 场 · 更新于 2027-01-02</span>
+    <button class="sub" id="copy-ics" type="button" title="复制日历订阅链接">复制日历链接</button>
   </div>
   <div class="searchbar">
     <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg></span>
@@ -142,21 +158,6 @@
           </div>
         </div>
 
-        <div class="card" data-id="af19a44447bd5f8d" data-city="深圳" data-district="大鹏" data-category="展览" data-fee="未知" data-s="2026-07-28" data-e="2027-01-01" data-hasend="1">
-          <button class="heart" data-heart="af19a44447bd5f8d" title="心动">&#9825;</button>
-          <div class="thumb"><img src="" loading="lazy" alt=""><span class="thumb-cat">展览</span></div>
-          <div class="cbody">
-            <div class="title"><a href="http://sz.bendibao.com/xiuxian/2026728/1009008.shtm" target="_blank" rel="noopener" class="title-link" data-intro="" data-src="深圳本地宝·活动汇总" data-img="">国家地质公园博物馆-中生代恐龙巢穴复原展</a></div>
-            <div class="date">07/28 ~ 01/01</div>
-            <div class="loc">大鹏新区 深圳大鹏半岛国家地质公园博物馆</div>
-            <div class="meta">
-              <span class="tag cat">展览</span>
-              <span class="tag dist">大鹏</span>
-              <span class="price unk">费用未知</span>
-            </div>
-          </div>
-        </div>
-
         <div class="card" data-id="bd61e0a85017b4bf" data-city="深圳" data-district="罗湖" data-category="展览" data-fee="未知" data-s="2026-08-01" data-e="2027-12-31" data-hasend="1">
           <button class="heart" data-heart="bd61e0a85017b4bf" title="心动">&#9825;</button>
           <div class="thumb"><img src="" loading="lazy" alt=""><span class="thumb-cat">展览</span></div>
@@ -167,21 +168,6 @@
             <div class="meta">
               <span class="tag cat">展览</span>
               <span class="tag dist">罗湖</span>
-              <span class="price unk">费用未知</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="d4de0a579d0eec37" data-city="深圳" data-district="其他" data-category="其他" data-fee="未知" data-s="2026-09-28" data-e="2027-01-01" data-hasend="1">
-          <button class="heart" data-heart="d4de0a579d0eec37" title="心动">&#9825;</button>
-          <div class="thumb"><img src="" loading="lazy" alt=""><span class="thumb-cat">其他</span></div>
-          <div class="cbody">
-            <div class="title"><a href="http://sz.bendibao.com/xiuxian/2026918/1013415.shtm" target="_blank" rel="noopener" class="title-link" data-intro="" data-src="深圳本地宝·活动汇总" data-img="">深圳市文化馆新馆开馆！</a></div>
-            <div class="date">09/28 ~ 01/01</div>
-            <div class="loc">深圳文化馆新馆</div>
-            <div class="meta">
-              <span class="tag cat">其他</span>
-              <span class="tag dist">其他</span>
               <span class="price unk">费用未知</span>
             </div>
           </div>
@@ -247,21 +233,6 @@
           </div>
         </div>
 
-        <div class="card" data-id="a72b08ec35884170" data-city="香港" data-district="其他" data-category="其他" data-fee="免费" data-s="2026-10-31" data-e="2027-01-01" data-hasend="1">
-          <button class="heart" data-heart="a72b08ec35884170" title="心动">&#9825;</button>
-          <div class="thumb"><img src="" loading="lazy" alt=""><span class="thumb-cat">其他</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://timable.com/hk/cn/event/6acd931555d23e3c57e38286/TETEUM暖萌圣诞-眼镜-熊-出没注意-置富Malls" target="_blank" rel="noopener" class="title-link" data-intro="" data-src="Timable·香港活动" data-img="">TETEUM 暖萌圣诞 眼镜「熊」出没注意@置富Malls</a></div>
-            <div class="date">10/31 ~ 01/01</div>
-            <div class="loc">香港 置富Malls</div>
-            <div class="meta">
-              <span class="tag cat">其他</span>
-              <span class="tag city">香港</span><span class="tag dist">其他</span>
-              <span class="price free">免费</span>
-            </div>
-          </div>
-        </div>
-
         <div class="card" data-id="4c8fdb8deefe409a" data-city="香港" data-district="油尖旺" data-category="展览" data-fee="免费" data-s="2026-11-01" data-e="2027-01-03" data-hasend="1">
           <button class="heart" data-heart="4c8fdb8deefe409a" title="心动">&#9825;</button>
           <div class="thumb"><img src="https://static.timable.com/image_878cff94-73c5-45e5-9c54-d4e285806374.webp" loading="lazy" alt=""><span class="thumb-cat">展览</span></div>
@@ -287,21 +258,6 @@
             <div class="meta">
               <span class="tag cat">其他</span>
               <span class="tag city">香港</span><span class="tag dist">离岛区</span>
-              <span class="price free">免费</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="00b1ab7da5e9722e" data-city="香港" data-district="其他" data-category="展览" data-fee="免费" data-s="2026-11-03" data-e="2027-01-01" data-hasend="1">
-          <button class="heart" data-heart="00b1ab7da5e9722e" title="心动">&#9825;</button>
-          <div class="thumb"><img src="" loading="lazy" alt=""><span class="thumb-cat">展览</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://timable.com/hk/cn/event/6ae9a1b1f0de2836cdefc618/民坊-恒香-冬日港味-圣诞传情-期间限定店" target="_blank" rel="noopener" class="title-link" data-intro="" data-src="Timable·香港活动" data-img="">民坊 × 恒香「冬日港味．圣诞传情」期间限定店</a></div>
-            <div class="date">11/03 ~ 01/01</div>
-            <div class="loc">香港</div>
-            <div class="meta">
-              <span class="tag cat">展览</span>
-              <span class="tag city">香港</span><span class="tag dist">其他</span>
               <span class="price free">免费</span>
             </div>
           </div>
@@ -343,21 +299,6 @@
           <div class="cbody">
             <div class="title"><a href="https://timable.com/hk/cn/event/6af143d2cd056e688d81d67c/草间弥生-DancingPumpkin-你好-香港--官方展览及期间限定店" target="_blank" rel="noopener" class="title-link" data-intro="" data-src="Timable·香港活动" data-img="https://static.timable.com/image_f83c75d6-00b5-4932-980f-6e7740a4ba67.webp">草间弥生「Dancing Pumpkin: 你好，香港！」官方展览及期间限定店</a></div>
             <div class="date">11/06 ~ 03/31</div>
-            <div class="loc">香港</div>
-            <div class="meta">
-              <span class="tag cat">展览</span>
-              <span class="tag city">香港</span><span class="tag dist">其他</span>
-              <span class="price free">免费</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="d483a39efef012bf" data-city="香港" data-district="其他" data-category="展览" data-fee="免费" data-s="2026-11-06" data-e="2027-01-01" data-hasend="1">
-          <button class="heart" data-heart="d483a39efef012bf" title="心动">&#9825;</button>
-          <div class="thumb"><img src="" loading="lazy" alt=""><span class="thumb-cat">展览</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://timable.com/hk/cn/event/6ae0442b2c2d3a916012def9/LOG-ONxSesameStreet-芝麻街圣诞糖果小镇-期间限定店" target="_blank" rel="noopener" class="title-link" data-intro="" data-src="Timable·香港活动" data-img="">LOG-ON x Sesame Street 「芝麻街圣诞糖果小镇」期间限定店</a></div>
-            <div class="date">11/06 ~ 01/01</div>
             <div class="loc">香港</div>
             <div class="meta">
               <span class="tag cat">展览</span>
@@ -752,21 +693,6 @@
             <div class="meta">
               <span class="tag cat">其他</span>
               <span class="tag dist">罗湖</span>
-              <span class="price free">免费</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="d2f7787083e684f9" data-city="香港" data-district="其他" data-category="其他" data-fee="免费" data-s="2026-11-20" data-e="2027-01-01" data-hasend="1">
-          <button class="heart" data-heart="d2f7787083e684f9" title="心动">&#9825;</button>
-          <div class="thumb"><img src="" loading="lazy" alt=""><span class="thumb-cat">其他</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://timable.com/hk/cn/event/6aec3f19b80bcf9a3f2674d4/Santa-sChristmasAirway圣诞梦幻航空--圣诞中央客运大楼--ifc商场" target="_blank" rel="noopener" class="title-link" data-intro="" data-src="Timable·香港活动" data-img="">「Santa’s Christmas Airway圣诞梦幻航空」 @ifc商场</a></div>
-            <div class="date">11/20 ~ 01/01</div>
-            <div class="loc">香港 ifc商场</div>
-            <div class="meta">
-              <span class="tag cat">其他</span>
-              <span class="tag city">香港</span><span class="tag dist">其他</span>
               <span class="price free">免费</span>
             </div>
           </div>
@@ -1192,21 +1118,6 @@
           </div>
         </div>
 
-        <div class="card" data-id="c7da375867356c74" data-city="香港" data-district="南区" data-category="展览" data-fee="免费" data-s="2026-11-25" data-e="2027-01-01" data-hasend="1">
-          <button class="heart" data-heart="c7da375867356c74" title="心动">&#9825;</button>
-          <div class="thumb"><img src="" loading="lazy" alt=""><span class="thumb-cat">展览</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://timable.com/hk/cn/event/6b066351b9d49ee589d5c77e/圣诞小精灵寻踪之旅-打卡装置2026-浅水湾影湾园" target="_blank" rel="noopener" class="title-link" data-intro="" data-src="Timable·香港活动" data-img="">「圣诞小精灵寻踪之旅」打卡装置 2026 ＠浅水湾影湾园</a></div>
-            <div class="date">11/25 ~ 01/01</div>
-            <div class="loc">南区 浅水湾影湾园</div>
-            <div class="meta">
-              <span class="tag cat">展览</span>
-              <span class="tag city">香港</span><span class="tag dist">南区</span>
-              <span class="price free">免费</span>
-            </div>
-          </div>
-        </div>
-
         <div class="card" data-id="a268870c14688da4" data-city="香港" data-district="其他" data-category="其他" data-fee="免费" data-s="2026-11-27" data-e="2027-01-03" data-hasend="1">
           <button class="heart" data-heart="a268870c14688da4" title="心动">&#9825;</button>
           <div class="thumb"><img src="https://static.timable.com/image_d2508827-50db-4ca2-bcbf-732bf8864a8e.webp" loading="lazy" alt=""><span class="thumb-cat">其他</span></div>
@@ -1517,21 +1428,6 @@
             <div class="meta">
               <span class="tag cat">其他</span>
               <span class="tag city">香港</span><span class="tag dist">荃湾区</span>
-              <span class="price free">免费</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="3695cccd26335b37" data-city="香港" data-district="其他" data-category="展览" data-fee="免费" data-s="2026-12-01" data-e="2027-01-01" data-hasend="1">
-          <button class="heart" data-heart="3695cccd26335b37" title="心动">&#9825;</button>
-          <div class="thumb"><img src="" loading="lazy" alt=""><span class="thumb-cat">展览</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://timable.com/hk/cn/event/6b1f7230e6f009cf4ab2bf91/圣诞光影印记-打卡装置@圣诞奇幻季 2026" target="_blank" rel="noopener" class="title-link" data-intro="" data-src="Timable·香港活动" data-img="">「圣诞光影印记」打卡装置 @圣诞奇幻季 2026</a></div>
-            <div class="date">12/01 ~ 01/01</div>
-            <div class="loc">香港</div>
-            <div class="meta">
-              <span class="tag cat">展览</span>
-              <span class="tag city">香港</span><span class="tag dist">其他</span>
               <span class="price free">免费</span>
             </div>
           </div>
@@ -1983,21 +1879,6 @@
               <span class="tag cat">其他</span>
               <span class="tag dist">其他</span>
               <span class="price unk">费用未知</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="977680b72971573c" data-city="香港" data-district="中西区" data-category="其他" data-fee="免费" data-s="2026-12-11" data-e="2027-01-01" data-hasend="1">
-          <button class="heart" data-heart="977680b72971573c" title="心动">&#9825;</button>
-          <div class="thumb"><img src="" loading="lazy" alt=""><span class="thumb-cat">其他</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://timable.com/hk/cn/event/6a991797d7ad78bf45e7ab9f/玩转大馆马戏季2026" target="_blank" rel="noopener" class="title-link" data-intro="" data-src="Timable·香港活动" data-img="">玩转大馆马戏季 2026</a></div>
-            <div class="date">12/11 ~ 01/01</div>
-            <div class="loc">中西区</div>
-            <div class="meta">
-              <span class="tag cat">其他</span>
-              <span class="tag city">香港</span><span class="tag dist">中西区</span>
-              <span class="price free">免费</span>
             </div>
           </div>
         </div>
@@ -2602,96 +2483,6 @@
           </div>
         </div>
 
-        <div class="card" data-id="e824fdb5fd7e69ee" data-city="深圳" data-district="南山" data-category="演出" data-fee="收费" data-s="2026-12-31" data-e="2027-01-01" data-hasend="1">
-          <button class="heart" data-heart="e824fdb5fd7e69ee" title="心动">&#9825;</button>
-          <div class="thumb"><img src="" loading="lazy" alt=""><span class="thumb-cat">演出</span></div>
-          <div class="cbody">
-            <div class="title"><a href="http://sz.bendibao.com/xiuxian/202694/1012231.shtm" target="_blank" rel="noopener" class="title-link" data-intro="" data-src="深圳本地宝·活动汇总" data-img="">2026周传雄念念不忘再遇见plus演唱会深圳站</a></div>
-            <div class="date">12/31 ~ 01/01</div>
-            <div class="loc">南山区 深圳湾体育中心“春茧”体育场</div>
-            <div class="meta">
-              <span class="tag cat">演出</span>
-              <span class="tag dist">南山</span>
-              <span class="price paid">需购票</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="7483c81184d163c7" data-city="香港" data-district="其他" data-category="演出" data-fee="收费" data-s="2026-12-31" data-e="2027-01-01" data-hasend="1">
-          <button class="heart" data-heart="7483c81184d163c7" title="心动">&#9825;</button>
-          <div class="thumb"><img src="" loading="lazy" alt=""><span class="thumb-cat">演出</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://timable.com/hk/cn/event/6b0d42f6c6d750d88defcf39/Tauceti-FR--Elowen新年派对-音乐会" target="_blank" rel="noopener" class="title-link" data-intro="" data-src="Timable·香港活动" data-img="">Tauceti (FR)  &quot;Elowen&quot; 新年音乐派对</a></div>
-            <div class="date">12/31 ~ 01/01</div>
-            <div class="loc">香港</div>
-            <div class="meta">
-              <span class="tag cat">演出</span>
-              <span class="tag city">香港</span><span class="tag dist">其他</span>
-              <span class="price paid">HK$260 起</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="81ab2f7bf1372796" data-city="香港" data-district="其他" data-category="其他" data-fee="免费" data-s="2026-12-31" data-e="2027-01-01" data-hasend="1">
-          <button class="heart" data-heart="81ab2f7bf1372796" title="心动">&#9825;</button>
-          <div class="thumb"><img src="" loading="lazy" alt=""><span class="thumb-cat">其他</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://timable.com/hk/cn/event/6b2500a8d6e52df3c0e2b0c1/Jer柳应廷-泳儿-周吉佩-VIVA-新城市广场除夕倒数派对-2027" target="_blank" rel="noopener" class="title-link" data-intro="" data-src="Timable·香港活动" data-img="">Jer 柳应廷 x 泳儿 x 周吉佩 x VIVA 「新城市广场除夕倒数夜迎接 2027」</a></div>
-            <div class="date">12/31 ~ 01/01</div>
-            <div class="loc">香港</div>
-            <div class="meta">
-              <span class="tag cat">其他</span>
-              <span class="tag city">香港</span><span class="tag dist">其他</span>
-              <span class="price free">免费</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="0244fa3113743b5b" data-city="香港" data-district="其他" data-category="演出" data-fee="收费" data-s="2026-12-31" data-e="2027-01-01" data-hasend="1">
-          <button class="heart" data-heart="0244fa3113743b5b" title="心动">&#9825;</button>
-          <div class="thumb"><img src="" loading="lazy" alt=""><span class="thumb-cat">演出</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://timable.com/hk/cn/event/6976e21ff3100daf7429e17a/郭富城-ICONIC-世界巡迴演唱会Part22026香港站" target="_blank" rel="noopener" class="title-link" data-intro="" data-src="Timable·香港活动" data-img="">郭富城 &quot;ICONIC MOMENT&quot; 啟德跨年演唱会26/27 香港站 演唱会 2026</a></div>
-            <div class="date">12/31 ~ 01/01</div>
-            <div class="loc">香港</div>
-            <div class="meta">
-              <span class="tag cat">演出</span>
-              <span class="tag city">香港</span><span class="tag dist">其他</span>
-              <span class="price paid">HK$480 起</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="4fc5560c53cf61c5" data-city="香港" data-district="中西区" data-category="其他" data-fee="免费" data-s="2026-12-31" data-e="2027-01-01" data-hasend="1">
-          <button class="heart" data-heart="4fc5560c53cf61c5" title="心动">&#9825;</button>
-          <div class="thumb"><img src="" loading="lazy" alt=""><span class="thumb-cat">其他</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://timable.com/hk/cn/event/6b2caaf2eeac0b59dcb3a4a9/星合有限公司-钉孤枝热血大乱斗--玩转大馆马戏季2026" target="_blank" rel="noopener" class="title-link" data-intro="" data-src="Timable·香港活动" data-img="">星合有限公司「钉孤枝热血大乱斗」@玩转大馆马戏季 2026</a></div>
-            <div class="date">12/31 ~ 01/01</div>
-            <div class="loc">中西区</div>
-            <div class="meta">
-              <span class="tag cat">其他</span>
-              <span class="tag city">香港</span><span class="tag dist">中西区</span>
-              <span class="price free">免费</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="942961feeaf2aecd" data-city="香港" data-district="其他" data-category="演出" data-fee="收费" data-s="2027-01-01" data-e="2027-01-01" data-hasend="1">
-          <button class="heart" data-heart="942961feeaf2aecd" title="心动">&#9825;</button>
-          <div class="thumb"><img src="" loading="lazy" alt=""><span class="thumb-cat">演出</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://timable.com/hk/cn/event/6b09600ec9d6001957cceb11/染色体家族-THENEXTCHAPTER-新年演唱会2027" target="_blank" rel="noopener" class="title-link" data-intro="" data-src="Timable·香港活动" data-img="">染色体家族 &quot;THE NEXT CHAPTER&quot; 演唱会 2027 香港站</a></div>
-            <div class="date">01/01 ~ 01/01</div>
-            <div class="loc">香港</div>
-            <div class="meta">
-              <span class="tag cat">演出</span>
-              <span class="tag city">香港</span><span class="tag dist">其他</span>
-              <span class="price paid">HK$980 起</span>
-            </div>
-          </div>
-        </div>
-
         <div class="card" data-id="365af4eab42b6144" data-city="香港" data-district="其他" data-category="演出" data-fee="收费" data-s="2027-01-01" data-e="2027-02-28" data-hasend="1">
           <button class="heart" data-heart="365af4eab42b6144" title="心动">&#9825;</button>
           <div class="thumb"><img src="" loading="lazy" alt=""><span class="thumb-cat">演出</span></div>
@@ -2703,186 +2494,6 @@
               <span class="tag cat">演出</span>
               <span class="tag city">香港</span><span class="tag dist">其他</span>
               <span class="price paid">HK$300 起</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="f231795aafc58f87" data-city="深圳" data-district="龙岗" data-category="展览" data-fee="收费" data-s="2027-01-01" data-e="2027-01-01" data-hasend="0">
-          <button class="heart" data-heart="f231795aafc58f87" title="心动">&#9825;</button>
-          <div class="thumb"><img src="https://img3.doubanio.com/pview/event_poster/small/public/8e33ced68eef5e3.jpg" loading="lazy" alt=""><span class="thumb-cat">展览</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://www.douban.com/event/38178305/" target="_blank" rel="noopener" class="title-link" data-intro="猫眼演出深圳展览活动“深圳·2027GTF创作未来·元旦场 ” 的开始结束时间、地址、演出场馆、票价、主办方、照片、讨论等" data-src="豆瓣同城·深圳热门活动" data-img="https://img3.doubanio.com/pview/event_poster/small/public/8e33ced68eef5e3.jpg">深圳·2027GTF创作未来·元旦场</a></div>
-            <div class="date">01/01</div>
-            <div class="loc">龙岗区 华南城2号交易馆·展览售票 平湖街道华南二道19号(靠近中国邮政储蓄银行深圳分行商户之家)2楼</div>
-            <div class="meta">
-              <span class="tag cat">展览</span>
-              <span class="tag dist">龙岗</span>
-              <span class="price paid">59.0元起</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="db66eb98d0e284f1" data-city="深圳" data-district="宝安" data-category="展览" data-fee="收费" data-s="2027-01-01" data-e="2027-01-01" data-hasend="0">
-          <button class="heart" data-heart="db66eb98d0e284f1" title="心动">&#9825;</button>
-          <div class="thumb"><img src="https://img3.doubanio.com/pview/event_poster/small/public/c5d4f2529eb1b0b.jpg" loading="lazy" alt=""><span class="thumb-cat">展览</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://www.douban.com/event/38203702/" target="_blank" rel="noopener" class="title-link" data-intro="猫眼演出深圳展览活动“深圳AD06动漫展 ” 的开始结束时间、地址、演出场馆、票价、主办方、照片、讨论等" data-src="豆瓣同城·深圳热门活动" data-img="https://img3.doubanio.com/pview/event_poster/small/public/c5d4f2529eb1b0b.jpg">深圳AD06动漫展</a></div>
-            <div class="date">01/01</div>
-            <div class="loc">宝安区 深圳国际会展中心 展城路1号</div>
-            <div class="meta">
-              <span class="tag cat">展览</span>
-              <span class="tag dist">宝安</span>
-              <span class="price paid">85.0元起</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="572f64606e2f949e" data-city="深圳" data-district="福田" data-category="演出" data-fee="收费" data-s="2027-01-01" data-e="2027-01-01" data-hasend="0">
-          <button class="heart" data-heart="572f64606e2f949e" title="心动">&#9825;</button>
-          <div class="thumb"><img src="https://img3.doubanio.com/pview/event_poster/small/public/37fc1ade3f6891f.jpg" loading="lazy" alt=""><span class="thumb-cat">演出</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://www.douban.com/event/38145712/" target="_blank" rel="noopener" class="title-link" data-intro="猫眼演出深圳戏剧活动“指人儿新专辑《热血无用》巡演深圳站 ” 的开始结束时间、地址、演出场馆、票价、主办方、照片、讨论等" data-src="豆瓣同城·深圳热门活动" data-img="https://img3.doubanio.com/pview/event_poster/small/public/37fc1ade3f6891f.jpg">指人儿新专辑《热血无用》巡演深圳站</a></div>
-            <div class="date">01/01</div>
-            <div class="loc">福田区 HOU LIVE 滨河路9289号京基滨河时代广场B112A</div>
-            <div class="meta">
-              <span class="tag cat">演出</span>
-              <span class="tag dist">福田</span>
-              <span class="price paid">150.0元</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="a1d454ee86e89b2e" data-city="深圳" data-district="龙岗" data-category="演出" data-fee="收费" data-s="2027-01-01" data-e="2027-01-01" data-hasend="0">
-          <button class="heart" data-heart="a1d454ee86e89b2e" title="心动">&#9825;</button>
-          <div class="thumb"><img src="https://img3.doubanio.com/pview/event_poster/small/public/b8fa7272e17eab3.jpg" loading="lazy" alt=""><span class="thumb-cat">演出</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://www.douban.com/event/38083768/" target="_blank" rel="noopener" class="title-link" data-intro="猫眼演出深圳音乐活动“[早鸟特惠]深圳新年音乐会《梁祝&amp;卡农》中外经典传世名曲音乐会 ” 的开始结束时间、地址、演出场馆、票价、主办方、照片、讨论等" data-src="豆瓣同城·深圳热门活动" data-img="https://img3.doubanio.com/pview/event_poster/small/public/b8fa7272e17eab3.jpg">[早鸟特惠]深圳新年音乐会《梁祝&amp;卡农》中外经典传世名曲音乐会</a></div>
-            <div class="date">01/01</div>
-            <div class="loc">龙岗区 平湖文体中心 信德路2号(福星街与信德路交汇处)</div>
-            <div class="meta">
-              <span class="tag cat">演出</span>
-              <span class="tag dist">龙岗</span>
-              <span class="price paid">38.0元起</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="cf00a3a98fc82a57" data-city="深圳" data-district="福田" data-category="演出" data-fee="收费" data-s="2027-01-01" data-e="2027-01-01" data-hasend="0">
-          <button class="heart" data-heart="cf00a3a98fc82a57" title="心动">&#9825;</button>
-          <div class="thumb"><img src="https://img3.doubanio.com/pview/event_poster/small/public/231b42743764a98.jpg" loading="lazy" alt=""><span class="thumb-cat">演出</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://www.douban.com/event/38202087/" target="_blank" rel="noopener" class="title-link" data-intro="猫眼演出深圳音乐活动“2027新年音乐会-汤沐海 × 深圳歌剧舞剧院合唱团 ” 的开始结束时间、地址、演出场馆、票价、主办方、照片、讨论等" data-src="豆瓣同城·深圳热门活动" data-img="https://img3.doubanio.com/pview/event_poster/small/public/231b42743764a98.jpg">2027新年音乐会-汤沐海 × 深圳歌剧舞剧院合唱团</a></div>
-            <div class="date">01/01</div>
-            <div class="loc">福田区 安托山公共文化中心(演出售票) 香蜜湖街道安托山六路与侨香四道安托山公共文化中心</div>
-            <div class="meta">
-              <span class="tag cat">演出</span>
-              <span class="tag dist">福田</span>
-              <span class="price paid">80.0元起</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="d4604f28618a45ce" data-city="深圳" data-district="宝安" data-category="演出" data-fee="收费" data-s="2027-01-01" data-e="2027-01-01" data-hasend="0">
-          <button class="heart" data-heart="d4604f28618a45ce" title="心动">&#9825;</button>
-          <div class="thumb"><img src="https://img3.doubanio.com/pview/event_poster/small/public/6afa8d8861e7b59.jpg" loading="lazy" alt=""><span class="thumb-cat">演出</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://www.douban.com/event/38080153/" target="_blank" rel="noopener" class="title-link" data-intro="猫眼演出深圳戏剧活动“「犬傲天｜头盔摇滚少女」2027新年首场Live演唱会-深圳站 ” 的开始结束时间、地址、演出场馆、票价、主办方、照片、讨论等" data-src="豆瓣同城·深圳热门活动" data-img="https://img3.doubanio.com/pview/event_poster/small/public/6afa8d8861e7b59.jpg">「犬傲天｜头盔摇滚少女」2027新年首场Live演唱会-深圳站</a></div>
-            <div class="date">01/01</div>
-            <div class="loc">宝安区 HOU LIVE·Z空间 新安街道欢乐港湾18号滨海欢乐园西L3-001(IPIC电影中心3楼)</div>
-            <div class="meta">
-              <span class="tag cat">演出</span>
-              <span class="tag dist">宝安</span>
-              <span class="price paid">98.0元起</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="54cf020d301e3f2d" data-city="深圳" data-district="龙岗" data-category="演出" data-fee="收费" data-s="2027-01-01" data-e="2027-01-01" data-hasend="0">
-          <button class="heart" data-heart="54cf020d301e3f2d" title="心动">&#9825;</button>
-          <div class="thumb"><img src="https://img3.doubanio.com/pview/event_poster/small/public/4ebfdb783a74b9d.jpg" loading="lazy" alt=""><span class="thumb-cat">演出</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://www.douban.com/event/38179628/" target="_blank" rel="noopener" class="title-link" data-intro="猫眼演出深圳音乐活动“《聆听2027》世界十大经典爱情名曲新年音乐会（元旦专场） ” 的开始结束时间、地址、演出场馆、票价、主办方、照片、讨论等" data-src="豆瓣同城·深圳热门活动" data-img="https://img3.doubanio.com/pview/event_poster/small/public/4ebfdb783a74b9d.jpg">《聆听2027》世界十大经典爱情名曲新年音乐会（元旦专场）</a></div>
-            <div class="date">01/01</div>
-            <div class="loc">龙岗区 龙岗国际艺术中心 贝尔路4号</div>
-            <div class="meta">
-              <span class="tag cat">演出</span>
-              <span class="tag dist">龙岗</span>
-              <span class="price paid">180.0元起</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="001d8f4cd939a13a" data-city="深圳" data-district="龙华" data-category="演出" data-fee="收费" data-s="2027-01-01" data-e="2027-01-01" data-hasend="0">
-          <button class="heart" data-heart="001d8f4cd939a13a" title="心动">&#9825;</button>
-          <div class="thumb"><img src="https://img3.doubanio.com/pview/event_poster/small/public/41904145edb3b0b.jpg" loading="lazy" alt=""><span class="thumb-cat">演出</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://www.douban.com/event/38174136/" target="_blank" rel="noopener" class="title-link" data-intro="猫眼演出深圳音乐活动“《告别2026》—爱乐之城沉浸式治愈系新年音乐会·深圳站 ” 的开始结束时间、地址、演出场馆、票价、主办方、照片、讨论等" data-src="豆瓣同城·深圳热门活动" data-img="https://img3.doubanio.com/pview/event_poster/small/public/41904145edb3b0b.jpg">《告别2026》—爱乐之城沉浸式治愈系新年音乐会·深圳站</a></div>
-            <div class="date">01/01</div>
-            <div class="loc">龙华区 中影嘉年华影城LUXE巨幕 演出厅-龙华星河iCO店 富康社区东环二路112号星河iCO(龙华店)四楼</div>
-            <div class="meta">
-              <span class="tag cat">演出</span>
-              <span class="tag dist">龙华</span>
-              <span class="price paid">68.0元起</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="af59d0e922284766" data-city="深圳" data-district="龙岗" data-category="演出" data-fee="收费" data-s="2027-01-01" data-e="2027-01-01" data-hasend="0">
-          <button class="heart" data-heart="af59d0e922284766" title="心动">&#9825;</button>
-          <div class="thumb"><img src="https://img3.doubanio.com/pview/event_poster/small/public/73381baac04313f.jpg" loading="lazy" alt=""><span class="thumb-cat">演出</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://www.douban.com/event/38137123/" target="_blank" rel="noopener" class="title-link" data-intro="猫眼演出深圳音乐活动“龙岗新年古典音乐季——《中国交响乐团2027深圳新年音乐会》 ” 的开始结束时间、地址、演出场馆、票价、主办方、照片、讨论等" data-src="豆瓣同城·深圳热门活动" data-img="https://img3.doubanio.com/pview/event_poster/small/public/73381baac04313f.jpg">龙岗新年古典音乐季——《中国交响乐团2027深圳新年音乐会》</a></div>
-            <div class="date">01/01</div>
-            <div class="loc">龙岗区 龙岗文化中心大剧院 龙岗中心城龙翔大道8308号</div>
-            <div class="meta">
-              <span class="tag cat">演出</span>
-              <span class="tag dist">龙岗</span>
-              <span class="price paid">80.0元起</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="51b0d874d7596624" data-city="深圳" data-district="宝安" data-category="演出" data-fee="收费" data-s="2027-01-01" data-e="2027-01-01" data-hasend="0">
-          <button class="heart" data-heart="51b0d874d7596624" title="心动">&#9825;</button>
-          <div class="thumb"><img src="https://img3.doubanio.com/pview/event_poster/small/public/4b0d0b0099614cc.jpg" loading="lazy" alt=""><span class="thumb-cat">演出</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://www.douban.com/event/37972733/" target="_blank" rel="noopener" class="title-link" data-intro="猫眼演出深圳音乐活动“2027维也纳之声新年音乐会-维也纳宫廷圆舞曲交响乐团中国巡演·深圳站 ” 的开始结束时间、地址、演出场馆、票价、主办方、照片、讨论等" data-src="豆瓣同城·深圳热门活动" data-img="https://img3.doubanio.com/pview/event_poster/small/public/4b0d0b0099614cc.jpg">2027维也纳之声新年音乐会-维也纳宫廷圆舞曲交响乐团中国巡演·深圳站</a></div>
-            <div class="date">01/01</div>
-            <div class="loc">宝安区 深圳滨海艺术中心 宝兴路欢乐港湾16号（滨海文化公园内）</div>
-            <div class="meta">
-              <span class="tag cat">演出</span>
-              <span class="tag dist">宝安</span>
-              <span class="price paid">180.0元起</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="b8d747fb0f60e405" data-city="深圳" data-district="南山" data-category="演出" data-fee="收费" data-s="2027-01-01" data-e="2027-01-01" data-hasend="0">
-          <button class="heart" data-heart="b8d747fb0f60e405" title="心动">&#9825;</button>
-          <div class="thumb"><img src="https://img3.doubanio.com/pview/event_poster/small/public/6e58d4170afc92d.jpg" loading="lazy" alt=""><span class="thumb-cat">演出</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://www.douban.com/event/38177839/" target="_blank" rel="noopener" class="title-link" data-intro="猫眼演出深圳戏剧活动“供销社乐队“今日开市”2026巡演-深圳站 ” 的开始结束时间、地址、演出场馆、票价、主办方、照片、讨论等" data-src="豆瓣同城·深圳热门活动" data-img="https://img3.doubanio.com/pview/event_poster/small/public/6e58d4170afc92d.jpg">供销社乐队“今日开市”2026巡演-深圳站</a></div>
-            <div class="date">01/01</div>
-            <div class="loc">南山区 MAO Livehouse深圳-海上世界店 招商街道水湾社区海上世界C区船后广场C-L2005A、C-L3002A</div>
-            <div class="meta">
-              <span class="tag cat">演出</span>
-              <span class="tag dist">南山</span>
-              <span class="price paid">168.0元</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="f0bc3102b7066978" data-city="深圳" data-district="宝安" data-category="演出" data-fee="收费" data-s="2027-01-01" data-e="2027-01-01" data-hasend="0">
-          <button class="heart" data-heart="f0bc3102b7066978" title="心动">&#9825;</button>
-          <div class="thumb"><img src="https://img2.doubanio.com/pview/event_poster/small/public/4c8c15629da3e11.jpg" loading="lazy" alt=""><span class="thumb-cat">演出</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://www.douban.com/event/38222217/" target="_blank" rel="noopener" class="title-link" data-intro="猫眼演出深圳戏剧活动“熊猫堂 G.A.M.E. 大湾区新年庆典演唱会-湾剧场 ” 的开始结束时间、地址、演出场馆、票价、主办方、照片、讨论等" data-src="豆瓣同城·深圳热门活动" data-img="https://img2.doubanio.com/pview/event_poster/small/public/4c8c15629da3e11.jpg">熊猫堂 G.A.M.E. 大湾区新年庆典演唱会-湾剧场</a></div>
-            <div class="date">01/01</div>
-            <div class="loc">宝安区 湾剧场(万有空间) 新安街道宝华路1号湾区之眼南区B120</div>
-            <div class="meta">
-              <span class="tag cat">演出</span>
-              <span class="tag dist">宝安</span>
-              <span class="price paid">9.9元起</span>
             </div>
           </div>
         </div>
@@ -2902,66 +2513,6 @@
           </div>
         </div>
 
-        <div class="card" data-id="ba12da887c2376f6" data-city="深圳" data-district="盐田" data-category="展览" data-fee="收费" data-s="2027-01-01" data-e="2027-01-01" data-hasend="0">
-          <button class="heart" data-heart="ba12da887c2376f6" title="心动">&#9825;</button>
-          <div class="thumb"><img src="https://img3.doubanio.com/pview/event_poster/small/public/13f89d3cb7d8d4a.jpg" loading="lazy" alt=""><span class="thumb-cat">展览</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://www.douban.com/event/38244272/" target="_blank" rel="noopener" class="title-link" data-intro="猫眼演出深圳展览活动“机器人嘉年华 ” 的开始结束时间、地址、演出场馆、票价、主办方、照片、讨论等" data-src="豆瓣同城·深圳热门活动" data-img="https://img3.doubanio.com/pview/event_poster/small/public/13f89d3cb7d8d4a.jpg">星海纪元-元旦机器人嘉年华</a></div>
-            <div class="date">01/01</div>
-            <div class="loc">盐田区 大梅沙《星海纪元》剧场 环梅路26号</div>
-            <div class="meta">
-              <span class="tag cat">展览</span>
-              <span class="tag dist">盐田</span>
-              <span class="price paid">39.9元起</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="229295ee8f475c88" data-city="深圳" data-district="南山" data-category="演出" data-fee="收费" data-s="2027-01-01" data-e="2027-01-01" data-hasend="0">
-          <button class="heart" data-heart="229295ee8f475c88" title="心动">&#9825;</button>
-          <div class="thumb"><img src="https://img3.doubanio.com/pview/event_poster/small/public/4ac17039a7dd19c.jpg" loading="lazy" alt=""><span class="thumb-cat">演出</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://www.douban.com/event/37970179/" target="_blank" rel="noopener" class="title-link" data-intro="2027-01-01/南山区 青春无限乐团烛光音乐会音乐厅 沙河街道侨发路侨城坊1栋1层主会场/音乐/388.00元起" data-src="豆瓣同城·深圳热门活动" data-img="https://img3.doubanio.com/pview/event_poster/small/public/4ac17039a7dd19c.jpg">奇妙嘿夜烛光音乐会“最伟大的作品”流行曲目钢琴&amp;小提琴&amp;大提琴演奏</a></div>
-            <div class="date">01/01</div>
-            <div class="loc">南山区 青春无限乐团烛光音乐会音乐厅 沙河街道侨发路侨城坊1栋1层主会场</div>
-            <div class="meta">
-              <span class="tag cat">演出</span>
-              <span class="tag dist">南山</span>
-              <span class="price paid">388.00元起</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="7d26d934254a4a51" data-city="深圳" data-district="南山" data-category="演出" data-fee="收费" data-s="2027-01-01" data-e="2027-01-01" data-hasend="0">
-          <button class="heart" data-heart="7d26d934254a4a51" title="心动">&#9825;</button>
-          <div class="thumb"><img src="https://img3.doubanio.com/pview/event_poster/small/public/390cabe144dff40.jpg" loading="lazy" alt=""><span class="thumb-cat">演出</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://www.douban.com/event/38006209/" target="_blank" rel="noopener" class="title-link" data-intro="猫眼演出深圳音乐活动“奇妙嘿夜烛光音乐会“夜的第七章”流行曲目钢琴&amp;小提琴&amp;大提琴演奏 ” 的开始结束时间、地址、演出场馆、票价、主办方、照片、讨论等" data-src="豆瓣同城·深圳热门活动" data-img="https://img3.doubanio.com/pview/event_poster/small/public/390cabe144dff40.jpg">奇妙嘿夜烛光音乐会“夜的第七章”流行曲目钢琴&amp;小提琴&amp;大提琴演奏</a></div>
-            <div class="date">01/01</div>
-            <div class="loc">南山区 青春无限乐团烛光音乐会音乐厅 沙河街道侨发路侨城坊1栋1层主会场</div>
-            <div class="meta">
-              <span class="tag cat">演出</span>
-              <span class="tag dist">南山</span>
-              <span class="price paid">198.0元起</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="f821ae3150b1f96c" data-city="香港" data-district="其他" data-category="其他" data-fee="免费" data-s="2027-01-01" data-e="2027-01-01" data-hasend="1">
-          <button class="heart" data-heart="f821ae3150b1f96c" title="心动">&#9825;</button>
-          <div class="thumb"><img src="" loading="lazy" alt=""><span class="thumb-cat">其他</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://timable.com/hk/cn/event/6b349682f3dacb8f65378628/李锺硕-ForMyWITH-TheRoyalInvitation-巡迴粉丝见面会2027香港站" target="_blank" rel="noopener" class="title-link" data-intro="" data-src="Timable·香港活动" data-img="">李锺硕 &quot;For My WITH: The Royal Invitation&quot; 巡迴粉丝见面会 2027 香港站</a></div>
-            <div class="date">01/01 ~ 01/01</div>
-            <div class="loc">香港</div>
-            <div class="meta">
-              <span class="tag cat">其他</span>
-              <span class="tag city">香港</span><span class="tag dist">其他</span>
-              <span class="price free">免费</span>
-            </div>
-          </div>
-        </div>
-
         <div class="card" data-id="a820444494c4da5f" data-city="香港" data-district="其他" data-category="展览" data-fee="免费" data-s="2027-01-01" data-e="2027-02-28" data-hasend="1">
           <button class="heart" data-heart="a820444494c4da5f" title="心动">&#9825;</button>
           <div class="thumb"><img src="" loading="lazy" alt=""><span class="thumb-cat">展览</span></div>
@@ -2973,186 +2524,6 @@
               <span class="tag cat">展览</span>
               <span class="tag city">香港</span><span class="tag dist">其他</span>
               <span class="price free">免费</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="2da4ea05f647230a" data-city="深圳" data-district="南山" data-category="演出" data-fee="收费" data-s="2027-01-01" data-e="2027-01-01" data-hasend="0">
-          <button class="heart" data-heart="2da4ea05f647230a" title="心动">&#9825;</button>
-          <div class="thumb"><img src="https://img3.doubanio.com/pview/event_poster/small/public/68e4a314728ef90.jpg" loading="lazy" alt=""><span class="thumb-cat">演出</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://www.douban.com/event/38154667/" target="_blank" rel="noopener" class="title-link" data-intro="2027-01-01/南山区 4号剧场(爪马世界) 沙河街道华生活馆爪马世界4号剧场/戏剧/300.0元起" data-src="豆瓣同城·深圳热门活动" data-img="https://img3.doubanio.com/pview/event_poster/small/public/68e4a314728ef90.jpg">好戏来了！全场半价！成人浪漫奇幻！治愈系《小王子》</a></div>
-            <div class="date">01/01</div>
-            <div class="loc">南山区 4号剧场(爪马世界) 沙河街道华生活馆爪马世界4号剧场</div>
-            <div class="meta">
-              <span class="tag cat">演出</span>
-              <span class="tag dist">南山</span>
-              <span class="price paid">300.0元起</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="5176c45b6d136f04" data-city="深圳" data-district="南山" data-category="演出" data-fee="收费" data-s="2027-01-01" data-e="2027-01-01" data-hasend="0">
-          <button class="heart" data-heart="5176c45b6d136f04" title="心动">&#9825;</button>
-          <div class="thumb"><img src="https://img3.doubanio.com/pview/event_poster/small/public/b70769adffb1937.jpg" loading="lazy" alt=""><span class="thumb-cat">演出</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://www.douban.com/event/38211246/" target="_blank" rel="noopener" class="title-link" data-intro="2027-01-01/南山区 喜梦盒暴雨将至剧场·从未空间 沙河街道沙湾二路82号神州数码国际创新中心商业4-2栋3楼4号/戏剧/198.0元起" data-src="豆瓣同城·深圳热门活动" data-img="https://img3.doubanio.com/pview/event_poster/small/public/b70769adffb1937.jpg">零距离！互动破案！《暴雨将至2》环境式悬疑剧</a></div>
-            <div class="date">01/01</div>
-            <div class="loc">南山区 喜梦盒暴雨将至剧场·从未空间 沙河街道沙湾二路82号神州数码国际创新中心商业4-2栋3楼4号</div>
-            <div class="meta">
-              <span class="tag cat">演出</span>
-              <span class="tag dist">南山</span>
-              <span class="price paid">198.0元起</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="2ceb346d2122d92d" data-city="深圳" data-district="福田" data-category="演出" data-fee="收费" data-s="2027-01-01" data-e="2027-01-01" data-hasend="0">
-          <button class="heart" data-heart="2ceb346d2122d92d" title="心动">&#9825;</button>
-          <div class="thumb"><img src="" loading="lazy" alt=""><span class="thumb-cat">演出</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://www.szyyt.com/performance/show_100001108167168.html" target="_blank" rel="noopener" class="title-link" data-intro="" data-src="深圳音乐厅·演出排期" data-img="">交通银行之夜 BBC威尔士国家交响乐团2027新年音乐会</a></div>
-            <div class="date">01/01</div>
-            <div class="loc">福田区 深圳音乐厅</div>
-            <div class="meta">
-              <span class="tag cat">演出</span>
-              <span class="tag dist">福田</span>
-              <span class="price paid">需购票</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="4e0f2c0437a0b667" data-city="深圳" data-district="盐田" data-category="其他" data-fee="未知" data-s="2027-01-01" data-e="2027-01-01" data-hasend="0">
-          <button class="heart" data-heart="4e0f2c0437a0b667" title="心动">&#9825;</button>
-          <div class="thumb"><img src="https://wimg.huodongxing.com/logo/202612/9893190687800/106206663759836_v2.jpg@!wmlogo" loading="lazy" alt=""><span class="thumb-cat">其他</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://www.huodongxing.com/event/9893190687800" target="_blank" rel="noopener" class="title-link" data-intro="2027 盐田新年早安瑜伽,活动时间,预约报名,活动地址,活动详情,活动嘉宾,主办方等" data-src="活动行·深圳" data-img="https://wimg.huodongxing.com/logo/202612/9893190687800/106206663759836_v2.jpg@!wmlogo">2027 盐田新年早安瑜伽</a></div>
-            <div class="date">01/01</div>
-            <div class="loc">盐田区</div>
-            <div class="meta">
-              <span class="tag cat">其他</span>
-              <span class="tag dist">盐田</span>
-              <span class="price unk">费用未知</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="c6a86de5231b8326" data-city="深圳" data-district="其他" data-category="其他" data-fee="未知" data-s="2027-01-01" data-e="2027-01-01" data-hasend="0">
-          <button class="heart" data-heart="c6a86de5231b8326" title="心动">&#9825;</button>
-          <div class="thumb"><img src="https://wimg.huodongxing.com/logo/202611/2889580002900/166206745892667_v2.jpg@!wmlogo" loading="lazy" alt=""><span class="thumb-cat">其他</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://www.huodongxing.com/event/2889580002900" target="_blank" rel="noopener" class="title-link" data-intro="头马跨年演讲/趣味即兴抽签开放麦（1231跨年）,活动时间,预约报名,活动地址,活动详情,活动嘉宾,主办方等" data-src="活动行·深圳" data-img="https://wimg.huodongxing.com/logo/202611/2889580002900/166206745892667_v2.jpg@!wmlogo">头马跨年演讲/趣味即兴抽签开放麦（1231跨年）</a></div>
-            <div class="date">01/01</div>
-            <div class="loc"></div>
-            <div class="meta">
-              <span class="tag cat">其他</span>
-              <span class="tag dist">其他</span>
-              <span class="price unk">费用未知</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="a810b05b3328b8ea" data-city="深圳" data-district="南山" data-category="其他" data-fee="未知" data-s="2027-01-01" data-e="2027-01-01" data-hasend="0">
-          <button class="heart" data-heart="a810b05b3328b8ea" title="心动">&#9825;</button>
-          <div class="thumb"><img src="https://wimg.huodongxing.com/logo/202612/7891414051612/916190375927667_v2.jpg@!wmlogo" loading="lazy" alt=""><span class="thumb-cat">其他</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://www.huodongxing.com/event/7891414051612" target="_blank" rel="noopener" class="title-link" data-intro="深圳相亲会| 1月1号深圳南山【元旦专场】高品质相亲交友活动,活动时间,预约报名,活动地址,活动详情,活动嘉宾,主办方等" data-src="活动行·深圳" data-img="https://wimg.huodongxing.com/logo/202612/7891414051612/916190375927667_v2.jpg@!wmlogo">深圳相亲会| 1月1号深圳南山【元旦专场】高品质相亲交友活动</a></div>
-            <div class="date">01/01</div>
-            <div class="loc">南山区</div>
-            <div class="meta">
-              <span class="tag cat">其他</span>
-              <span class="tag dist">南山</span>
-              <span class="price unk">费用未知</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="0f7fd7c5a666f798" data-city="深圳" data-district="其他" data-category="其他" data-fee="未知" data-s="2027-01-01" data-e="2027-01-01" data-hasend="0">
-          <button class="heart" data-heart="0f7fd7c5a666f798" title="心动">&#9825;</button>
-          <div class="thumb"><img src="https://wimg.huodongxing.com/logo/202611/3887855907712/356172645884314_v2.jpg@!wmlogo" loading="lazy" alt=""><span class="thumb-cat">其他</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://www.huodongxing.com/event/3887855907712" target="_blank" rel="noopener" class="title-link" data-intro="2027年《时间的朋友》跨年演讲 线下观影活动,活动时间,预约报名,活动地址,活动详情,活动嘉宾,主办方等" data-src="活动行·深圳" data-img="https://wimg.huodongxing.com/logo/202611/3887855907712/356172645884314_v2.jpg@!wmlogo">2027年《时间的朋友》跨年演讲 线下观影活动</a></div>
-            <div class="date">01/01</div>
-            <div class="loc"></div>
-            <div class="meta">
-              <span class="tag cat">其他</span>
-              <span class="tag dist">其他</span>
-              <span class="price unk">费用未知</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="e1bfa7a230e5d7e1" data-city="深圳" data-district="其他" data-category="其他" data-fee="未知" data-s="2027-01-01" data-e="2027-01-01" data-hasend="0">
-          <button class="heart" data-heart="e1bfa7a230e5d7e1" title="心动">&#9825;</button>
-          <div class="thumb"><img src="https://wimg.huodongxing.com/logo/202612/8892885987100/266200642314816_v2.jpg@!wmlogo" loading="lazy" alt=""><span class="thumb-cat">其他</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://www.huodongxing.com/event/8892885987100" target="_blank" rel="noopener" class="title-link" data-intro="时间的朋友” 跨年盛宴・走进中国纵深，和同频的人一起温暖跨年,活动时间,预约报名,活动地址,活动详情,活动嘉宾,主办方等" data-src="活动行·深圳" data-img="https://wimg.huodongxing.com/logo/202612/8892885987100/266200642314816_v2.jpg@!wmlogo">时间的朋友” 跨年盛宴・走进中国纵深，和同频的人一起温暖跨年</a></div>
-            <div class="date">01/01</div>
-            <div class="loc"></div>
-            <div class="meta">
-              <span class="tag cat">其他</span>
-              <span class="tag dist">其他</span>
-              <span class="price unk">费用未知</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="41bb75d1347c4344" data-city="深圳" data-district="南山" data-category="演出" data-fee="收费" data-s="2027-01-01" data-e="2027-01-01" data-hasend="0">
-          <button class="heart" data-heart="41bb75d1347c4344" title="心动">&#9825;</button>
-          <div class="thumb"><img src="https://img3.doubanio.com/pview/event_poster/small/public/1bf2aaae9c21b60.jpg" loading="lazy" alt=""><span class="thumb-cat">演出</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://www.douban.com/event/37764518/" target="_blank" rel="noopener" class="title-link" data-intro="2027-01-01/南山区 从未剧场 粤海街道海德一道后海汇24街区2楼/戏剧/188.0元起" data-src="豆瓣同城·深圳热门活动" data-img="https://img3.doubanio.com/pview/event_poster/small/public/1bf2aaae9c21b60.jpg">【年度金奖】高口碑必看！环境式光影艺术悬疑剧《禁忌的色彩》</a></div>
-            <div class="date">01/01</div>
-            <div class="loc">南山区 从未剧场 粤海街道海德一道后海汇24街区2楼</div>
-            <div class="meta">
-              <span class="tag cat">演出</span>
-              <span class="tag dist">南山</span>
-              <span class="price paid">188.0元起</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="812d12e14e82c3bc" data-city="深圳" data-district="福田" data-category="演出" data-fee="收费" data-s="2027-01-01" data-e="2027-01-01" data-hasend="0">
-          <button class="heart" data-heart="812d12e14e82c3bc" title="心动">&#9825;</button>
-          <div class="thumb"><img src="https://img3.doubanio.com/pview/event_poster/small/public/a3a4d9cb104af6f.jpg" loading="lazy" alt=""><span class="thumb-cat">演出</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://www.douban.com/event/38136552/" target="_blank" rel="noopener" class="title-link" data-intro="2027-01-01/福田区 华夏之声影城演出厅 莲花街道福中一路2016号深圳音乐厅一层/戏剧/89.0元起" data-src="豆瓣同城·深圳热门活动" data-img="https://img3.doubanio.com/pview/event_poster/small/public/a3a4d9cb104af6f.jpg">福田五分熟社交空间[圣诞夜/跨年元旦夜]沉浸式主题音乐会+(脱口秀/即兴喜剧/相声）| 深圳音乐厅站</a></div>
-            <div class="date">01/01</div>
-            <div class="loc">福田区 华夏之声影城演出厅 莲花街道福中一路2016号深圳音乐厅一层</div>
-            <div class="meta">
-              <span class="tag cat">演出</span>
-              <span class="tag dist">福田</span>
-              <span class="price paid">89.0元起</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="2783b4037e145be7" data-city="深圳" data-district="龙华" data-category="演出" data-fee="免费" data-s="2027-01-01" data-e="2027-01-01" data-hasend="0">
-          <button class="heart" data-heart="2783b4037e145be7" title="心动">&#9825;</button>
-          <div class="thumb"><img src="https://www.szhuodong.com/wp-content/uploads/2026/12/0-ae45dd19.jpg" loading="lazy" alt=""><span class="thumb-cat">演出</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://www.szhuodong.com/2026/12/111379.html" target="_blank" rel="noopener" class="title-link" data-intro="entry-content a{text-decoration:underline}.entry .entry-content a:hover{color:red;text-decoration:none}.entry .entry-content img{padding:10px 0}.main{padding-top:10px!important}.navbar-search.active .navbar-search-input{width:140px}.sidebar{position: relative!important;margin-left: 0!important; left" data-src="深圳活动网·演出文娱/展览/亲子/公益" data-img="https://www.szhuodong.com/wp-content/uploads/2026/12/0-ae45dd19.jpg">【免费抢票】龙华文化艺术中心元旦儿童剧</a></div>
-            <div class="date">01/01</div>
-            <div class="loc">龙华区 深圳龙华文化艺术中心剧场</div>
-            <div class="meta">
-              <span class="tag cat">演出</span>
-              <span class="tag dist">龙华</span>
-              <span class="price free">免费</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="411da50a1a991cec" data-city="深圳" data-district="其他" data-category="演出" data-fee="未知" data-s="2027-01-01" data-e="2027-01-01" data-hasend="0">
-          <button class="heart" data-heart="411da50a1a991cec" title="心动">&#9825;</button>
-          <div class="thumb"><img src="https://www.szhuodong.com/wp-content/uploads/2026/12/0-bbae391b.jpg" loading="lazy" alt=""><span class="thumb-cat">演出</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://www.szhuodong.com/2026/12/111353.html" target="_blank" rel="noopener" class="title-link" data-intro="entry-content a{text-decoration:underline}.entry .entry-content a:hover{color:red;text-decoration:none}.entry .entry-content img{padding:10px 0}.main{padding-top:10px!important}.navbar-search.active .navbar-search-input{width:140px}.sidebar{position: relative!important;margin-left: 0!important; left" data-src="深圳活动网·演出文娱/展览/亲子/公益" data-img="https://www.szhuodong.com/wp-content/uploads/2026/12/0-bbae391b.jpg">2027四海一家大巡游明天开演！</a></div>
-            <div class="date">01/01</div>
-            <div class="loc">深圳节日大道</div>
-            <div class="meta">
-              <span class="tag cat">演出</span>
-              <span class="tag dist">其他</span>
-              <span class="price unk">费用未知</span>
             </div>
           </div>
         </div>
@@ -3333,21 +2704,6 @@
               <span class="tag cat">亲子</span>
               <span class="tag dist">光明</span>
               <span class="price free">元旦限定活动免费现场参与，常设展厅需购票或预约</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-id="man:29ec4b71c0bd4af1" data-city="深圳" data-district="南山" data-category="演出" data-fee="免费" data-s="2027-01-01" data-e="2027-01-01" data-hasend="1">
-          <button class="heart" data-heart="man:29ec4b71c0bd4af1" title="心动">&#9825;</button>
-          <div class="thumb"><img src="" loading="lazy" alt=""><span class="thumb-cat">演出</span></div>
-          <div class="cbody">
-            <div class="title"><a href="https://www.nfnews.com/content/46NdpQEbym.html" target="_blank" rel="noopener" class="title-link" data-intro="新年音乐会四场接力，免费观看；商场内另有冬日迪士尼、樱桃小丸子等主题打卡点。" data-src="手动补录（公众号）" data-img="">深圳湾万象城新年音乐会</a></div>
-            <div class="date">01/01 ~ 01/01</div>
-            <div class="loc">南山区 深圳湾万象城B区WAVE水秀广场</div>
-            <div class="meta">
-              <span class="tag cat">演出</span>
-              <span class="tag dist">南山</span>
-              <span class="price free">免费</span>
             </div>
           </div>
         </div>
@@ -7549,8 +6905,8 @@
   const times=[["today","今天"],["week","本周"],["month","本月"],["ongoing","进行中"]];
   const sorts=[["","综合排序"],["free","免费优先"],["img","有图优先"]];
   const cities=["深圳", "香港"];
-  const cityDist={"深圳": ["光明", "南山", "坪山", "大鹏", "宝安", "盐田", "福田", "罗湖", "龙华", "龙岗", "其他"], "香港": ["东区", "中西区", "九龙城区", "元朗区", "北区", "南区", "大埔区", "屯门区", "沙田区", "油尖旺", "深水埗区", "湾仔区", "离岛区", "荃湾区", "葵青区", "观塘区", "黄大仙区", "其他"]};
-  const allDists=["东区", "中西区", "九龙城区", "元朗区", "光明", "北区", "南区", "南山", "坪山", "大埔区", "大鹏", "宝安", "屯门区", "沙田区", "油尖旺", "深水埗区", "湾仔区", "盐田", "福田", "离岛区", "罗湖", "荃湾区", "葵青区", "观塘区", "黄大仙区", "龙华", "龙岗", "其他"];
+  const cityDist={"深圳": ["光明", "南山", "坪山", "宝安", "福田", "罗湖", "龙华", "龙岗", "其他"], "香港": ["东区", "中西区", "九龙城区", "元朗区", "北区", "南区", "大埔区", "屯门区", "沙田区", "油尖旺", "深水埗区", "湾仔区", "离岛区", "荃湾区", "葵青区", "观塘区", "黄大仙区", "其他"]};
+  const allDists=["东区", "中西区", "九龙城区", "元朗区", "光明", "北区", "南区", "南山", "坪山", "大埔区", "宝安", "屯门区", "沙田区", "油尖旺", "深水埗区", "湾仔区", "福田", "离岛区", "罗湖", "荃湾区", "葵青区", "观塘区", "黄大仙区", "龙华", "龙岗", "其他"];
   let favs=[];
   try{favs=JSON.parse(localStorage.getItem('szh-fav')||'[]');if(!Array.isArray(favs))favs=[];}catch(e){favs=[];}
   function saveFavs(){try{localStorage.setItem('szh-fav',JSON.stringify(favs));}catch(e){}}
@@ -7641,11 +6997,26 @@
     else if(active.sort==='img')shown.sort((a,b)=>(b.querySelector('.thumb').classList.contains('hasimg')?1:0)-(a.querySelector('.thumb').classList.contains('hasimg')?1:0));
     shown.forEach(c=>g.appendChild(c));
     const cnt=document.getElementById('cnt');
-    if(cnt)cnt.textContent='显示 '+n+' / 495 场 · 更新于 2027-01-01';
+    if(cnt)cnt.textContent='显示 '+n+' / 451 场 · 更新于 2027-01-02';
   }
   function renderAll(){renderCatrow();renderBar();renderCards();}
   kwEl.addEventListener('input',()=>{kw=kwEl.value;renderCards();});
   document.getElementById('s-go').onclick=()=>{kw=kwEl.value;renderCards();kwEl.blur();};
+  const ICS_URL='https://09hzdu.github.io/shenzhen-events/events.ics';
+  function copyICS(){
+    if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(ICS_URL);
+    return new Promise((res,rej)=>{
+      const ta=document.createElement('textarea');ta.value=ICS_URL;
+      ta.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(ta);
+      ta.select();try{document.execCommand('copy')?res():rej(new Error('copy'));}catch(e){rej(e);}
+      ta.remove();
+    });
+  }
+  const icsBtn=document.getElementById('copy-ics');
+  icsBtn.addEventListener('click',()=>{
+    copyICS().then(()=>{const old=icsBtn.textContent;icsBtn.textContent='✓ 已复制链接';setTimeout(()=>icsBtn.textContent=old,2000);})
+      .catch(()=>prompt('复制日历订阅链接：',ICS_URL));
+  });
   renderAll();
   document.querySelectorAll('.thumb').forEach(t=>{
     const img=t.querySelector('img');
