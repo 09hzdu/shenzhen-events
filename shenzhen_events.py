@@ -573,9 +573,97 @@ def parse_gsy_event(feed):
     return out
 
 
+def parse_hdx_event(feed):
+    """活动行深圳列表页（SSR）。feed.url 含 {page} 占位，抓前 3 页（约 60 条）。
+    卡片字段：标题 / 时间串（今天 / 明天 / 后天 / MM/DD 周X [~ MM/DD 周X]）/ 城市。
+    费用列表页基本不给，仅有"早鸟特惠"角标，多数标"未知"。
+    跨年区间（如 12/10 ~ 01/10）在 1 月抓时 d2<d1，按起始年回退一年处理。"""
+    today = datetime.date.today()
+    out, seen = [], set()
+
+    def _y(mon):
+        # 月份 >= 当前月 -> 今年；差 6 个月以上视为明年年初；差得少是今年过去月份（会被过期清理）
+        if mon >= today.month:
+            return today.year
+        return today.year + 1 if (today.month - mon) >= 6 else today.year
+
+    for page in (1, 2, 3):
+        try:
+            raw = fetch_html(feed["url"].replace("{page}", str(page)))
+        except Exception as e:
+            print("hdx: 第 %d 页抓取失败 -> %s" % (page, e), file=sys.stderr)
+            continue
+        for card in re.split(r"search-tab-content-item-mesh", raw)[1:]:
+            mid = re.search(r"/event/(\d+)", card)
+            mt = re.search(r'target="_blank">([^<]+)</a>', card)
+            mtime = re.search(r'item-dress[^"]*">\s*<p>\s*([^<]+?)\s*</p>', card)
+            mp = re.search(r'item-dress-pp">([^<]+)</span>', card)
+            if not (mid and mt and mtime):
+                continue
+            eid = mid.group(1)
+            if eid in seen:
+                continue
+            if "深圳" not in (mp.group(1) if mp else ""):
+                continue
+            seen.add(eid)
+            title = html.unescape(mt.group(1)).strip()
+            time_raw = mtime.group(1).strip()
+
+            dates = re.findall(r"(\d{1,2})/(\d{1,2})", time_raw)
+            d1 = d2 = None
+            if "今天" in time_raw:
+                d1 = today
+            elif "明天" in time_raw or "后天" in time_raw:
+                d1 = today + datetime.timedelta(days=2 if "后天" in time_raw else 1)
+            elif dates:
+                try:
+                    d1 = datetime.date(_y(int(dates[0][0])), int(dates[0][0]), int(dates[0][1]))
+                except ValueError:
+                    continue
+            if len(dates) >= 2:
+                try:
+                    d2 = datetime.date(_y(int(dates[1][0])), int(dates[1][0]), int(dates[1][1]))
+                except ValueError:
+                    d2 = None
+            if not d1:
+                continue
+            if d2 and d2 < d1:  # 跨年区间：起始年在上一年
+                try:
+                    d1 = d1.replace(year=d1.year - 1)
+                except ValueError:
+                    continue
+                if d2 < d1:
+                    continue
+
+            if re.search(r"早鸟|特惠|购票|票价|门票|[¥￥]\s*\d+|\d+\s*元", title) or \
+                    "earlyBird-ticket" in card:
+                is_free, price = "收费", "需购票"
+            elif re.search(r"公益|免费", title):
+                is_free, price = "免费", "免费"
+            else:
+                is_free, price = "未知", ""
+
+            out.append({
+                "title": title,
+                "date_start": d1.isoformat(),
+                "date_end": d2.isoformat() if d2 else None,
+                "city": "深圳",
+                "district_raw": "其他",
+                "district": "其他",
+                "location": "",
+                "category": _bdb_category(title),
+                "price": price,
+                "is_free": is_free,
+                "link": "https://www.huodongxing.com/event/" + eid,
+                "time_note": "活动时间: " + time_raw,
+            })
+    return out
+
+
 PARSERS = {"douban_event": parse_douban_event, "gov_event": parse_gov_event,
            "bendibao_event": parse_bendibao_event, "timable_event": parse_timable_event,
-           "szyyt_event": parse_szyyt_event, "gsy_event": parse_gsy_event}
+           "szyyt_event": parse_szyyt_event, "gsy_event": parse_gsy_event,
+           "hdx_event": parse_hdx_event}
 
 
 def process_feed(feed):
@@ -590,6 +678,8 @@ def process_feed(feed):
         evs = parse_szyyt_event(feed)
     elif parser_name == "gsy_event":
         evs = parse_gsy_event(feed)
+    elif parser_name == "hdx_event":
+        evs = parse_hdx_event(feed)
     else:
         raw = fetch(feed["url"])
         root = ET.fromstring(raw)
@@ -618,6 +708,9 @@ def stable_key(link):
     """从链接里抽稳定标识：同一活动改标题/改日期/换协议，id 都不该变。
     Timable 用 24 位 event id；豆瓣用数字 event id；本地宝用文章 id。"""
     u = norm_link(link)
+    m = re.search(r"huodongxing\.com/event/(\d+)", u)
+    if m:
+        return "hdx:" + m.group(1)
     m = re.search(r"/event/([0-9a-f]{24})(?:/|$)", u)
     if m:
         return "timable:" + m.group(1)
