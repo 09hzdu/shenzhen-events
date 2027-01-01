@@ -23,5 +23,15 @@
     "name": "Timable·香港活动",
     "url": "https://timable.com/hk/cn",
     "parser": "timable_event"
+  },
+  {
+    "name": "深圳音乐厅·演出排期",
+    "url": "https://www.szyyt.com/performance",
+    "parser": "szyyt_event"
+  },
+  {
+    "name": "关山月美术馆·正在展出",
+    "url": "http://www.gsyart.com/exhibition_list.action?ctype=1",
+    "parser": "gsy_event"
   }
 ]
