@@ -38,5 +38,10 @@
     "name": "活动行·深圳",
     "url": "https://www.huodongxing.com/events?city=%E6%B7%B1%E5%9C%B3&page={page}",
     "parser": "hdx_event"
+  },
+  {
+    "name": "深圳活动网·演出文娱/展览/亲子/公益",
+    "url": "https://www.szhuodong.com/category/ycww|https://www.szhuodong.com/category/zlzh|https://www.szhuodong.com/category/qzhd|https://www.szhuodong.com/category/gyhd",
+    "parser": "szhd_event"
   }
 ]
