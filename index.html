@@ -29,22 +29,12 @@
   .dd-btn:hover { background:#f9fafb; }
   .dd-btn.on { color:var(--green); font-weight:600; }
   .dd-btn .caret { font-size:11px; color:#9ca3af; }
-  .dd-menu { display:none; position:absolute; top:calc(100% + 6px); left:0; z-index:40; min-width:150px; background:#fff; border:1px solid var(--line); border-radius:10px; box-shadow:0 8px 24px rgba(15,23,42,.12); padding:6px; }
-  .dd.open .dd-menu { display:block; }
-  .dd-menu.wide { min-width:300px; max-width:min(92vw,420px); }
-  .dd:last-child .dd-menu.wide { left:auto; right:0; }
+  .dd-menu { display:none; position:absolute; top:calc(100% + 6px); left:0; z-index:40; min-width:150px; max-width:min(92vw,360px); background:#fff; border:1px solid var(--line); border-radius:10px; box-shadow:0 8px 24px rgba(15,23,42,.12); padding:6px; }
+  .dd.open .dd-menu { display:block; max-height:280px; overflow-y:auto; }
+  .dd:nth-last-child(-n+2) .dd-menu { left:auto; right:0; }
   .opt { display:block; width:100%; text-align:left; border:none; background:none; padding:8px 10px; font-size:13px; border-radius:7px; cursor:pointer; color:var(--ink); }
   .opt:hover { background:#f3f4f6; }
   .opt.on { color:var(--green); font-weight:600; background:#f0fdf6; }
-  .more-sec { padding:6px 8px; }
-  .more-t { font-size:12px; color:var(--muted); margin:4px 0 6px; }
-  .mini-chips { display:flex; flex-wrap:wrap; gap:6px; }
-  .mini { border:1px solid var(--line); background:#fff; border-radius:999px; padding:4px 10px; font-size:12px; color:#4b5563; cursor:pointer; }
-  .mini.on { border-color:var(--green); background:#f0fdf6; color:var(--green-d); font-weight:600; }
-  .more-foot { display:flex; justify-content:flex-end; padding:6px 8px 2px; border-top:1px solid #f3f4f6; margin-top:6px; }
-  .reset { border:none; background:none; color:var(--muted); font-size:12px; cursor:pointer; }
-  .reset:hover { color:var(--green); }
-  .badge { display:inline-block; min-width:16px; height:16px; line-height:16px; padding:0 4px; border-radius:999px; background:var(--green); color:#fff; font-size:10px; text-align:center; margin-left:3px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:12px; padding:14px 18px 32px; max-width:1100px; margin:0 auto; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:12px; display:flex; overflow:hidden; position:relative; cursor:pointer; }
   .card:hover { box-shadow:0 2px 10px rgba(37,99,235,.12); }
@@ -7572,9 +7562,9 @@
   const catrow=document.getElementById('catrow'),bar=document.getElementById('bar');
   const kwEl=document.getElementById('kw');
   let active={cat:'',sort:'',time:'',city:'',dist:'',fee:'',fav:''};
-  let kw='',openKey='';
+  let kw='';
   function distList(){return active.city?(cityDist[active.city]||[]):allDists;}
-  function closeDD(){openKey='';document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open'));}
+  function closeDD(){document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open'));}
   document.addEventListener('click',e=>{if(!e.target.closest('.dd'))closeDD();});
   function setFilter(k,v){
     active[k]=v;
@@ -7591,53 +7581,34 @@
       catrow.appendChild(b);
     });
   }
-  function moreMenu(){
-    const m=document.createElement('div');m.className='dd-menu wide';
-    function sec(title,list,kind,cur){
-      const box=document.createElement('div');box.className='more-sec';
-      const t=document.createElement('div');t.className='more-t';t.textContent=title;box.appendChild(t);
-      const cs=document.createElement('div');cs.className='mini-chips';
-      list.forEach(([label,val])=>{
-        const b=document.createElement('button');b.className='mini'+(cur===val?' on':'');
-        b.textContent=label;b.onclick=()=>setFilter(kind,val);cs.appendChild(b);
-      });
-      box.appendChild(cs);return box;
-    }
-    m.appendChild(sec('区域',[['全部',''],...distList().map(d=>[d,d])],'dist',active.dist));
-    m.appendChild(sec('费用',[['全部',''],...fees.map(x=>[x,x])],'fee',active.fee));
-    m.appendChild(sec('心动',[['全部',''],['仅看心动','on']],'fav',active.fav));
-    const foot=document.createElement('div');foot.className='more-foot';
-    const rst=document.createElement('button');rst.className='reset';rst.textContent='重置筛选';
-    rst.onclick=()=>{active={cat:'',sort:'',time:'',city:'',dist:'',fee:'',fav:''};kw='';kwEl.value='';closeDD();renderAll();};
-    foot.appendChild(rst);m.appendChild(foot);
-    return m;
-  }
-  function dd(label,on,items,key){
-    const wrap=document.createElement('div');wrap.className='dd';wrap.setAttribute('data-dd',key);
+  function dd(label,on,items){
+    const wrap=document.createElement('div');wrap.className='dd';
     const btn=document.createElement('button');btn.className='dd-btn'+(on?' on':'');
     btn.innerHTML=label+' <span class="caret">⌄</span>';
-    btn.onclick=e=>{e.stopPropagation();const was=openKey===key;closeDD();if(!was){wrap.classList.add('open');openKey=key;}};
+    btn.onclick=e=>{e.stopPropagation();const was=wrap.classList.contains('open');closeDD();if(!was)wrap.classList.add('open');};
     wrap.appendChild(btn);
-    if(items){
-      const menu=document.createElement('div');menu.className='dd-menu';
-      items.forEach(([text,k,v])=>{
-        const o=document.createElement('button');o.className='opt'+(active[k]===v?' on':'');
-        o.textContent=text;o.onclick=()=>{setFilter(k,v);closeDD();};menu.appendChild(o);
-      });
-      wrap.appendChild(menu);
-    }else wrap.appendChild(moreMenu());
+    const menu=document.createElement('div');menu.className='dd-menu';
+    items.forEach(([text,k,v])=>{
+      const o=document.createElement('button');o.className='opt'+(active[k]===v?' on':'');
+      o.textContent=text;o.onclick=()=>{setFilter(k,v);closeDD();};menu.appendChild(o);
+    });
+    wrap.appendChild(menu);
     return wrap;
   }
   function renderBar(){
     bar.innerHTML='';
     const sortLabel=(sorts.find(x=>x[0]===active.sort)||sorts[0])[1];
-    bar.appendChild(dd(sortLabel,!!active.sort,sorts.map(([v,t])=>[t,'sort',v]),'sort'));
+    bar.appendChild(dd(sortLabel,!!active.sort,sorts.map(([v,t])=>[t,'sort',v])));
     const timeLabel=active.time?(times.find(x=>x[0]===active.time)||[null,'全部时间'])[1]:'全部时间';
-    bar.appendChild(dd(timeLabel,!!active.time,[['全部时间','time',''],...times.map(([v,t])=>[t,'time',v])],'time'));
-    bar.appendChild(dd(active.city||'全部城市',!!active.city,[['全部城市','city',''],...cities.map(c=>[c,'city',c])],'city'));
-    const nMore=[active.dist,active.fee,active.fav].filter(Boolean).length;
-    bar.appendChild(dd('筛选'+(nMore?'<span class="badge">'+nMore+'</span>':''),nMore>0,null,'more'));
-    if(openKey){const el=bar.querySelector('[data-dd="'+openKey+'"]');if(el)el.classList.add('open');}
+    bar.appendChild(dd(timeLabel,!!active.time,[['全部时间','time',''],...times.map(([v,t])=>[t,'time',v])]));
+    bar.appendChild(dd(active.city||'全部城市',!!active.city,[['全部城市','city',''],...cities.map(c=>[c,'city',c])]));
+    bar.appendChild(dd(active.dist||'全部区域',!!active.dist,[['全部区域','dist',''],...distList().map(d=>[d,'dist',d])]));
+    bar.appendChild(dd(active.fee||'全部费用',!!active.fee,[['全部费用','fee',''],...fees.map(x=>[x,'fee',x])]));
+    const fav=document.createElement('button');
+    fav.className='dd-btn'+(active.fav?' on':'');
+    fav.textContent=(active.fav?'♥':'♡')+' 心动';
+    fav.onclick=()=>{active.fav=active.fav?'':'on';renderAll();};
+    bar.appendChild(fav);
   }
   function timeOK(c){
     const t=todayStr();
