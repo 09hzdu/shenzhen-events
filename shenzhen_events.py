@@ -1299,6 +1299,7 @@ def build_html(events):
   .catbtn svg {{ width:24px; height:24px; stroke:var(--green); }}
   .catbtn.on {{ color:var(--ink); font-weight:600; border-bottom-color:var(--green); }}
   .bar {{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; padding:6px 0 2px; border-top:1px solid #f3f4f6; }}
+  .bar-brk {{ display:none; }}
   .dd {{ position:relative; }}
   .dd-btn {{ border:none; background:none; font-size:14px; color:var(--ink); padding:6px 10px; cursor:pointer; display:inline-flex; align-items:center; gap:4px; border-radius:8px; }}
   .dd-btn:hover {{ background:#f9fafb; }}
@@ -1357,7 +1358,7 @@ def build_html(events):
     .catbtn svg {{ width:20px; height:20px; }}
     .bar {{ gap:2px 4px; padding-top:4px; }}
     .bar .dd {{ flex:none; }}
-    .bar .dd:nth-child(4) {{ margin-right:100%; }}
+    .bar-brk {{ display:block; flex-basis:100%; height:0; }}
     .dd-btn {{ padding:4px 5px; font-size:12px; }}
     .dd-menu {{ max-width:min(92vw,300px); }}
     .grid {{ grid-template-columns:1fr; gap:10px; padding:10px 12px 28px; }}
@@ -1471,6 +1472,7 @@ def build_html(events):
     bar.appendChild(dd(timeLabel,!!active.time,[['全部时间','time',''],...times.map(([v,t])=>[t,'time',v])]));
     bar.appendChild(dd(active.city||'全部城市',!!active.city,[['全部城市','city',''],...cities.map(c=>[c,'city',c])]));
     bar.appendChild(dd(active.dist||'全部区域',!!active.dist,[['全部区域','dist',''],...distList().map(d=>[d,'dist',d])]));
+    const brk=document.createElement('span');brk.className='bar-brk';bar.appendChild(brk);
     bar.appendChild(dd(active.fee||'全部费用',!!active.fee,[['全部费用','fee',''],...fees.map(x=>[x,'fee',x])]));
     const fav=document.createElement('button');
     fav.className='dd-btn'+(active.fav?' on':'');
