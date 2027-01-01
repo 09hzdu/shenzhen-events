@@ -603,6 +603,19 @@ def ics_date(d):
     return d.replace("-", "")
 
 
+def is_expired(ev, today):
+    """活动是否已过期：有结束日看结束日（结束当天仍有效），没结束日看开始日。"""
+    if ev.get("date_end"):
+        try:
+            return datetime.date.fromisoformat(ev["date_end"]) < today
+        except ValueError:
+            pass
+    try:
+        return datetime.date.fromisoformat(ev["date_start"]) < today
+    except ValueError:
+        return False
+
+
 def build_ics(events):
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     today_d = datetime.date.today()
@@ -670,11 +683,14 @@ def build_ics(events):
 
 
 def build_html(events):
-    today = datetime.date.today().isoformat()
-    cities = sorted({(e.get("city") or "深圳") for e in events},
+    today_d = datetime.date.today()
+    today = today_d.isoformat()
+    # 看板只展示未过期的活动（数据层每天也会清理，这里再兜一道，避免当天过期残留）
+    live = [e for e in events if not is_expired(e, today_d)]
+    cities = sorted({(e.get("city") or "深圳") for e in live},
                     key=lambda c: (c != "深圳", c))
     cards = []
-    for ev in events:
+    for ev in live:
         free_badge = {"免费": "free", "收费": "paid", "未知": "unk"}.get(ev["is_free"], "unk")
         city = ev.get("city") or "深圳"
         city_tag = "" if city == "深圳" else \
@@ -726,7 +742,7 @@ def build_html(events):
 <body>
 <header>
   <h1>深圳线下活动看板</h1>
-  <span class="count">共 {len(events)} 场 · 更新于 {today}</span>
+  <span class="count">共 {len(live)} 场 · 更新于 {today}</span>
   <a class="sub" href="events.ics">订阅日历 (webcal)</a>
 </header>
 <div class="filters" id="filters"></div>
@@ -777,7 +793,6 @@ def main():
     if moved or dup:
         print("id 迁移: %d 条改号, 合并重复 %d 条" % (moved, dup))
     today = datetime.date.today()
-    cutoff = today - datetime.timedelta(days=60)
     added = []
     for feed in feeds:
         try:
@@ -785,61 +800,20 @@ def main():
         except Exception as e:
             print("feed failed:", feed["name"], "->", e, file=sys.stderr)
             continue
-        is_gov = feed.get("parser") == "gov_event"
-        # 本地宝 / Timable 给的 date_start 就是真实活动日，且多有结束日：
-        # 已开始但未结束的（正在展）要保留。
-        is_realtime = feed.get("parser") in (
-            "bendibao_event", "timable_event", "szyyt_event", "gsy_event")
         for ev in evs:
-            try:
-                d = datetime.date.fromisoformat(ev["date_start"])
-            except Exception:
-                d = today
-            # 政府站为新闻稿式：date_start 是发布日，用近 60 天窗口保留资讯；
-            # 豆瓣为真实活动日：按开始日过期淘汰。
-            # 本地宝为真实活动日，但多有结束日：跨期且未结束的（已开始仍在展）要留。
-            if is_gov:
-                if d < cutoff:
-                    continue
-            elif is_realtime:
-                end = ev.get("date_end")
-                if end:
-                    try:
-                        if datetime.date.fromisoformat(end) < today:
-                            continue
-                    except Exception:
-                        if d < today:
-                            continue
-                elif d < today:
-                    continue
-            else:
-                if d < today:
-                    continue
+            # 统一按“是否过期”过滤：有结束日看结束日（当天仍有效），
+            # 没结束日看开始日（政府站新闻的 date_start 是发布日，同样当天有效）。
+            if is_expired(ev, today):
+                continue
             if ev["id"] in existing:
                 continue
             existing[ev["id"]] = ev
             added.append(ev)
-    # 清理已过期事件：有结束日的看结束日；无结束日的按类型给窗口
-    # （政府站 date_start 是发布日，留 60 天；其余是活动日，过了就删）。
+    # 清理已过期事件：过了结束日、或没结束日且已过开始日的，直接从库里删掉。
     # 不做这步 events.json 会无限堆积，越跑越大。
-    parser_of = {f["name"]: f.get("parser", "") for f in feeds}
     dropped = 0
     for eid, e in list(existing.items()):
-        pt = parser_of.get(e.get("source"), "")
-        try:
-            d = datetime.date.fromisoformat(e["date_start"])
-        except (KeyError, ValueError):
-            continue
-        if e.get("date_end"):
-            try:
-                if datetime.date.fromisoformat(e["date_end"]) < today:
-                    del existing[eid]
-                    dropped += 1
-            except ValueError:
-                pass
-            continue
-        limit = today - datetime.timedelta(days=60) if pt == "gov_event" else today
-        if d < limit:
+        if is_expired(e, today):
             del existing[eid]
             dropped += 1
 
@@ -854,7 +828,7 @@ def main():
         f.write(build_ics(merged))
     with open(HTML_FILE, "w", encoding="utf-8") as f:
         f.write(build_html(merged))
-    print(f"OK 总事件={len(merged)} 本次新增={len(added)} -> {ICS_FILE}")
+    print(f"OK 总事件={len(merged)} 本次新增={len(added)} 清理过期={dropped} -> {ICS_FILE}")
 
 
 if __name__ == "__main__":
