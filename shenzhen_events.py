@@ -664,13 +664,191 @@ def parse_hdx_event(feed):
     return out
 
 
+# ---------- 深圳活动网（szhuodong.com）· 聚合活动文章 ----------
+# WordPress 聚合站，SSR。公众号活动的常见转载地（大巡游、街有戏等都能搜到它）。
+# 分类页只有标题无日期，需抓文章详情页提取"演出/活动时间、地点"；
+# 正文是纯海报图或资讯综述（无结构化时间）的文章跳过——宁缺勿造。
+SZHD_AD_RE = re.compile(r"配镜|视力筛查|镜片|价格表|套餐|秒杀|拼团|招聘|招商|加盟|冲量")
+SZHD_CACHE_FILE = os.path.join(BASE, "szhd_cache.json")  # 已处理文章 id（本地缓存，不上传）
+
+
+def _szhd_cache_load():
+    try:
+        with open(SZHD_CACHE_FILE, encoding="utf-8") as f:
+            return set(json.load(f))
+    except Exception:
+        return set()
+
+
+def _szhd_cache_save(ids):
+    try:
+        with open(SZHD_CACHE_FILE, "w", encoding="utf-8") as f:
+            json.dump(sorted(ids)[-5000:], f)
+    except OSError:
+        pass
+SZHD_CAT_MAP = {"ycww": "演出", "zlzh": "展览", "qzhd": "亲子", "gyhd": "其他",
+                "hwhd": "演出", "chms": "市集", "tjmp": "其他", "dsjz": "其他",
+                "yhhd": "其他", "qt": "其他"}
+
+
+def _szhd_dates(raw, anchor=None):
+    """'2027年1月1日（周五）19:30' / '2026年10月15日—18日' / '12月31日' / '至2027-02-21'
+    -> (start, end)。无年份的月日以文章发布日为锚点就近取年（老文章的"五一/六一"
+    活动不会因此被伪造成明年）；d2<d1 视为跨年区间。"""
+    today = datetime.date.today()
+    anchor = anchor or today
+    dates = []
+    for m in re.finditer(r"(20\d{2})\s*[年./\-]\s*(\d{1,2})\s*[月./\-]\s*(\d{1,2})", raw):
+        try:
+            dates.append(datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3))))
+        except ValueError:
+            pass
+    if not dates:
+        for m in re.finditer(r"(\d{1,2})月(\d{1,2})日", raw):
+            for y in (anchor.year, anchor.year + 1, anchor.year - 1):
+                try:
+                    d = datetime.date(y, int(m.group(1)), int(m.group(2)))
+                except ValueError:
+                    break
+                if abs((d - anchor).days) <= 200:
+                    dates.append(d)
+                    break
+    if not dates:
+        return None, None
+    if len(dates) == 1 and re.match(r"\s*[至到]", raw):
+        return today, dates[0]  # "至2027-02-21"：正在进行，今天起
+    start, end = dates[0], (dates[1] if len(dates) >= 2 else None)
+    if end and end < start:  # 跨年区间（12月—次年1月）
+        try:
+            start = start.replace(year=start.year - 1)
+        except ValueError:
+            return None, None
+        if end < start:
+            return None, None
+    return start, end
+
+
+def _szhd_body(raw):
+    """截取文章正文容器，避免把'相关文章'里其他活动的字段误抓进来。"""
+    i = raw.find("entry-content")
+    if i < 0:
+        return ""
+    raw = raw[i:]
+    for stop in ("entry-footer", "相关文章", "relatedposts", "post-tags",
+                 "jp-relatedposts", "entry-tags"):
+        j = raw.find(stop)
+        if j > 0:
+            raw = raw[:j]
+    return raw[:40000]
+
+
+def _art_label(text, names):
+    """从正文文本里按标签名取值；'时间'这类泛标签跳过'抢票时间'。"""
+    for nm in names:
+        for m in re.finditer(nm + r"[:：]\s*([^\n]{2,100})", text):
+            pre = text[max(0, m.start() - 2):m.start()]
+            if "抢票" in pre + nm:
+                continue
+            v = m.group(1).strip()
+            if v:
+                return v
+    return ""
+
+
+def parse_szhd_event(feed, known_ids=None):
+    """深圳活动网分类页。feed.url 可含多个分类页，用 | 分隔。
+    known_ids: 已入库的链接集合——从里面抽出文章 id，提取过的详情页不再抓，省请求。"""
+    known = set()
+    for u in (known_ids or set()):
+        m = re.search(r"szhuodong\.com/(\d{4}/\d{2}/\d+)\.html$", u or "")
+        if m:
+            known.add(m.group(1))
+    known |= _szhd_cache_load()  # 提取过（无论是否产出活动）的文章不再抓
+    done = set()
+    out, seen = [], set()
+    for cat_url in (feed.get("url") or "").split("|"):
+        cat_url = cat_url.strip()
+        if not cat_url:
+            continue
+        slug = cat_url.rstrip("/").rsplit("/", 1)[-1]
+        cat = SZHD_CAT_MAP.get(slug, "")
+        try:
+            listing = fetch_html(cat_url, retries=0)
+        except Exception as e:
+            print("szhd: 分类页抓取失败 %s -> %s" % (slug, e), file=sys.stderr)
+            continue
+        for mu, aid, mt in re.findall(
+                r'href="(https://www\.szhuodong\.com/(\d{4}/\d{2}/\d+)\.html)"[^>]*>'
+                r'([\s\S]{4,120}?)</a>', listing):
+            title = html.unescape(_bdb_strip(mt))
+            if aid in seen or not title or SZHD_AD_RE.search(title):
+                continue
+            seen.add(aid)
+            if aid in known:
+                continue
+            try:
+                raw_detail = fetch_html("https://www.szhuodong.com/%s.html" % aid, retries=0)
+            except Exception:
+                continue
+            done.add(aid)  # 详情抓到了就算处理过（提取失败也别反复重试同一篇）
+            # 发布日期：既是年份锚点，也用来跳过太久远的旧文（活动早结束了）
+            mp = re.search(r'datetime="(20\d{2})-(\d{2})-(\d{2})T', raw_detail)
+            published = None
+            if mp:
+                try:
+                    published = datetime.date(int(mp.group(1)), int(mp.group(2)), int(mp.group(3)))
+                except ValueError:
+                    published = None
+            if published and (datetime.date.today() - published).days > 45:
+                continue
+            body = _szhd_body(raw_detail)
+            if not body:
+                continue
+            text = re.sub(r"[ \t\u3000]+", " ", re.sub(r"<[^>]+>", "\n", body))
+            time_raw = html.unescape(_art_label(text, ["演出时间", "活动时间", "展览时间", "展期", "时间"]))
+            place = html.unescape(_art_label(text, ["演出地点", "活动地点", "展览地点", "地点", "地址"]))
+            d1, d2 = _szhd_dates(time_raw or "", anchor=published)
+            if not d1:
+                continue
+            if re.search(r"免费|公益|惠民|抢票", title + time_raw):
+                is_free, price = "免费", "免费"
+            elif re.search(r"购票|票价|门票|[¥￥]\s*\d|\d+\s*元/?[张票]", title + text[:600]):
+                is_free, price = "收费", "需购票"
+            else:
+                is_free, price = "未知", ""
+            if _bdb_city(title + " " + place) != "深圳":
+                city, district_raw, district = _bdb_city(title + " " + place), "其他", "周边"
+            else:
+                md = BDB_DISTRICT_RE.search(place or "") or BDB_DISTRICT_RE.search(title)
+                district_raw = (md.group(1) + ("新区" if md.group(1) == "大鹏" else "区")) if md else "其他"
+                city, district = "深圳", PLAN_DISTRICTS.get(district_raw, "其他")
+            out.append({
+                "title": title,
+                "date_start": d1.isoformat(),
+                "date_end": d2.isoformat() if d2 else None,
+                "city": city,
+                "district_raw": district_raw,
+                "district": district,
+                "location": place,
+                "category": cat or _bdb_category(title),
+                "price": price,
+                "is_free": is_free,
+                "link": "https://www.szhuodong.com/%s.html" % aid,
+                "intro": clip(text.replace("\n", " ")[:300]),
+                "time_note": "活动时间: " + time_raw,
+            })
+    if done:
+        _szhd_cache_save(done | _szhd_cache_load())
+    return out
+
+
 PARSERS = {"douban_event": parse_douban_event, "gov_event": parse_gov_event,
            "bendibao_event": parse_bendibao_event, "timable_event": parse_timable_event,
            "szyyt_event": parse_szyyt_event, "gsy_event": parse_gsy_event,
-           "hdx_event": parse_hdx_event}
+           "hdx_event": parse_hdx_event, "szhd_event": parse_szhd_event}
 
 
-def process_feed(feed):
+def process_feed(feed, known_ids=None):
     parser_name = feed.get("parser", "douban_event")
     if parser_name == "gov_event":
         evs = parse_gov_event(feed)
@@ -684,6 +862,8 @@ def process_feed(feed):
         evs = parse_gsy_event(feed)
     elif parser_name == "hdx_event":
         evs = parse_hdx_event(feed)
+    elif parser_name == "szhd_event":
+        evs = parse_szhd_event(feed, known_ids)
     else:
         raw = fetch(feed["url"])
         root = ET.fromstring(raw)
@@ -741,6 +921,11 @@ def migrate_ids(existing):
     幂等：每次运行都可以跑。"""
     out, moved, dup = {}, 0, 0
     for eid, e in existing.items():
+        if (e.get("source") or "").startswith("手动补录"):
+            # 手动补录的 id 权威在 load_manual（man: + 标题哈希），
+            # 不能按链接重算号——同一篇盘点文章里多个活动会撞回一个 id。
+            out[eid] = e
+            continue
         nid = event_id(e)
         if nid != eid:
             moved += 1
@@ -1053,9 +1238,10 @@ def main():
         print("id 迁移: %d 条改号, 合并重复 %d 条" % (moved, dup))
     today = datetime.date.today()
     added = []
+    known_links = {norm_link(e.get("link", "")) for e in existing.values()}
     for feed in feeds:
         try:
-            evs = process_feed(feed)
+            evs = process_feed(feed, known_links)
         except Exception as e:
             print("feed failed:", feed["name"], "->", e, file=sys.stderr)
             continue
