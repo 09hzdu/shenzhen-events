@@ -1251,8 +1251,8 @@ def build_html(events):
         img = html.escape(ev.get("image") or "", quote=True)
         cat = html.escape(ev["category"])
         # 图文卡：图左文右；无图用分类字占位
-        thumb = (f'<div class="thumb"><img src="{img}" loading="lazy" alt="">'
-                 f'<span class="thumb-cat">{cat}</span></div>')
+        thumb = (f'<div class="thumb hasimg"><img src="{img}" loading="lazy" alt=""></div>'
+                 if img else f'<div class="thumb"><span class="thumb-cat">{cat}</span></div>')
         date_disp = html.escape(ev["date_start"][5:].replace("-", "/")) + \
             ((' ~ ' + html.escape(ev["date_end"][5:].replace("-", "/"))) if ev.get("date_end") else '')
         loc_disp = html.escape(" ".join(p for p in [ev["district_raw"] if ev["district_raw"] != "其他" else "", ev.get("location") or ""] if p.strip()))
@@ -1356,6 +1356,7 @@ def build_html(events):
     .catbtn {{ font-size:11px; padding-bottom:6px; }}
     .catbtn svg {{ width:20px; height:20px; }}
     .bar {{ gap:2px 4px; padding-top:4px; }}
+    .bar .dd:nth-child(4) {{ margin-right:100%; }}
     .dd-btn {{ padding:4px 5px; font-size:12px; }}
     .dd-menu {{ max-width:min(92vw,300px); }}
     .grid {{ grid-template-columns:1fr; gap:10px; padding:10px 12px 28px; }}
@@ -1533,6 +1534,7 @@ def build_html(events):
     if(img&&img.src)t.classList.add('hasimg');
     else img&&(img.style.display='none');
     img&&img.addEventListener('error',()=>{{img.style.display='none';t.classList.remove('hasimg');}});
+    if(img&&img.complete&&img.naturalWidth===0){{img.style.display='none';t.classList.remove('hasimg');}}
   }});
   const grid=document.getElementById('grid');
   grid.addEventListener('click',ev=>{{
