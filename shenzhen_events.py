@@ -87,7 +87,10 @@ def enrich_district(ev):
 
 
 def load_manual():
-    """手动补录活动（manual_events.json）。缺字段给默认值，id 按链接算。"""
+    """手动补录活动（manual_events.json）。缺字段给默认值。
+    id 用 man: + 标题哈希：公众号捕捉常从同一篇盘点文章里拆出多个活动，
+    链接相同，按链接算 id 会互相覆盖（一篇文章 N 个活动只剩 1 个）；
+    手动条目的唯一性在标题，链接只做展示跳转用。"""
     if not os.path.exists(MANUAL_FILE):
         return []
     with open(MANUAL_FILE, encoding="utf-8") as f:
@@ -104,7 +107,8 @@ def load_manual():
         ev.setdefault("price", "")
         ev.setdefault("location", "")
         ev.setdefault("intro", "")
-        ev["id"] = event_id(ev)
+        title_key = re.sub(r"\s+", "", (raw.get("title") or "").strip().lower())
+        ev["id"] = "man:" + hashlib.md5(title_key.encode("utf-8")).hexdigest()[:16]
         evs.append(ev)
     return evs
 
@@ -1071,12 +1075,19 @@ def main():
     # 手动补录（小红书 / 公众号等抓不到的）：manual 文件为准，每次运行覆盖合并，
     # 这样在文件里改了介绍/时间，重跑一次就能生效。
     manual = load_manual()
+    # manual_events.json 是补录的唯一权威来源：先清掉库里全部旧补录条目
+    # （含按旧规则链接哈希入库的），再并入当前文件，防止标题改名后残留。
+    removed_old_manual = 0
+    for eid in [k for k, v in existing.items()
+                if (v.get("source") or "").startswith("手动补录")]:
+        del existing[eid]
+        removed_old_manual += 1
     for ev in manual:
         if is_expired(ev, today):
             continue
         existing[ev["id"]] = ev
     if manual:
-        print("手动补录: %d 条" % len(manual))
+        print("手动补录: %d 条 (清旧补录 %d 条)" % (len(manual), removed_old_manual))
     # 清理已过期事件：过了结束日、或没结束日且已过开始日的，直接从库里删掉。
     # 不做这步 events.json 会无限堆积，越跑越大。
     dropped = 0
