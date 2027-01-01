@@ -27,10 +27,11 @@
   .bar { display:flex; align-items:center; gap:6px; flex-wrap:wrap; padding:6px 0 2px; border-top:1px solid #f3f4f6; }
   .bar-brk { display:none; }
   .dd { position:relative; }
-  .dd-btn { border:none; background:none; font-size:14px; color:var(--ink); padding:6px 10px; cursor:pointer; display:inline-flex; align-items:center; gap:4px; border-radius:8px; }
+  .dd-btn { border:none; background:none; font-size:14px; color:var(--ink); padding:6px 10px; cursor:pointer; display:inline-flex; align-items:center; gap:4px; border-radius:8px; white-space:nowrap; }
   .dd-btn:hover { background:#f9fafb; }
   .dd-btn.on { color:var(--green); font-weight:600; }
-  .dd-btn .caret { font-size:11px; color:#9ca3af; }
+  .dd-btn .caret { display:inline-flex; align-items:center; justify-content:center; color:#9ca3af; line-height:0; }
+  .dd-btn .caret svg { width:10px; height:10px; display:block; }
   .dd-menu { display:none; position:absolute; top:calc(100% + 6px); left:0; z-index:40; min-width:150px; max-width:min(92vw,360px); background:#fff; border:1px solid var(--line); border-radius:10px; box-shadow:0 8px 24px rgba(15,23,42,.12); padding:6px; }
   .dd.open .dd-menu { display:block; max-height:280px; overflow-y:auto; }
   .dd:nth-last-child(-n+2) .dd-menu { left:auto; right:0; }
@@ -82,10 +83,13 @@
     .catrow { gap:12px; }
     .catbtn { font-size:11px; padding-bottom:6px; }
     .catbtn svg { width:20px; height:20px; }
-    .bar { gap:2px 4px; padding-top:4px; }
+    .bar { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; gap:0; padding:3px 0 2px; }
+    .bar::-webkit-scrollbar { display:none; }
     .bar .dd { flex:none; }
-    .bar-brk { display:block; flex-basis:100%; height:0; }
-    .dd-btn { padding:4px 5px; font-size:12px; }
+    .bar-brk { display:none; }
+    .dd-btn { padding:4px 4px; font-size:12px; gap:1px; }
+    .dd-btn .caret svg { width:9px; height:9px; }
+    .dd-menu { position:fixed; top:var(--bar-bottom,220px); left:0; right:0; width:100%; max-width:none; max-height:280px; border-radius:0 0 12px 12px; box-shadow:0 10px 24px rgba(15,23,42,.15); }
     .dd-menu { max-width:min(92vw,300px); }
     .grid { grid-template-columns:1fr; gap:10px; padding:10px 12px 28px; }
     .card { min-height:96px; }
@@ -6943,8 +6947,8 @@
   function dd(label,on,items){
     const wrap=document.createElement('div');wrap.className='dd';
     const btn=document.createElement('button');btn.className='dd-btn'+(on?' on':'');
-    btn.innerHTML=label+' <span class="caret">⌄</span>';
-    btn.onclick=e=>{e.stopPropagation();const was=wrap.classList.contains('open');closeDD();if(!was)wrap.classList.add('open');};
+    btn.innerHTML=label+' <span class="caret"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></span>';
+    btn.onclick=e=>{e.stopPropagation();const was=wrap.classList.contains('open');closeDD();if(!was){document.documentElement.style.setProperty('--bar-bottom',(bar.getBoundingClientRect().bottom+6)+'px');wrap.classList.add('open');}};
     wrap.appendChild(btn);
     const menu=document.createElement('div');menu.className='dd-menu';
     items.forEach(([text,k,v])=>{
@@ -6962,7 +6966,6 @@
     bar.appendChild(dd(timeLabel,!!active.time,[['全部时间','time',''],...times.map(([v,t])=>[t,'time',v])]));
     bar.appendChild(dd(active.city||'全部城市',!!active.city,[['全部城市','city',''],...cities.map(c=>[c,'city',c])]));
     bar.appendChild(dd(active.dist||'全部区域',!!active.dist,[['全部区域','dist',''],...distList().map(d=>[d,'dist',d])]));
-    const brk=document.createElement('span');brk.className='bar-brk';bar.appendChild(brk);
     bar.appendChild(dd(active.fee||'全部费用',!!active.fee,[['全部费用','fee',''],...fees.map(x=>[x,'fee',x])]));
     const fav=document.createElement('button');
     fav.className='dd-btn'+(active.fav?' on':'');
