@@ -1361,8 +1361,8 @@ def build_html(events):
     .bar::-webkit-scrollbar {{ display:none; }}
     .bar .dd {{ flex:none; }}
     .bar-brk {{ display:none; }}
-    .dd-btn {{ padding:4px 4px; font-size:12px; gap:1px; }}
-    .dd-btn .caret svg {{ width:9px; height:9px; }}
+    .dd-btn {{ padding:4px 2px; font-size:11px; gap:1px; }}
+    .dd-btn .caret svg {{ width:8px; height:8px; }}
     .dd-menu {{ position:fixed; top:var(--bar-bottom,220px); left:0; right:0; width:100%; max-width:none; max-height:280px; border-radius:0 0 12px 12px; box-shadow:0 10px 24px rgba(15,23,42,.15); }}
     .dd-menu {{ max-width:min(92vw,300px); }}
     .grid {{ grid-template-columns:1fr; gap:10px; padding:10px 12px 28px; }}
