@@ -33,5 +33,10 @@
     "name": "关山月美术馆·正在展出",
     "url": "http://www.gsyart.com/exhibition_list.action?ctype=1",
     "parser": "gsy_event"
+  },
+  {
+    "name": "活动行·深圳",
+    "url": "https://www.huodongxing.com/events?city=%E6%B7%B1%E5%9C%B3&page={page}",
+    "parser": "hdx_event"
   }
 ]
